@@ -31,13 +31,6 @@ translations:
   zh: 通往 BTX 主聊天群（算力与技术）的验证入口。不由社区运营；社区问题请到上面的群组提问。
 - en: The main community group on Telegram, open to everyone.
   zh: Telegram 上的主要社区群组，向所有人开放。
-- en: >-
-    The archives were replaced several times under the same tag, last on 15 November 2026. The
-    current ones bundle libevent, SQLite, ZeroMQ and libgomp; only libc, libstdc++ and the NVIDIA
-    driver come from your system. Check your download against the release's SHA256SUMS.
-  zh: >-
-    这些归档在同一标签下被替换过多次，最近一次是 2026 年 11 月 15 日。当前的归档自带 libevent、SQLite、ZeroMQ 和 libgomp；只有
-    libc、libstdc++ 和 NVIDIA 驱动来自你的系统。请用该版本的 SHA256SUMS 核对你的下载。
 - en: Live census of BTX nodes and signer witness of the easyBTX team.
   zh: easyBTX 团队的 BTX 节点实时统计和签名者见证。
 - en: >-
@@ -92,59 +85,6 @@ translations:
     MPC, and access and recovery go through the Bonuz login. Check how recovery works before you rely
     on it.'
   zh: 无助记词是指没有需要你自己备份的助记词：页面称密钥通过 MPC 拆分，访问和恢复都通过 Bonuz 登录进行。依赖它之前，请先了解恢复是如何运作的。
-- en: >-
-    A full release since 15 November 2026, first published on 7 November as a pre-release. Archives
-    for Linux x86_64, with and without CUDA 13; none for macOS or Windows. It packages the 0.35
-    review branches; the 0.35 line stays open.
-  zh: >-
-    自 2026 年 11 月 15 日起为正式版，最初于 11 月 7 日作为预发布版发布。提供 Linux x86_64 归档，含与不含 CUDA 13；没有 macOS 或 Windows
-    归档。它汇集了 0.35 的审查分支；0.35 系列仍在进行中。
-- en: Cross-chain swaps, off by default
-  zh: 跨链兑换，默认关闭
-- en: >-
-    SwapNet is built into btxd and starts only with -swapnet=1. Its keys for the other chains sit in
-    the data directory: back them up with exportswaprecovery, not by copying files. Turning it off
-    does not cancel a funded swap; refund deadlines keep running.
-  zh: >-
-    SwapNet 已内置于 btxd，只有设置 -swapnet=1 才会启动。它用于其他链的密钥保存在数据目录中：请用 exportswaprecovery
-    备份，不要直接复制文件。关闭它不会取消已注资的兑换；退款期限仍在继续。
-- en: Signing keeps your timelocks
-  zh: 签名不再改动时间锁
-- en: >-
-    For a csv, cltv or refund leaf, v0.34.15 rewrote nLockTime, nSequence and version while signing.
-    signrawtransactionwithwallet and walletprocesspsbt now refuse and name the value they need,
-    unless adjust_timelocks is true.
-  zh: >-
-    对于 csv、cltv 或退款叶，v0.34.15 在签名时会改写 nLockTime、nSequence 和版本号。现在 signrawtransactionwithwallet 和
-    walletprocesspsbt 会拒绝并给出所需的值，除非设置 adjust_timelocks=true。
-- en: >-
-    No macOS or Windows archive: a Mac node stays on v0.34.15. The CUDA archive is built for NVIDIA
-    Blackwell (sm_120) and does not include the NVIDIA driver.
-  zh: >-
-    没有 macOS 或 Windows 归档：Mac 上的节点继续使用 v0.34.15。CUDA 归档为 NVIDIA Blackwell（sm_120）编译，不包含 NVIDIA 驱动。
-- en: >-
-    No desktop app: both archives leave out btx-qt and btx-atlas, which need a newer glibc than
-    2.38. Use btxd and btx-cli.
-  zh: >-
-    没有桌面应用：两个归档都不含 btx-qt 和 btx-atlas，因为它们需要比 2.38 更新的 glibc。请使用 btxd 和 btx-cli。
-- en: >-
-    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
-    v0.34.16 has an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for each file with
-    "shasum -a 256 <file>" ("sha256sum" on Linux).
-  zh: >-
-    近期版本没有签名的校验和文件：最后一个 SHA256SUMS.asc 属于 v0.34.6，v0.34.16 附带未签名的 SHA256SUMS。请用 "shasum -a 256
-    <文件>"（Linux 上用 "sha256sum"）与 GitHub 为每个文件显示的 SHA-256 进行比较。
-- en: >-
-    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 has archives for
-    Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is no official
-    Windows build.
-  zh: >-
-    Linux 程序需要 glibc 2.38 或更新版本（Ubuntu 24.04、Debian 13）。v0.34.16 提供 Linux 和带 CUDA 的 Linux 归档；Apple
-    Silicon Mac 的最新版本是 v0.34.15。没有官方 Windows 版本。
-- en: >-
-    Release candidates (rc) are for testing. A node that holds coins, mines or signs belongs on the
-    newest full release.
-  zh: 候选版本（rc）仅用于测试。持有币、挖矿或作为签名者的节点应使用最新的正式版。
 - en: Build result
   zh: 构建结果
 - en: >-
@@ -421,8 +361,6 @@ translations:
     开头。
 - en: Built on Bitcoin Knots
   zh: 基于 Bitcoin Knots
-- en: Presigned swap claims from the wallet
-  zh: 从钱包预签名互换领取交易
 - en: Before you buy or receive BTX
   zh: 购买或接收 BTX 之前
 - en: >-
@@ -570,21 +508,9 @@ translations:
     git is not your thing.
   zh: 哪些可以自由编辑，哪些需要第二个人审阅，以及如果你不熟悉 git，如何报告错误的数字。
 - en: >-
-    A new node cannot sync from genesis: v0.34.15 and v0.34.16 stop at block 126,978. Start from a
-    signed snapshot, and do not run -reindex until a release fixes it.
-  zh: 新节点无法从创世区块开始同步：v0.34.15 和 v0.34.16 都会停在区块 126,978。请从签名快照开始，在有版本修复之前不要运行 -reindex。
-- en: >-
-    A node behind a proxy, or with -onlynet excluding IPv4 and IPv6, no longer checks for updates by
-    default. Every other mainnet node still polls btx.dev and installs a newer signed release by itself
-    unless autoupdateseamless=0.
-  zh: >-
-    位于代理之后、或 -onlynet 排除了 IPv4 和 IPv6 的节点，默认不再检查更新。其他所有主网节点仍会查询 btx.dev，并自行安装更新的签名版本，除非设置 autoupdateseamless=0。
-- en: >-
     A sync from genesis still stops at block 126,978 (#272). Start from a snapshot.
   zh: >-
     从创世区块开始同步仍会停在区块 126,978（#272）。请从快照开始。
-- en: Auto-update off behind a proxy
-  zh: 使用代理时关闭自动更新
 - en: >-
     Before an upgrade, stop with btx-cli stop and wait until btxd has exited; never kill it. Then back
     up the data directory and wallets.
@@ -597,8 +523,6 @@ translations:
     Download node releases only from github.com/btxchain/btx/releases. Community tools such as easynode
     or snapshots are your own choice to trust; check their signatures.
   zh: 只从 github.com/btxchain/btx/releases 下载节点版本。是否信任 easynode 或快照等社区工具由你自己决定；请核验它们的签名。
-- en: Clearer backup warning
-  zh: 更清楚的备份警告
 - en: >-
     Instead of hashing, miners multiply large matrices, the work AI accelerators are built for. Since
     block 185,000 a node that checks blocks itself replays each one exactly on a qualified NVIDIA (CUDA)
@@ -611,8 +535,6 @@ translations:
     once, the archive once opened. Restore it once to test it.
   zh: >-
     在收到资金之前先做备份。在 btxd 中，backupwalletbundlearchive 会写出一个加密文件；把它和它的密码分开离线保存。任何备份都能花费你的币：普通导出文件立即可以，压缩档案在打开后可以。恢复一次以测试备份。
-- en: Model network with fewer open ports
-  zh: 开放端口更少的模型网络
 - en: >-
     Other coins also trade as BTX. A market is only for this chain if its deposit addresses start with
     btx1z.
@@ -626,18 +548,6 @@ translations:
     Send a small test amount first. Wait for at least 10 confirmations before you treat a payment as
     final; short reorganisations of the chain happen several times a day.
   zh: 先发送一小笔测试金额。至少等待 10 个确认后再视为最终到账；链上每天都会发生几次短暂的重组。
-- en: >-
-    Since 0.34.13 a swap claim can be signed at funding and completed later by anyone who has the
-    secret. htlc_presign and p2mr_leaf turn the hand-built transactions into a wallet step. The fee is
-    fixed when you presign, and the claim must confirm before the refund height.
-  zh: >-
-    自 0.34.13 起，互换的领取交易可以在注资时签好，之后由任何掌握秘密的人完成。htlc_presign 和 p2mr_leaf 把手工构造的交易变成钱包中的一个步骤。手续费在预签名时就已确定，领取交易必须在退款高度之前得到确认。
-- en: >-
-    The network for AI models is on by default and listens on TCP 29447. v0.34.16 no longer opens that
-    port with -listen=0 or a proxy, finds model peers on the local network over UDP 29448, and adds a
-    local security guard. -modelnet=0 turns all of it off; it does not spend coins.
-  zh: >-
-    AI 模型网络默认开启，监听 TCP 29447。v0.34.16 在使用 -listen=0 或代理时不再打开该端口，会通过 UDP 29448 在本地网络中寻找模型节点，并新增一个本地安全守护程序。-modelnet=0 可全部关闭；它不会花费币。
 - en: >-
     The node derives from Bitcoin Knots v29.2, a variant of Bitcoin Core. btxd, btx-cli, the RPC
     interface and PSBTs work the way Bitcoin users know them; what differs is the proof-of-work, the
@@ -653,10 +563,6 @@ translations:
   zh: 有四项默认设置：btxd 会自行从 btx.dev 安装更新的签名版本（autoupdateseamless=0 只提示，autoupdate=0 不再检查）；模型网络监听端口 29447（modelnet=0）；natpmp 会让路由器开放端口 19335 和 29447（natpmp=0）；SwapNet 从 0.34.17 起默认启动，启动失败时 btxd 会退出（swapnet=0）。持有资金、挖矿或运行签名者时，请把后三项都设为 0。
 - en: Unpack the whole archive and run bin/btxd from it. A bin/btxd copied on its own exits.
   zh: 解压整个压缩包，并从中运行 bin/btxd。单独复制出来的 bin/btxd 会直接退出。
-- en: >-
-    Wallet bundle backups now say that the descriptor file inside spends without the wallet passphrase,
-    and warn for an encrypted wallet. Backups made with earlier versions hold the same file.
-  zh: 钱包打包备份现在会说明，其中的描述符文件无需钱包密码即可花费，并对加密钱包发出警告。用早期版本制作的备份也包含同一个文件。
 - en: Become a BTX dev
   zh: 成为 BTX 开发者
 - en: Measured 12 November 2026 at commit c6f9678d; coverage 14 November at a5d1637f
@@ -2417,3 +2323,107 @@ translations:
   zh: "安装之前：检查清单"
 - en: "Where to download, how to check the file, and the settings for a node with coins."
   zh: "从哪里下载、如何校验文件，以及持有资金的节点应如何设置。"
+- en: >-
+    Since 28 November 2026 the tag v0.34.17 points at main (d442b682). GitHub still lists it as a
+    pre-release: its SHA256SUMS is unsigned, and ExactReplay was not run for this commit. The newest
+    full release stays v0.34.16. 0.34.17 does not change consensus, issuance or which MatMul work
+    counts.
+  zh: >-
+    自 2026 年 11 月 28 日起，标签 v0.34.17 指向 main（d442b682）。GitHub 仍将其列为预发布版：其 SHA256SUMS 未签名，且未对该提交运行
+    ExactReplay。最新的正式版仍是 v0.34.16。0.34.17 不改变共识、发行量，也不改变哪些 MatMul 工作有效。
+- en: >-
+    SwapNet starts with the node
+  zh: >-
+    SwapNet 随节点启动
+- en: >-
+    SwapNet now runs by default as a taker: it looks for offers and can ask for a quote, but it does
+    not spend. Offering trades as a maker, confirming or accepting an invitation still needs your
+    review and a mandate. -swapnet=0 keeps it off; if SwapNet fails to start, btxd stops.
+  zh: >-
+    SwapNet 现在默认以 taker 身份运行：它会查找报价并可以请求报价，但不会花费资金。以 maker
+    身份提供交易、确认或接受邀请，仍需要你的审核和授权（mandate）。-swapnet=0 可将其关闭；如果 SwapNet 启动失败，btxd 会停止。
+- en: >-
+    Swap routes harder to take over
+  zh: >-
+    兑换路由更难被劫持
+- en: >-
+    A peer can no longer take over a live SwapNet route by replaying a valid packet; the first live
+    next hop stays until it expires. getswapwalletinfo, which shows the node identity and the
+    accounts on other chains, now requires the owner.
+  zh: >-
+    对等节点不能再通过重放一个有效数据包来接管正在使用的 SwapNet 路由；第一个有效的下一跳会一直保留到过期。getswapwalletinfo
+    会显示节点身份和其他链上的账户，现在需要所有者权限。
+- en: >-
+    Fewer peers stuck on an old chain
+  zh: >-
+    更少卡在旧链上的对等节点
+- en: >-
+    An outbound peer that can serve blocks but stays behind your tip can be dropped again, so a node
+    no longer holds on to it. Which blocks are valid does not change.
+  zh: >-
+    能提供区块但一直落后于你的链顶的出站对等节点可以重新被断开，节点因此不会再一直保留它。哪些区块有效不会改变。
+- en: >-
+    Reorg policy for pools and exchanges
+  zh: >-
+    矿池和交易所的重组策略
+- en: >-
+    Pool, exchange and swap-maker nodes should set -reorgpolicy=bounded. Without the option a node
+    keeps the old (legacy) policy.
+  zh: >-
+    矿池、交易所和兑换 maker 的节点应设置 -reorgpolicy=bounded。没有该选项时，节点保持旧策略（legacy）。
+- en: >-
+    Archives bring their libraries
+  zh: >-
+    归档自带所需的库
+- en: >-
+    The Linux archives carry libevent, SQLite, ZeroMQ and libgomp, so a bare system needs no extra
+    packages. libc, libstdc++ and the NVIDIA driver still come from your system.
+  zh: >-
+    Linux 归档自带 libevent、SQLite、ZeroMQ 和 libgomp，因此干净的系统无需安装额外软件包。libc、libstdc++ 和 NVIDIA 驱动仍来自你的系统。
+- en: >-
+    Only Linux x86_64 with glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. No
+    macOS or Windows archive and no desktop app (btx-qt). The start scripts need awk.
+  zh: >-
+    仅支持 glibc 2.38 或更新版本的 Linux x86_64：Ubuntu 22.04、Debian 12 和 EL9 无法运行。没有 macOS 或 Windows
+    归档，也没有桌面应用（btx-qt）。启动脚本需要 awk。
+- en: >-
+    The CUDA archive was not rebuilt from d442b682: it is an earlier build of 0.34.17 that names no
+    commit. It needs a card with compute capability 8.0 or newer and does not include the NVIDIA
+    driver.
+  zh: >-
+    CUDA 归档没有从 d442b682 重新构建：它是 0.34.17 的较早构建，未标明任何提交。它需要计算能力（compute capability）8.0 或更高的显卡，且不包含
+    NVIDIA 驱动。
+- en: >-
+    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
+    no swap with real funds, neither BTX/BTC nor BTX/ETH.
+  zh: >-
+    持有币、挖矿或作为签名者时，请设置 swapnet=0、modelnet=0 和 natpmp=0。发布说明没有记录任何使用真实资金的兑换，BTX/BTC 和 BTX/ETH 都没有。
+- en: >-
+    v0.34.18 has been a pre-release since 29 November 2026, built from its own branch, not from
+    main. It is not described here.
+  zh: >-
+    v0.34.18 自 2026 年 11 月 29 日起为预发布版，构建自其自身分支，而不是 main。此处不作介绍。
+- en: >-
+    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
+    v0.34.16 and v0.34.17 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for
+    each file with "shasum -a 256 <file>" ("sha256sum" on Linux).
+  zh: >-
+    近期版本没有签名的校验和文件：最后一个 SHA256SUMS.asc 属于 v0.34.6，v0.34.16 和 v0.34.17 附带未签名的 SHA256SUMS。请用 "shasum
+    -a 256 <文件>"（Linux 上用 "sha256sum"）与 GitHub 为每个文件显示的 SHA-256 进行比较。
+- en: >-
+    A new node cannot sync from genesis: v0.34.15 to v0.34.17 stop at block 126,978. Start from a
+    signed snapshot, and do not run -reindex until a release fixes it.
+  zh: >-
+    新节点无法从创世区块开始同步：v0.34.15 至 v0.34.17 都会停在区块 126,978。请从签名快照开始，在有版本修复之前不要运行 -reindex。
+- en: >-
+    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 and v0.34.17 have
+    archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is
+    no official Windows build.
+  zh: >-
+    Linux 程序需要 glibc 2.38 或更新版本（Ubuntu 24.04、Debian 13）。v0.34.16 和 v0.34.17 提供 Linux 和带 CUDA 的 Linux
+    归档；Apple Silicon Mac 的最新版本是 v0.34.15。没有官方 Windows 版本。
+- en: >-
+    Release candidates (rc) and releases that GitHub marks as pre-release are for testing. A node
+    that holds coins, mines or signs belongs on the newest full release.
+  zh: >-
+    候选版本（rc）和 GitHub 标为预发布的版本仅用于测试。持有币、挖矿或作为签名者的节点应使用最新的正式版。

@@ -67,111 +67,97 @@ facts:
     source: https://github.com/btxchain/btx
 
 upcoming:
-  version: "0.34.16"
-  checked: 2026-11-16
+  version: "0.34.17"
+  checked: 2026-12-03
   status:
     en: >-
-      A full release since 15 November 2026, first published on 7 November as a pre-release.
-      Archives for Linux x86_64, with and without CUDA 13; none for macOS or Windows. It packages
-      the 0.35 review branches; the 0.35 line stays open.
+      Since 28 November 2026 the tag v0.34.17 points at main (d442b682). GitHub still lists it as
+      a pre-release: its SHA256SUMS is unsigned, and ExactReplay was not run for this commit. The
+      newest full release stays v0.34.16. 0.34.17 does not change consensus, issuance or which
+      MatMul work counts.
     de: >-
-      Volles Release seit 15. November 2026, zuerst am 7. November als Pre-Release erschienen.
-      Archive für Linux x86_64, mit und ohne CUDA 13; keine für macOS oder Windows. Es bündelt
-      die Review-Zweige von 0.35; die 0.35-Reihe bleibt offen.
-  source: https://github.com/btxchain/btx/releases/tag/v0.34.16
+      Seit 28. November 2026 zeigt der Tag v0.34.17 auf main (d442b682). GitHub führt ihn weiter
+      als Pre-Release: Seine SHA256SUMS ist unsigniert, und ExactReplay lief für diesen Commit
+      nicht. Das neueste volle Release bleibt v0.34.16. 0.34.17 ändert weder Konsens noch
+      Ausgabe noch, welche MatMul-Arbeit zählt.
+  source: https://github.com/btxchain/btx/releases/tag/v0.34.17
   features:
-    - title: { en: Presigned swap claims from the wallet, de: Vorsignierte Swap-Claims aus der Wallet }
+    - title: { en: "SwapNet starts with the node", de: "SwapNet startet mit dem Node" }
       text:
         en: >-
-          Since 0.34.13 a swap claim can be signed at funding and completed later by anyone who
-          has the secret. htlc_presign and p2mr_leaf turn the hand-built transactions into a
-          wallet step. The fee is fixed when you presign, and the claim must confirm before the
-          refund height.
+          SwapNet now runs by default as a taker: it looks for offers and can ask for a quote,
+          but it does not spend. Offering trades as a maker, confirming or accepting an
+          invitation still needs your review and a mandate. -swapnet=0 keeps it off; if SwapNet
+          fails to start, btxd stops.
         de: >-
-          Seit 0.34.13 lässt sich ein Swap-Claim beim Funding signieren und später von jedem mit
-          dem Geheimnis vervollständigen. htlc_presign und p2mr_leaf machen aus handgebauten
-          Transaktionen einen Wallet-Schritt. Die Gebühr steht beim Vorsignieren fest, und der
-          Claim muss vor der Refund-Höhe bestätigt sein.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-htlc-presign.md
-    - title: { en: "Cross-chain swaps, off by default", de: "Swaps mit anderen Ketten, standardmäßig aus" }
+          SwapNet läuft jetzt standardmäßig als Taker: Es sucht Angebote und kann ein Quote
+          anfragen, gibt aber nichts aus. Als Maker anbieten, bestätigen oder eine Einladung
+          annehmen braucht weiter deine Prüfung und ein Mandat. -swapnet=0 lässt es aus;
+          scheitert der Start von SwapNet, beendet sich btxd.
+      source: https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md
+    - title: { en: "Swap routes harder to take over", de: "Swap-Routen schwerer zu übernehmen" }
       text:
         en: >-
-          SwapNet is built into btxd and starts only with -swapnet=1. Its keys for the other
-          chains sit in the data directory: back them up with exportswaprecovery, not by copying
-          files. Turning it off does not cancel a funded swap; refund deadlines keep running.
+          A peer can no longer take over a live SwapNet route by replaying a valid packet; the
+          first live next hop stays until it expires. getswapwalletinfo, which shows the node
+          identity and the accounts on other chains, now requires the owner.
         de: >-
-          SwapNet ist in btxd eingebaut und startet nur mit -swapnet=1. Die Schlüssel für die
-          anderen Ketten liegen im Datenverzeichnis: mit exportswaprecovery sichern, nicht durch
-          Kopieren der Dateien. Abschalten bricht einen finanzierten Swap nicht ab; die
-          Refund-Fristen laufen weiter.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md
-    - title: { en: Model network with fewer open ports, de: Modell-Netz mit weniger offenen Ports }
+          Ein Peer kann eine laufende SwapNet-Route nicht mehr mit einem wiederholten gültigen
+          Paket übernehmen; der erste lebende nächste Hop bleibt, bis er abläuft.
+          getswapwalletinfo zeigt die Node-Identität und die Konten auf anderen Ketten und
+          verlangt jetzt den Eigentümer.
+      source: https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md
+    - title: { en: "Fewer peers stuck on an old chain", de: "Weniger Peers auf einer alten Kette" }
       text:
         en: >-
-          The network for AI models is on by default and listens on TCP 29447. v0.34.16 no
-          longer opens that port with -listen=0 or a proxy, finds model peers on the local
-          network over UDP 29448, and adds a local security guard. -modelnet=0 turns all of it
-          off; it does not spend coins.
+          An outbound peer that can serve blocks but stays behind your tip can be dropped again,
+          so a node no longer holds on to it. Which blocks are valid does not change.
         de: >-
-          Das Netz für KI-Modelle ist standardmäßig an und lauscht auf TCP 29447. v0.34.16 öffnet
-          den Port mit -listen=0 oder Proxy nicht mehr, sucht Modell-Peers im lokalen Netz über
-          UDP 29448 und bringt einen lokalen Sicherheitswächter mit. -modelnet=0 schaltet alles
-          ab; es gibt keine Coins aus.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md
-    - title: { en: Auto-update off behind a proxy, de: Auto-Update hinter Proxy aus }
+          Ein ausgehender Peer, der Blöcke liefern kann, aber hinter deiner Spitze bleibt, kann
+          wieder getrennt werden; der Node hält ihn also nicht mehr fest. Welche Blöcke gültig
+          sind, ändert sich nicht.
+      source: https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md
+    - title: { en: "Reorg policy for pools and exchanges", de: "Reorg-Regel für Pools und Börsen" }
       text:
         en: >-
-          A node behind a proxy, or with -onlynet excluding IPv4 and IPv6, no longer checks for
-          updates by default. Every other mainnet node still polls btx.dev and installs a newer
-          signed release by itself unless autoupdateseamless=0.
+          Pool, exchange and swap-maker nodes should set -reorgpolicy=bounded. Without the
+          option a node keeps the old (legacy) policy.
         de: >-
-          Ein Node hinter einem Proxy oder mit -onlynet ohne IPv4 und IPv6 sucht standardmäßig
-          nicht mehr nach Updates. Jeder andere Mainnet-Node fragt weiter btx.dev ab und
-          installiert ein neueres signiertes Release selbst, außer mit autoupdateseamless=0.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md
-    - title: { en: Signing keeps your timelocks, de: Signieren lässt Zeitsperren in Ruhe }
+          Nodes von Pools, Börsen und Swap-Makern sollen -reorgpolicy=bounded setzen. Ohne die
+          Option bleibt ein Node bei der alten Regel (legacy).
+      source: https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md
+    - title: { en: "Archives bring their libraries", de: "Archive bringen ihre Bibliotheken mit" }
       text:
         en: >-
-          For a csv, cltv or refund leaf, v0.34.15 rewrote nLockTime, nSequence and version while
-          signing. signrawtransactionwithwallet and walletprocesspsbt now refuse and name the
-          value they need, unless adjust_timelocks is true.
+          The Linux archives carry libevent, SQLite, ZeroMQ and libgomp, so a bare system needs
+          no extra packages. libc, libstdc++ and the NVIDIA driver still come from your system.
         de: >-
-          Bei einem csv-, cltv- oder Refund-Leaf hat v0.34.15 beim Signieren nLockTime, nSequence
-          und Version umgeschrieben. signrawtransactionwithwallet und walletprocesspsbt lehnen
-          jetzt ab und nennen den nötigen Wert, außer mit adjust_timelocks=true.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md
-    - title: { en: Clearer backup warning, de: Klarere Backup-Warnung }
-      text:
-        en: >-
-          Wallet bundle backups now say that the descriptor file inside spends without the wallet
-          passphrase, and warn for an encrypted wallet. Backups made with earlier versions hold
-          the same file.
-        de: >-
-          Wallet-Bundle-Backups sagen jetzt, dass die Deskriptor-Datei darin ohne
-          Wallet-Passphrase ausgeben kann, und warnen bei verschlüsselter Wallet. Backups älterer
-          Versionen enthalten dieselbe Datei.
-      source: https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md
+          Die Linux-Archive bringen libevent, SQLite, ZeroMQ und libgomp mit, ein nacktes System
+          braucht also keine zusätzlichen Pakete. libc, libstdc++ und der NVIDIA-Treiber kommen
+          weiter vom System.
+      source: https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md
   caveats:
     - en: >-
-        No macOS or Windows archive: a Mac node stays on v0.34.15. The CUDA archive is built for
-        NVIDIA Blackwell (sm_120) and does not include the NVIDIA driver.
+        Only Linux x86_64 with glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run
+        it. No macOS or Windows archive and no desktop app (btx-qt). The start scripts need awk.
       de: >-
-        Kein Archiv für macOS oder Windows: Ein Mac-Node bleibt auf v0.34.15. Das CUDA-Archiv ist
-        für NVIDIA Blackwell (sm_120) gebaut und bringt den NVIDIA-Treiber nicht mit.
+        Nur Linux x86_64 mit glibc 2.38 oder neuer: Ubuntu 22.04, Debian 12 und EL9 können es
+        nicht ausführen. Kein Archiv für macOS oder Windows und keine Desktop-App (btx-qt). Die
+        Startskripte brauchen awk.
     - en: >-
-        No desktop app: both archives leave out btx-qt and btx-atlas, which need a newer glibc
-        than 2.38. Use btxd and btx-cli.
+        The CUDA archive was not rebuilt from d442b682: it is an earlier build of 0.34.17 that
+        names no commit. It needs a card with compute capability 8.0 or newer and does not
+        include the NVIDIA driver.
       de: >-
-        Keine Desktop-App: Beide Archive lassen btx-qt und btx-atlas weg, weil sie ein neueres
-        glibc als 2.38 bräuchten. btxd und btx-cli benutzen.
+        Das CUDA-Archiv wurde nicht aus d442b682 neu gebaut: Es ist ein früherer Build von 0.34.17,
+        der keinen Commit nennt. Es braucht eine Karte mit Compute Capability 8.0 oder neuer und
+        bringt den NVIDIA-Treiber nicht mit.
     - en: >-
-        The archives were replaced several times under the same tag, last on 15 November 2026.
-        The current ones bundle libevent, SQLite, ZeroMQ and libgomp; only libc, libstdc++ and the
-        NVIDIA driver come from your system. Check your download against the release's SHA256SUMS.
+        With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes
+        record no swap with real funds, neither BTX/BTC nor BTX/ETH.
       de: >-
-        Die Archive wurden unter demselben Tag mehrmals ersetzt, zuletzt am 15. November 2026. Die
-        aktuellen bringen libevent, SQLite, ZeroMQ und libgomp mit; nur libc, libstdc++ und der
-        NVIDIA-Treiber kommen vom System. Den Download gegen die SHA256SUMS des Releases prüfen.
+        Mit Guthaben, Mining oder Signer swapnet=0, modelnet=0 und natpmp=0 setzen. Die
+        Release-Notes nennen keinen Swap mit echtem Geld, weder BTX/BTC noch BTX/ETH.
     - en: >-
         Unpack the whole archive and run bin/btxd from it. A bin/btxd copied on its own exits.
       de: >-
@@ -182,6 +168,12 @@ upcoming:
       de: >-
         Ein Sync ab Genesis bleibt weiter bei Block 126.978 stehen (#272). Mit einem Snapshot
         starten.
+    - en: >-
+        v0.34.18 has been a pre-release since 29 November 2026, built from its own branch, not
+        from main. It is not described here.
+      de: >-
+        v0.34.18 ist seit 29. November 2026 ein Pre-Release aus einem eigenen Branch, nicht aus
+        main. Es ist hier nicht beschrieben.
 
 checklists:
   - id: before-buying
@@ -244,11 +236,11 @@ checklists:
           wie easynode oder Snapshots vertraust du auf eigene Entscheidung; ihre Signaturen prüfen.
       - en: >-
           Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6,
-          and v0.34.16 has an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for each
-          file with "shasum -a 256 <file>" ("sha256sum" on Linux).
+          and v0.34.16 and v0.34.17 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub
+          shows for each file with "shasum -a 256 <file>" ("sha256sum" on Linux).
         de: >-
           Neuere Releases haben keine signierte Prüfsummendatei: Die letzte SHA256SUMS.asc gab es
-          für v0.34.6, v0.34.16 hat eine unsignierte SHA256SUMS. Die SHA-256, die GitHub für jede
+          für v0.34.6, v0.34.16 und v0.34.17 haben eine unsignierte SHA256SUMS. Die SHA-256, die GitHub für jede
           Datei zeigt, mit "shasum -a 256 <Datei>" vergleichen (unter Linux "sha256sum").
       - en: >-
           That proves the file is the one on GitHub, not who built it. If that matters to you,
@@ -265,10 +257,10 @@ checklists:
           zugelassenen NVIDIA- oder Apple-GPU. Ohne sie als vertrauender Spiegel mit mindestens
           zwei Signern laufen, sonst bleibt der Node stehen.
       - en: >-
-          A new node cannot sync from genesis: v0.34.15 and v0.34.16 stop at block 126,978. Start
+          A new node cannot sync from genesis: v0.34.15 to v0.34.17 stop at block 126,978. Start
           from a signed snapshot, and do not run -reindex until a release fixes it.
         de: >-
-          Ein neuer Node kann nicht ab Genesis synchronisieren: v0.34.15 und v0.34.16 bleiben bei
+          Ein neuer Node kann nicht ab Genesis synchronisieren: v0.34.15 bis v0.34.17 bleiben bei
           Block 126.978 stehen. Mit einem signierten Snapshot starten und kein -reindex, bis ein
           Release das behebt.
       - en: >-
@@ -300,16 +292,17 @@ checklists:
           festen Blockhöhe; diese Seite zeigt dann einen Countdown. Jedes Release hört außerdem
           etwa zwei Jahre nach dem Bau auf zu laufen, die aktuellen im November 2028.
       - en: >-
-          Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 has
-          archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15.
+          Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 and
+          v0.34.17 have archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest
+          is v0.34.15.
           There is no official Windows build.
         de: >-
-          Linux-Programme brauchen glibc 2.38 oder neuer (Ubuntu 24.04, Debian 13). v0.34.16 hat
-          Archive für Linux und Linux mit CUDA; für Macs mit Apple Silicon ist v0.34.15 das
+          Linux-Programme brauchen glibc 2.38 oder neuer (Ubuntu 24.04, Debian 13). v0.34.16 und
+          v0.34.17 haben Archive für Linux und Linux mit CUDA; für Macs mit Apple Silicon ist v0.34.15 das
           neueste. Einen offiziellen Windows-Build gibt es nicht.
       - en: >-
-          Release candidates (rc) are for testing. A node that holds coins, mines or signs belongs
-          on the newest full release.
+          Release candidates (rc) and releases that GitHub marks as pre-release are for testing.
+          A node that holds coins, mines or signs belongs on the newest full release.
         de: >-
-          Release Candidates (rc) sind zum Testen. Ein Node mit Guthaben, Mining oder Signer
-          gehört auf das neueste volle Release.
+          Release Candidates (rc) und Releases, die GitHub als Pre-Release führt, sind zum Testen.
+          Ein Node mit Guthaben, Mining oder Signer gehört auf das neueste volle Release.
