@@ -1,57 +1,44 @@
 {% extends "base.html.j2" %}
+{% import "_parts.html.j2" as parts %}
+{% set crumb = ui["menu.directory"] ~ " / " ~ ui["nav.links"] %}
+{% set heading = ui["menu.directory"] %}
+{% set lead = page_lead %}
+{% set badges = [("lime", ui["links.badge_checked"].format(date=checked))] %}
+{% set steps = [] %}
+{% for category in categories %}{% if steps.append(("cat-" ~ category.id, category.title, category.entries | length)) %}{% endif %}{% endfor %}
+{% set onward = next_links %}
 {% block content %}
-      <section class="c-intro">
-        <h1 class="c-page-title">{{ page_title }}</h1>
-        <p class="c-hero__lead">{{ page_lead }}</p>
-      </section>
+      <p class="d02-src">{{ ui["directory.lead"].format(count=entry_count, date=checked) }} {{ ui["directory.add"] }} <a href="{{ add_project_url }}" rel="noopener noreferrer">{{ ui["directory.add_link"] }} ↗</a></p>
 
-      <section class="c-directory" id="links" aria-labelledby="links-title">
-        <h2 class="c-section-title" id="links-title">{{ ui["directory.title"] }}</h2>
-        <p class="c-muted">{{ ui["directory.lead"].format(count=entry_count, date=checked) }}</p>
-        <p class="c-add">{{ ui["directory.add"] }} <a class="c-link" href="{{ add_project_url }}" rel="noopener noreferrer">{{ ui["directory.add_link"] }} ↗</a></p>
-        <div class="c-railed">
-        <nav class="c-rail" aria-label="{{ ui['jump'] }}" data-rail>
-          <p class="c-rail__title">{{ ui["jump"] }}</p>
-          <ul class="c-rail__list">
-            {% for category in categories %}
-            <li><a class="c-rail__link" href="#cat-{{ category.id }}">{{ category.title }} <span class="c-rail__count">{{ category.entries | length }}</span></a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-        <div class="c-railed__body">
-
-        {% for category in categories %}
-        <section class="c-category c-category--{{ category.id }}" id="cat-{{ category.id }}" aria-labelledby="cat-{{ category.id }}-title">
-          {#- One category open at a time (details with the same name); the first one at the start. #}
-          <details class="c-fold c-category__fold" name="links-category"{% if loop.first %} open{% endif %}>
-          <summary><h3 class="c-category__title" id="cat-{{ category.id }}-title">{{ category.title }} <span class="c-count">{{ category.entries | length }}</span></h3></summary>
-          {% if category.risk %}
-          <p class="c-risk"><strong>{{ ui["risk"] }}:</strong> {{ category.risk }}</p>
-          {% endif %}
-          <ul class="c-cards">
-            {% for entry in category.entries %}
-            <li class="c-card" id="{{ entry.id }}">
-              <a class="c-card__link" href="{{ entry.url }}" rel="noopener noreferrer">
-                <span class="c-card__number" aria-hidden="true">{{ entry.number }}</span>
-                <span class="c-card__name">{{ entry.name }} <span aria-hidden="true">↗</span></span>
-                {% if entry.tags %}
-                <span class="c-tags">{% for tag in entry.tags %}<span class="c-tag">{{ tag }}</span>{% endfor %}</span>
-                {% endif %}
-                <span class="c-card__text">{{ entry.description }}</span>
-                {% if entry.note %}
-                <span class="c-card__note"><span class="c-note-label">{{ ui["note"] }}</span> {{ entry.note }}</span>
-                {% endif %}
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
-          </details>
-        </section>
-        {% endfor %}
-
+      {#- Filter and category chips work only in the browser, on the entries already on the page.
+          Without JavaScript the bar stays hidden and every entry shows. #}
+      <div class="d02-filter" id="filter" data-d02-filter data-template="{{ ui['filter.shown'] }}" hidden>
+        <label class="d02-filter__label" for="filter-q">{{ ui["filter.label"] }}</label>
+        <div class="d02-filter__row">
+          <input class="d02-filter__input" id="filter-q" type="search" autocomplete="off" spellcheck="false" placeholder="{{ ui['filter.placeholder'] }}" data-d02-filter-input>
+          <p class="d02-filter__shown" aria-live="polite" data-d02-filter-shown>{{ ui["filter.shown"].format(shown=entry_count, total=entry_count) }}</p>
         </div>
+        <div class="d02-filter__chips" role="group" aria-label="{{ ui['filter.category'] }}">
+          <button type="button" class="d02-chipbtn" data-d02-cat="all" aria-pressed="true">{{ ui["filter.all"] }} <span class="d02-chipbtn__n">{{ entry_count }}</span></button>
+          {%- for category in categories %}
+          <button type="button" class="d02-chipbtn" data-d02-cat="{{ category.id }}" aria-pressed="false">{{ category.title }} <span class="d02-chipbtn__n">{{ category.entries | length }}</span></button>
+          {%- endfor %}
         </div>
-      </section>
+      </div>
 
-      {% include "_next.html.j2" %}
+      {%- for category in categories %}
+      <section class="d02-step d02-cat" id="cat-{{ category.id }}" aria-labelledby="cat-{{ category.id }}-title" data-d02-category="{{ category.id }}">
+        {{ parts.stephead("cat-" ~ category.id, loop.index, category.title) }}
+        {%- if category.risk %}
+        {{ parts.note(ui["risk"], category.risk, "warn") }}
+        {%- endif %}
+        <ul class="d02-entries">
+          {%- for item in category.entries %}
+          {#- Trust label only where the data says it: the entries of the category "official". #}
+          {{ parts.entry(item, ui, ui["links.official"] if category.id == "official" else None) }}
+          {%- endfor %}
+        </ul>
+        <p class="d02-meta d02-cat__none" data-d02-none hidden>{{ ui["filter.none"] }}</p>
+      </section>
+      {%- endfor %}
 {% endblock %}

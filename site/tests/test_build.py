@@ -20,9 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build  # noqa: E402
 from markupsafe import escape  # noqa: E402
 
-NAV = ("begin", "brief", "levels", "rules", "contribute")
+NAV = ("brief", "begin", "levels", "rules", "contribute")
 """The sections of the developers page ("Start here"), in the order of its anchor bar."""
-NAV_WORK = ("ci", "coverage", "lanes", "owner-rules", "classes", "flow", "gates", "rhythm")
+NAV_WORK = ("ci", "coverage", "lanes", "classes", "gates", "handbook")
 """The sections of its sub-page "Ongoing work", in the order of its anchor bar."""
 STATUS_OF = {
     "worklist ready": "worklist",
@@ -109,43 +109,43 @@ class ContentTest(unittest.TestCase):
 
             english = read("en", "home")
             german = read("de", "home")
-            self.assertIn('<html lang="en">', english)
-            self.assertIn('<html lang="de">', german)
+            self.assertIn('<html lang="en" class="d02-root">', english)
+            self.assertIn('<html lang="de" class="d02-root">', german)
             self.assertIn(build.STATUS_API, english)
             self.assertRegex(english, r'<script src="/static/js/community\.js\?v=[0-9a-f]{12}" defer>')
+            self.assertRegex(english, r'<script src="/static/js/design\.js\?v=[0-9a-f]{12}" defer>')
             self.assertRegex(english, r'href="/static/css/community\.css\?v=[0-9a-f]{12}"')
             self.assertTrue((out / "static" / "css" / "community.css").is_file())
             self.assertTrue((out / "static" / "fonts" / "InterVariable.woff2").is_file())
             # Each section lives on exactly one page, in both languages.
             expected = {
-                "home": ('id="start"', 'id="check"', 'data-live="fork"', 'href="{links}#cat-',
-                         '<a class="c-task__link" href="{dev}">'),
+                "home": ('id="start"', 'id="before-buying"', 'data-live="fork"', 'href="{links}#cat-',
+                         'href="{learn}#lane-developers"', 'id="miners"'),
                 "learn": ('id="about"', 'id="next"'),
                 "network": ('data-live="supply"', 'data-live="fork"', 'id="development" hidden',
                             f'data-api="{build.DEVELOPMENT_API}"', f'data-repo="{build.UPSTREAM_REPO}"'),
-                "links": ('id="links"', 'id="cat-'),
-                "docs": ('id="documents"', 'id="doc-venue-structure"', 'id="projects"', 'id="project-amd-mining"',
+                "links": ('id="filter"', 'id="cat-'),
+                "docs": ('id="documents"', 'id="doc-venue-structure"', 'id="project-amd-mining"',
                          'id="project-swapnet-tools"'),
                 "infra": ('id="yourself"', 'id="managed"', 'id="roles"', 'id="role-full-node"', 'id="map"',
-                          'class="c-map__svg c-map__svg--wide"', 'class="c-map__svg c-map__svg--narrow"',
+                          'class="d02-map__svg d02-map__svg--wide"', 'class="d02-map__svg d02-map__svg--narrow"',
                           'id="edge-1"', 'id="report"', 'href="https://github.com/MendeMatthias/easynode"'),
                 "dev": ('id="begin"', 'id="levels"', 'id="level-basic"', 'id="brief"', 'id="rules"',
-                        'id="contribute"', 'id="ai-prompt"', 'data-copy="ai-prompt"', 'data-copied="',
-                        'data-copy-hint', 'data-copy-status', 'href="/llms.txt"', 'href="/llms-full.txt"',
-                        'class="c-subnav"', 'href="{work}#lanes"'),
+                        'id="contribute"', 'id="ai-prompt"', 'data-d02-copy="ai-prompt"', 'data-copied="',
+                        'data-d02-copy-hint', 'data-d02-copy-status', 'href="/llms.txt"', 'href="/llms-full.txt"',
+                        'class="d02-subnav"', 'href="{work}#lanes"'),
                 "dev-work": ('id="coverage"', 'id="coverage-weekly"', 'id="lanes"', 'id="group-area"',
-                             '<span class="c-tag">A-WALLET</span>', 'id="classes"', 'id="flow"', 'id="gates"',
+                             '<span class="d02-wl__id">A-WALLET</span>', 'id="classes"', 'id="flow"', 'id="gates"',
                              'id="rhythm"', 'id="lane-A-WALLET"', 'id="class-K01"', 'id="area-wallet"',
-                             'data-status="worklist"', '<meter class="c-bar', 'data-kind="area"',
+                             'data-status="worklist"', '<svg class="d02-bar"', 'data-kind="area"',
                              'data-waiting="1"', 'data-sort="lowest"', 'data-template="', 'data-waiting-only',
-                             'data-expand', 'data-reset', 'data-label-expand="', 'data-label-collapse="',
                              'data-sort-column="lowest"', 'data-sort-column="risk"', 'data-sort-column="size"',
                              'data-filter="registry"', 'data-filter="lanes"', 'data-filter="areas"',
-                             'class="c-link c-table__lane"', 'id="ci"', f'data-api="{build.CI_API}"',
+                             'class="d02-wl__link c-table__lane"', 'id="ci"', f'data-api="{build.CI_API}"',
                              f'data-repo="{build.UPSTREAM_REPO}"', f'data-job="{build.CI_JOB}"', 'data-ci="status"',
                              'data-ci="run" role="group" hidden', 'data-times="', 'data-failed-functional="',
                              'data-split="', 'data-new-failures="', 'data-ci="new-failures"', '<noscript>',
-                             'class="c-subnav"', 'href="{dev}"', 'id="owner-rules"', 'id="never"'),
+                             'class="d02-subnav"', 'href="{dev}"', 'id="owner-rules"', 'id="never"'),
             }
             for lang in build.LANGUAGES:
                 for page, needles in expected.items():
@@ -153,6 +153,7 @@ class ContentTest(unittest.TestCase):
                     self.assertIn('aria-current="page"', html)
                     for needle in needles:
                         hrefs = {"links": build.page_path(lang, "links"), "dev": build.page_path(lang, "dev"),
+                                 "learn": build.page_path(lang, "learn"),
                                  "work": build.page_path(lang, "dev-work")}
                         self.assertIn(needle.format(**hrefs), html, (lang, page))
                     for other in build.PAGES:
@@ -166,9 +167,9 @@ class ContentTest(unittest.TestCase):
             for page in build.ALL_PAGES:
                 self.assertEqual("/static/js/ci.js?v=" in read("en", page), page == "dev-work", page)
             self.assertTrue((out / "static" / "js" / "ci.js").is_file())
-            self.assertIn('href="/de/links/"', read("en", "links").split('class="c-lang"')[1])
+            self.assertIn('href="/de/links/"', read("en", "links").split('class="d02-lang"')[1])
             chinese = read("zh", "learn")
-            self.assertIn('<html lang="zh-Hans">', chinese)
+            self.assertIn('<html lang="zh-Hans" class="d02-root">', chinese)
             self.assertIn("固定供应量", chinese)
             self.assertIn("translations/zh.yaml", chinese)
             self.assertNotIn("translations/", english)
@@ -178,8 +179,8 @@ class ContentTest(unittest.TestCase):
             for lang in build.LANGUAGES:
                 written, other = (",", r"\.") if lang in ("de", "es", "fr") else (r"\.", ",")
                 space = "\u202f" if lang == "fr" else "\u00a0"
-                self.assertRegex(read(lang, "dev-work"), rf"<dd>\d+{written}\d{space}%</dd>", lang)
-                self.assertNotRegex(read(lang, "dev-work"), rf"<dd>\d+{other}\d\s%</dd>", lang)
+                self.assertRegex(read(lang, "dev-work"), rf'class="d02-cov2__fig">\d+{written}\d{space}%<', lang)
+                self.assertNotRegex(read(lang, "dev-work"), rf'class="d02-cov2__fig">\d+{other}\d\s%<', lang)
 
     def test_every_content_text_is_translated(self) -> None:
         page = build.load_community(build.ROOT / "content" / "community.yaml")
@@ -219,7 +220,7 @@ class ContentTest(unittest.TestCase):
 
         hub = build.load_hub(build.ROOT / "content" / "hub.yaml")
         template = (build.ROOT / "templates" / "dev-work.html.j2").read_text(encoding="utf-8")
-        sorts = re.search(r"\{% for key in \(([^)]*)\) %\}\s*<button[^>]*data-sort=", template).group(1)
+        sorts = re.search(r"\{%-? for key in \(([^)]*)\) %\}\s*<button[^>]*data-sort=", template).group(1)
         self.assertEqual(array("STATUSES"), build.STATUSES)
         self.assertEqual(array("KINDS"), get_args(build.LaneKind))
         self.assertEqual(set(array("KINDS")), {group.id for group in hub.lanes.groups})
@@ -797,7 +798,7 @@ class PageTest(unittest.TestCase):
                 path = build.page_path(lang, page_id).strip("/")
                 html = (self.out / path / "index.html").read_text(encoding="utf-8")
                 with self.subTest(lang=lang, page=page_id):
-                    block = html.split('class="c-next"')[1].split("</nav>")[0]
+                    block = html.split('class="d02-next"')[1].split("</nav>")[0]
                     hrefs = re.findall(r'href="([^"]+)"', block)
                     self.assertEqual(hrefs, [build.page_path(lang, target) + anchor for _, target, anchor in links])
 
@@ -822,7 +823,7 @@ class PageTest(unittest.TestCase):
                 scripts = re.findall(r'<script src="/static/js/([a-z]+)\.js\?v=[0-9a-f]{12}"( defer)?></script>', html)
                 self.assertEqual(html.count("<script"), len(scripts))
                 developers = page.parent.name == "work" and page.parent.parent.name == "dev"
-                expected = [("theme", ""), ("community", " defer")] + ([("ci", " defer")] if developers else [])
+                expected = [("theme", ""), ("community", " defer"), ("design", " defer")] + ([("ci", " defer")] if developers else [])
                 self.assertEqual(scripts, expected)
                 for tag, attrs in tags(html):
                     self.assertNotIn(tag, ("img", "iframe", "object", "embed", "base"))
@@ -840,7 +841,7 @@ class PageTest(unittest.TestCase):
             found = tags(page)
             ids = [attrs["id"] for _, attrs in found if attrs.get("id")]
             self.assertEqual(len(ids), len(set(ids)), "duplicate ids")
-            bar = page.split('class="c-jump c-jump--page"')[1].split("</nav>")[0]
+            bar = page.split('class="d02-rail"')[1].split("</nav>")[0]
             self.assertEqual(tuple(re.findall(r'href="#([^"]+)"', bar)), nav)
             for anchor in re.findall(r'href="#([^"]+)"', page):
                 self.assertIn(anchor, ids)
@@ -853,14 +854,14 @@ class PageTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)), "duplicate ids")
         for tag, attrs in found:
             classes = (attrs.get("class") or "").split()
-            if "c-filter" in classes or "c-btn--copy" in classes:
+            if "c-filter" in classes or "d02-term__copy" in classes:
                 self.assertIn("hidden", attrs, (tag, classes))
-            for name in ("aria-labelledby", "data-copy"):
+            for name in ("aria-labelledby", "data-d02-copy"):
                 if attrs.get(name):
                     self.assertIn(attrs[name], ids, (tag, name))
         rows = [attrs for tag, attrs in found if tag == "tr" and "data-status" in attrs]
         self.assertEqual(len(rows), 20)
-        cards = [attrs for tag, attrs in found if tag == "article" and "c-lane" in (attrs.get("class") or "").split()]
+        cards = [attrs for tag, attrs in found if "c-lane" in (attrs.get("class") or "").split()]
         self.assertEqual(len(cards), 16)
         for attrs in rows + cards:
             self.assertNotIn("hidden", attrs)
@@ -870,24 +871,22 @@ class PageTest(unittest.TestCase):
         # The prompt is English on every page and is not machine-translated before it is copied.
         pre = next(attrs for tag, attrs in tags(start) if tag == "pre" and attrs.get("id") == "ai-prompt")
         for tag, attrs in tags(start):
-            if "c-btn--copy" in (attrs.get("class") or "").split():
+            if "d02-term__copy" in (attrs.get("class") or "").split():
                 self.assertIn("hidden", attrs)
-                self.assertIn(attrs["data-copy"], {a.get("id") for _, a in tags(start)})
+                self.assertIn(attrs["data-d02-copy"], {a.get("id") for _, a in tags(start)})
         self.assertEqual((pre.get("lang"), pre.get("translate"), pre.get("role")), ("en", "no", "region"))
         for tag, attrs in found:
             classes = (attrs.get("class") or "").split()
             # A scrolling table can be reached and scrolled with the keyboard.
-            if "c-table-wrap" in classes:
+            if "d02-scroll" in classes:
                 self.assertEqual((attrs.get("tabindex"), attrs.get("role")), ("0", "region"), attrs)
                 self.assertIn("aria-labelledby", attrs)
             # A note in a table is a span; a cell keeps its table layout.
             if tag in ("td", "th"):
                 self.assertNotIn("c-table__note", classes)
-        self.assertEqual(html.count('class="c-steps__exit"'), 2)
-        for first, end in (('id="area-wallet"', "</tr>"), ('id="lane-A-WALLET"', "</article>")):
-            part = html.split(first)[1].split(end)[0]
-            self.assertEqual(re.findall(r'<meter class="c-bar[^"]*" min="0" max="100" value="([0-9.]+)"', part),
-                             ["37.4", "63.0"], first)
+        self.assertEqual(html.count('class="d02-is-exit"'), 2)
+        part = html.split('id="area-wallet"')[1].split("</tr>")[0]
+        self.assertEqual(re.findall(r'<rect class="d02-bar__fill" x="0" y="0" width="([0-9.]+)"', part), ["37.4", "63.0"])
 
     def test_each_lane_card_names_its_owner_and_second_pass(self) -> None:
         """The handles on the cards are the hub's; a lane with an owner never waits for one."""
@@ -898,7 +897,7 @@ class PageTest(unittest.TestCase):
             html = (self.out / build.page_path(lang, "dev-work").strip("/") / "index.html").read_text(encoding="utf-8")
             for lane in data["lanes"]:
                 with self.subTest(lang=lang, lane=lane["id"]):
-                    head, card = html.split(f'id="lane-{lane["id"]}"')[1].split("</article>")[0].split(">", 1)
+                    head, card = html.split(f'id="lane-{lane["id"]}"')[1].split("</details>")[0].split(">", 1)
                     shown = []
                     for key in ("hub.lane.owner", "hub.lane.second"):
                         row = re.search(rf"<dt>{re.escape(ui[key])}</dt>\s*<dd>([^<]*)</dd>", card)
@@ -923,8 +922,8 @@ class PageTest(unittest.TestCase):
                 commit=m.commit, date=m.date.isoformat(), head=m.head,
             )
             with self.subTest(lang=lang):
-                # Coverage tiles, classes, lanes and gates.
-                self.assertEqual(html.count(str(escape(caption))), 4)
+                # One caption at the top of the page covers every section below it.
+                self.assertEqual(html.count(str(escape(caption))), 1)
                 for value in values:
                     self.assertIn(value, caption)
 
@@ -1041,7 +1040,7 @@ class DeveloperPagesTest(unittest.TestCase):
         return (self.out / build.page_path(lang, page).strip("/") / "index.html").read_text(encoding="utf-8")
 
     def ids(self, html: str) -> set[str]:
-        main = html.split('<main id="main">')[1].split("</main>")[0]
+        main = html.split('<main id="main"')[1].split(">", 1)[1].split("</main>")[0]
         return {attrs["id"] for _, attrs in tags(main) if attrs.get("id")}
 
     def test_the_work_page_sits_below_the_developers_page(self) -> None:
@@ -1055,11 +1054,11 @@ class DeveloperPagesTest(unittest.TestCase):
             for page in ("dev", "dev-work"):
                 html = self.read(lang, page)
                 with self.subTest(lang=lang, page=page):
-                    menu = html.split('class="c-menu"')[1].split("</nav>")[0]
+                    menu = html.split('class="d02-nav"')[1].split("</nav>")[0]
                     self.assertEqual(re.findall(r'href="([^"]+)" aria-current="page"', menu), [build.page_path(lang, "dev")])
-                    sub = html.split('class="c-subnav"')[1].split("</nav>")[0]
+                    sub = html.split('class="d02-subnav"')[1].split("</nav>")[0]
                     links = re.findall(r'href="([^"]+)"', sub)
-                    self.assertEqual(links, [build.page_path(lang, "dev"), build.page_path(lang, "dev-work")])
+                    self.assertEqual(links, [build.page_path(lang, p) for p in ("dev", "dev-work", "docs")])
                     self.assertEqual(re.findall(r'href="([^"]+)" aria-current="page"', sub), [build.page_path(lang, page)])
                     # Every language version of a sub-page points at the same sub-page in the others.
                     for code in build.LANGUAGES:
@@ -1085,7 +1084,7 @@ class DeveloperPagesTest(unittest.TestCase):
     def test_the_start_page_points_ai_tools_at_the_files_for_them(self) -> None:
         for lang in build.LANGUAGES:
             html = self.read(lang, "dev")
-            files = html.split('class="c-ai-files"')[1].split("</ul>")[0]
+            files = html.split('d02-ai-files"')[1].split("</ul>")[0]
             for name in ("llms.txt", "llms-full.txt"):
                 self.assertIn(f'href="/{name}"', files)
                 self.assertTrue((self.out / name).is_file(), name)
@@ -1126,14 +1125,14 @@ class ProjectsTest(unittest.TestCase):
             html = self.read(lang, "docs")
             with self.subTest(lang=lang):
                 self.assertLess(html.index('id="projects"'), html.index('id="documents"'))
-                cards = re.findall(r'<article class="c-audience c-role c-project" id="project-([a-z-]+)">', html)
+                cards = re.findall(r'<section class="d02-step" id="project-([a-z-]+)"', html)
                 self.assertEqual(cards, [p.id for p in self.projects.projects])
                 self.assertIn('id="doc-roadmap"', html)
 
     def test_every_card_cites_its_sources_and_its_links_resolve(self) -> None:
         html = self.read("en", "docs")
         for project in self.projects.projects:
-            card = html.split(f'id="project-{project.id}"')[1].split("</article>")[0]
+            card = html.split(f'id="project-{project.id}"')[1].split("</section>")[0]
             with self.subTest(project=project.id):
                 self.assertGreaterEqual(len(project.cites), 1)
                 for cite in project.cites:
@@ -1158,13 +1157,16 @@ class ProjectsTest(unittest.TestCase):
             docs, infra, dev = (build.page_path(lang, p) for p in ("docs", "infra", "dev-work"))
             with self.subTest(lang=lang):
                 self.assertIn(f'href="{docs}#projects"', self.read(lang, "infra"))
-                home = self.read(lang, "home")
-                nodes = home.split('id="nodes"')[1].split("</article>")[0]
+                # The start page leads to each lane; the lane with its links is on the Learn page.
+                home, learn = self.read(lang, "home"), self.read(lang, "learn")
+                for lane in ("nodes", "developers", "newcomers"):
+                    self.assertIn(f'href="{build.page_path(lang, "learn")}#lane-{lane}"', home)
+                nodes = learn.split('id="lane-nodes"')[1].split("</section>")[0]
                 self.assertIn(f'href="{infra}"', nodes)
-                devs = home.split('id="developers"')[1].split("</article>")[0]
+                devs = learn.split('id="lane-developers"')[1].split("</section>")[0]
                 self.assertIn(f'href="{docs}"', devs)
                 self.assertIn(f'href="{dev}"', devs)
-                newcomers = home.split('id="newcomers"')[1].split("</article>")[0]
+                newcomers = learn.split('id="lane-newcomers"')[1].split("</section>")[0]
                 links = re.findall(r'href="([^"]+)"', newcomers)
                 self.assertEqual(links[0], build.page_path(lang, "learn"))
 
@@ -1207,9 +1209,9 @@ class InfraTest(unittest.TestCase):
         for lang in build.LANGUAGES:
             html = self.read(lang)
             self.assertIn('aria-current="page"', html)
-            menu = html.split('class="c-menu"')[1].split("</nav>")[0]
+            menu = html.split('class="d02-nav"')[1].split("</nav>")[0]
             hrefs = re.findall(r'href="([^"]+)"', menu)
-            self.assertEqual(hrefs, [build.page_path(lang, page) for page in build.PAGES], lang)
+            self.assertEqual(hrefs, [build.page_path(lang, page) for page in ("home", "infra", "network", "links", "dev")], lang)
 
     def test_every_link_resolves(self) -> None:
         for lang in build.LANGUAGES:
@@ -1259,7 +1261,7 @@ class InfraTest(unittest.TestCase):
             html = self.read(lang)
             found = tags(html)
             ids = {attrs["id"] for _, attrs in found if attrs.get("id")}
-            svgs = re.findall(r"<svg [^>]*>.*?</svg>", html, flags=re.S)
+            svgs = re.findall(r'<svg class="d02-map__svg[^>]*>.*?</svg>', html, flags=re.S)
             with self.subTest(lang=lang):
                 self.assertEqual(len(svgs), len(build.LAYOUTS))
                 for svg in svgs:
@@ -1268,7 +1270,7 @@ class InfraTest(unittest.TestCase):
                     title_id, desc_id = head["aria-labelledby"].split()
                     self.assertRegex(svg, rf'<title id="{title_id}">[^<]+</title>')
                     self.assertRegex(svg, rf'<desc id="{desc_id}">[^<]+</desc>')
-                    self.assertIn('class="c-map__arrows" aria-hidden="true"', svg)
+                    self.assertIn('class="d02-map__arrows" aria-hidden="true"', svg)
                     for tag, attrs in tags(svg):
                         if tag == "a":
                             self.assertTrue(attrs.get("aria-label"), attrs)
@@ -1309,7 +1311,7 @@ class InfraTest(unittest.TestCase):
         without = {role.id for role in self.infra.roles if role.guide is None}
         self.assertEqual(without, {"ci-runner", "guix"})
         for role in self.infra.roles:
-            card = unescape(html.split(f'id="role-{role.id}"')[1].split("</article>")[0])
+            card = unescape(html.split(f'id="role-{role.id}"')[1].split("</details>")[0])
             self.assertEqual(coming in card, role.guide is None, role.id)
             if role.coming is not None:
                 self.assertIn(role.coming.en, card)
@@ -1322,7 +1324,7 @@ class InfraTest(unittest.TestCase):
             self.assertIn(f'href="{self.infra.private_route}"', report)
             self.assertIn(f'href="{self.infra.policy}"', report)
             for role in self.infra.roles:
-                card = html.split(f'id="role-{role.id}"')[1].split("</article>")[0]
+                card = html.split(f'id="role-{role.id}"')[1].split("</details>")[0]
                 self.assertEqual('href="#report"' in card, role.security, (lang, role.id))
         self.assertTrue(all(role.security for role in self.infra.roles if role.kind == "testing"))
         self.assertTrue(next(role for role in self.infra.roles if role.id == "signer").security)
@@ -1392,7 +1394,7 @@ class InfraTest(unittest.TestCase):
                 self.assertLess(html.index('id="paths"'), html.index('id="home-node"'))
                 self.assertLess(html.index('id="home-node"'), html.index('id="roles"'))
                 box = html.split('id="home-node"')[1].split("</section>")[0]
-                self.assertEqual(re.findall(r'class="c-home__point" id="home-([a-z]+)"', box), ["privacy", "reach"])
+                self.assertEqual(re.findall(r'class="d02-card" id="home-([a-z]+)"', box), ["privacy", "reach"])
                 # The facts that must survive translation: the two ports btxd maps, the safe
                 # settings and the switch for the update checks.
                 for fact in ("19335", "29447", "natpmp=0", "modelnet=0", "autoupdate=0"):
@@ -1405,7 +1407,8 @@ class InfraTest(unittest.TestCase):
                 self.assertLess(html.index('id="before-installing"'), html.index('id="roles"'))
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="before-installing"', home)
-        self.assertIn('href="/infra/#before-installing"', home)
+        learn = (self.out / "learn" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/infra/#before-installing"', learn.split('id="lane-nodes"')[1].split("</section>")[0])
 
     def test_the_home_node_box_names_no_price(self) -> None:
         data = json.loads(json.dumps(self.raw, default=str))

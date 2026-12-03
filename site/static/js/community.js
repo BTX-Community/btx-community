@@ -865,7 +865,7 @@
 
   // Sections of the developers page that moved to its sub-page "Ongoing work" (/dev/work/).
   var DEV_MOVED = new RegExp(
-    "^((coverage|classes|lanes|flow|gates|ci|rhythm|owner-rules)(-title)?|coverage-weekly|never|sweeps-title|runs-title|areas(-title)?|" +
+    "^((coverage|classes|lanes|flow|gates|ci|rhythm|owner-rules|handbook)(-title)?|coverage-weekly|never|sweeps-title|runs-title|areas(-title)?|" +
     "baselines-title|registry|routes-title|escalation-title|week-title|gates-(ci|release)-title|" +
     "(figure|run|area|baseline|class|group|lane|route|gate|day|phase)-[A-Za-z0-9_-]+)$"
   );

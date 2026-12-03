@@ -1,15 +1,40 @@
+{#- The frame every page shares (layout "Matrix", from draft 02 with the site's fonts). A page sets
+    heading, crumb and, for a reading page, steps = [(id, label, count)] and guide (true: numbered
+    steps with a progress bar). The start page fills block "home"; every other page fills block
+    "content". -#}
+{%- set menu = [
+  ("start", ui["menu.start"], nav_href.home),
+  ("take-part", ui["menu.take_part"], nav_href.infra),
+  ("network", ui["menu.network"], nav_href.network),
+  ("directory", ui["menu.directory"], nav_href.links),
+  ("build", ui["menu.build"], nav_href.dev),
+] -%}
+{%- set section_of = {"home": "start", "learn": "start", "infra": "take-part", "network": "network",
+                      "links": "directory", "dev": "build", "dev-work": "build", "docs": "build"} -%}
+{%- set subpages = {
+  "start": [("home", ui["menu.overview"], nav_href.home), ("learn", ui["menu.learn"], nav_href.learn)],
+  "build": [("dev", ui["subnav.dev"], nav_href.dev), ("dev-work", ui["subnav.dev-work"], nav_href["dev-work"]), ("docs", ui["menu.projects"], nav_href.docs)],
+} -%}
+{%- set current = section_of.get(subpage, "start") -%}
+{%- set menu_label = {"start": ui["menu.start"], "build": ui["menu.build"]} -%}
+{%- set _steps = steps if steps is defined else [] -%}
+{%- set _guide = guide if guide is defined else false -%}
+{%- set _lead = lead if lead is defined else none -%}
+{%- set _badges = badges if badges is defined else [] -%}
+{%- set _onward = onward if onward is defined else [] -%}
+{%- set _home = subpage == "home" -%}
 <!doctype html>
-<html lang="{{ html_lang }}">
+<html lang="{{ html_lang }}" class="d02-root">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page_description }}">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
   {% if noindex is defined and noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <title>{% if page_title %}{{ page_title }} · {% endif %}{{ ui["title"] }}</title>
-  {% for code, tag, name, href in alternates %}
+  {%- for code, tag, name, href in alternates %}
   <link rel="alternate" hreflang="{{ tag }}" href="{{ href }}">
-  {% endfor %}
+  {%- endfor %}
   <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="{{ icon_url }}" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -17,54 +42,168 @@
   <link rel="stylesheet" href="{{ css_url }}">
   <script src="{{ theme_js_url }}"></script>
   <script src="{{ js_url }}" defer></script>
+  <script src="{{ design_js_url }}" defer></script>
 {%- block scripts %}{% endblock %}
 </head>
-<body class="c">
-  <a class="c-skip" href="#main">{{ ui["skip"] }}</a>
-  <div class="c-shell">
-    <header class="c-top">
-      <a class="c-logo" href="{{ nav_href.home }}"><span class="c-logo__mark" aria-hidden="true"></span>BTX <span class="c-logo__slash">//</span> COMMUNITY</a>
-      <nav class="c-menu" aria-label="{{ ui['nav.label'] }}">
-        {% for id, label, href in nav %}
-        <a class="c-menu__link{% if id == page %} c-menu__link--active{% endif %}" href="{{ href }}"{% if id == page %} aria-current="page"{% endif %}>{{ label }}</a>
-        {% endfor %}
+<body class="d02">
+  <a class="d02-skip" href="#main">{{ ui["skip"] }}</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="{{ nav_href.home }}">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          {%- for row in range(3) %}{% for col in range(3) %}
+          <rect class="d02-logo__cell{% if row == 1 and col == 1 %} d02-logo__cell--on{% endif %}" x="{{ col * 9 }}" y="{{ row * 9 }}" width="7" height="7"/>
+          {%- endfor %}{% endfor %}
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, {{ ui["logo.start"] }}</span>
+      </a>
+      <nav class="d02-nav" aria-label="{{ ui['nav.label'] }}">
+        {%- for id, label, href in menu %}
+        <a class="d02-nav__a" href="{{ href }}"{% if id == current %} aria-current="page"{% endif %}>{{ label }}</a>
+        {%- endfor %}
       </nav>
-      <button class="c-theme" type="button" data-theme-switch data-to-light="{{ ui['theme.to_light'] }}" data-to-dark="{{ ui['theme.to_dark'] }}" aria-label="{{ ui['theme.to_light'] }}" hidden></button>
-      <details class="c-lang">
-        <summary class="c-chip c-chip--active" aria-label="{{ ui['lang.label'] }}: {{ ui['lang_name'] }}">{{ lang | upper }} <span aria-hidden="true">▾</span></summary>
-        <nav class="c-lang__list" aria-label="{{ ui['lang.label'] }}">
-          {% for code, tag, name, href in alternates %}
-          <a class="c-lang__item{% if code == lang %} c-lang__item--active{% endif %}" href="{{ href }}" hreflang="{{ tag }}" lang="{{ tag }}"{% if code == lang %} aria-current="true"{% endif %}><span class="c-lang__code">{{ code | upper }}</span> {{ name }}</a>
-          {% endfor %}
-        </nav>
-      </details>
-    </header>
-
-    <aside class="c-badge c-live--unknown" id="status-badge" data-api="{{ status_api }}" data-lang="{{ lang }}" aria-label="{{ ui['live.title'] }}">
-      <a class="c-badge__head" href="{{ nav_href.network }}"><span class="c-pulse" aria-hidden="true"></span><span data-live="overall" data-label-normal="{{ ui['overall.normal'] }}" data-label-degraded="{{ ui['overall.degraded'] }}" data-label-incident="{{ ui['overall.incident'] }}">{{ ui["live.title"] }}</span></a>
-      <span class="c-badge__row"><span>{{ ui["badge.block"] }}</span> <b data-live="height">–</b></span>
-      <span class="c-badge__row"><span>{{ ui["badge.release"] }}</span> <b data-live="release">–</b></span>
-      <span class="c-badge__row"><span>{{ ui["live.on_release"] }}</span> <b data-live="on-release" data-template="{{ ui['badge.nodes'] }}">–</b></span>
-      <a class="c-link c-badge__link" href="{{ status_page }}" rel="noopener noreferrer">{{ ui["live.details"] }} ↗</a>
-      <span class="c-badge__time" data-live="updated" data-template="{{ ui['live.updated'] }}"></span>
-      <div class="c-badge__fork" data-live="fork" data-template="{{ ui['fork.row'] }}" hidden>
-        <strong>{{ ui["fork.title"] }}</strong>
-        <ul data-live="fork-rows"></ul>
-        <a class="c-link" href="{{ releases_url }}" rel="noopener noreferrer">{{ ui["fork.releases"] }} ↗</a>
+      <div class="d02-tools">
+        {%- if not _home %}
+        {#- The live state on every page: always a word, never only a colour. #}
+        <a class="d02-pill" id="status-badge" href="{{ nav_href.network }}" data-api="{{ status_api }}" data-lang="{{ lang }}">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">{{ ui["live.status"] }}: </span><span data-live="overall" data-label-normal="{{ ui['overall.normal'] }}" data-label-degraded="{{ ui['overall.degraded'] }}" data-label-incident="{{ ui['overall.incident'] }}">{{ ui["live.nodata"] }}</span><span class="d02-pill__h"><span class="d02-sr">, {{ ui["live.height"] }} </span><span data-live="height"></span></span>
+        </a>
+        {%- endif %}
+        <a class="d02-tool d02-tool--search" href="{{ nav_href.links }}#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">{{ ui["search"] }}</span><span class="d02-sr"> {{ ui["search.where"] }}</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="{{ ui['lang.label'] }}: {{ ui['lang_name'] }}"><span aria-hidden="true">{{ lang | upper }}</span></summary>
+          <nav class="d02-lang__list" aria-label="{{ ui['lang.label'] }}">
+            {%- for code, tag, name, href in alternates %}
+            <a class="d02-lang__a" href="{{ href }}" hreflang="{{ tag }}" lang="{{ tag }}"{% if code == lang %} aria-current="true"{% endif %}><span class="d02-lang__code">{{ code | upper }}</span> {{ name }}</a>
+            {%- endfor %}
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="{{ ui['theme.to_light'] }}" data-to-dark="{{ ui['theme.to_dark'] }}" aria-label="{{ ui['theme.to_light'] }}" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">{{ ui["menu.open"] }}</span></summary>
+          <nav class="d02-sheet" aria-label="{{ ui['nav.label'] }}">
+            <ul class="d02-sheet__list">
+              {%- for id, label, href in menu %}
+              <li><a class="d02-sheet__a" href="{{ href }}"{% if id == current %} aria-current="page"{% endif %}><span class="d02-sheet__n" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>{{ label }}</a>
+                {%- if id in subpages %}
+                <ul class="d02-sheet__sub">
+                  {%- for sid, slabel, shref in subpages[id] %}
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="{{ shref }}"{% if sid == subpage %} aria-current="page"{% endif %}>{{ slabel }}</a></li>
+                  {%- endfor %}
+                </ul>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ul>
+          </nav>
+        </details>
       </div>
-    </aside>
-    <main id="main">
+    </div>
+    {%- if current in subpages %}
+    <nav class="d02-subnav" aria-label="{{ menu_label[current] }}">
+      <div class="d02-wrap d02-subnav__in">
+        {%- for sid, slabel, shref in subpages[current] %}
+        <a class="d02-subnav__a" href="{{ shref }}"{% if sid == subpage %} aria-current="page"{% endif %}>{{ slabel }}</a>
+        {%- endfor %}
+      </div>
+    </nav>
+    {%- endif %}
+  </header>
+{%- if _home %}
+  <main id="main" class="d02-home">
+{% block home %}{% endblock %}
+  </main>
+{%- else %}
+  <div class="d02-wrap d02-read">
+    {%- if _steps %}
+    <nav class="d02-rail" aria-label="{{ ui['steps.guide'] if _guide else ui['steps.page'] }}" data-rail>
+      <p class="d02-rail__k">{{ ui["steps.short"] if _guide else ui["steps.page"] }}</p>
+      <ol class="d02-rail__list">
+        {%- for id, label, count in _steps %}
+        <li><a class="d02-rail__a" href="#{{ id }}"><span class="d02-rail__n" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span><span class="d02-rail__t">{{ label }}</span>{% if count %}<span class="d02-rail__c">{{ count }}</span>{% endif %}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
+    <main id="main" class="d02-main{% if not _steps %} d02-main--wide{% endif %}">
+      <header class="d02-head">
+        <p class="d02-mark">// {{ crumb | lower }}</p>
+        <h1 class="d02-h1">{{ heading }}</h1>
+        {%- if _lead %}
+        <p class="d02-lead">{{ _lead }}</p>
+        {%- endif %}
+        {%- if _badges %}
+        <p class="d02-badges">
+          {%- for kind, text in _badges %}
+          <span class="d02-badge d02-badge--{{ kind }}">{{ text }}</span>
+          {%- endfor %}
+        </p>
+        {%- endif %}
+        {%- if _guide and _steps %}
+        <div class="d02-progress" data-progress>
+          {%- set now = '<span data-progress-now>01</span>' | safe %}
+          <p class="d02-progress__label">{{ (ui["progress"] | e).replace("{now}", now).replace("{total}", "%02d" | format(_steps | length)) }}</p>
+          <ol class="d02-progress__bar" aria-hidden="true">
+            {%- for id, label, count in _steps %}
+            <li class="d02-progress__seg{% if loop.first %} is-done{% endif %}"></li>
+            {%- endfor %}
+          </ol>
+        </div>
+        {%- endif %}
+      </header>
+      {%- if _steps %}
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">{{ ui["steps.guide"] if _guide else ui["steps.page"] }} <span class="d02-otp__c">{{ _steps | length }}</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          {%- for id, label, count in _steps %}
+          <li><a class="d02-otp__a" href="#{{ id }}"><span class="d02-rail__n" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>{{ label }}{% if count %} <span class="d02-rail__c">{{ count }}</span>{% endif %}</a></li>
+          {%- endfor %}
+        </ol>
+      </details>
+      {%- endif %}
 {% block content %}{% endblock %}
+      {%- if _onward %}
+      <nav class="d02-next" aria-label="{{ ui['next.title'] }}">
+        {%- set first = _onward[0] %}
+        <a class="d02-next__card" href="{{ first[1] }}">
+          <span class="d02-next__k">{{ ui["next.short"] }} · {{ first[0] }}</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        {%- if _onward | length > 1 %}
+        <ul class="d02-next__more">
+          {%- for label, href in _onward[1:] %}
+          <li><a href="{{ href }}">{{ label }} <span aria-hidden="true">→</span></a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+      <p class="d02-edit">{{ ui["edit.ask"] }} <a href="{{ repo_url }}/tree/main/site/content" rel="noopener noreferrer">{{ ui["edit.link"] }} ↗</a></p>
     </main>
-
-    <footer class="c-footer">
-      <p>{{ ui["disclaimer"] }}</p>
-      {% if translated %}<p class="c-muted">{{ ui["translation.note"] }} <a class="c-link" href="{{ translation_url }}" rel="noopener noreferrer">{{ ui["translation.fix"] }} ↗</a></p>{% endif %}
-      <p>
-        <a class="c-link" href="{{ repo_url }}" rel="noopener noreferrer">{{ ui["repo"] }} ↗</a>
-      </p>
-      <p class="c-muted">{{ version }}</p>
-    </footer>
   </div>
+{%- endif %}
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="{{ ui['foot.nav'] }}">
+        {%- for id, label, href in menu %}
+        <a href="{{ href }}">{{ label }}</a>
+        {%- endfor %}
+        <a href="{{ nav_href.learn }}">{{ ui["menu.learn"] }}</a>
+        <a href="{{ nav_href.docs }}">{{ ui["menu.projects"] }}</a>
+      </nav>
+      <p class="d02-foot__t">{{ ui["disclaimer"] }}</p>
+      <p class="d02-foot__t d02-foot__arrows">{{ ui["foot.arrows"] }}</p>
+      {%- if translated %}
+      <p class="d02-foot__t">{{ ui["translation.note"] }} <a href="{{ translation_url }}" rel="noopener noreferrer">{{ ui["translation.fix"] }} ↗</a></p>
+      {%- endif %}
+      <p class="d02-foot__t"><a href="{{ repo_url }}" rel="noopener noreferrer">{{ ui["repo"] }} ↗</a> · <span class="d02-mono">{{ version }}</span></p>
+    </div>
+  </footer>
 </body>
 </html>
