@@ -23,6 +23,6 @@ next to the font files.
 | `OverpassMono-700-latin-ext.woff2` | same, `files/overpass-mono-latin-ext-700-normal.woff2` | `ff66a63c1cac2b98922c6e7810542d123074388c246fbb025662ab93bd64527e` |
 | `OFL-OverpassMono.txt` | same, `LICENSE` | – |
 
-Overpass and Overpass Mono (drafts 04 and 05, which asked Google Fonts for them): downloaded 2026-11-22 from
+Overpass and Overpass Mono (drafts 01 and 02, imported as 04 and 05, which asked Google Fonts for them): downloaded 2026-11-22 from
 `https://cdn.jsdelivr.net/npm/@fontsource/overpass@5.3.0/` and `https://cdn.jsdelivr.net/npm/@fontsource/overpass-mono@5.3.0/`.
 Upstream: <https://github.com/RedHatOfficial/Overpass>.
