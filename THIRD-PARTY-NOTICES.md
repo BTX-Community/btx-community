@@ -37,13 +37,5 @@ The design drafts under `/new/` ship their own webfonts in `site/static/fonts/ne
 the SIL Open Font License 1.1 with its licence text next to the font files. Where each file comes
 from, with its SHA-256, is listed in `site/static/fonts/new/SOURCES.md`.
 
-- Instrument Serif: Copyright 2022 The Instrument Serif Project Authors
-  (<https://github.com/Instrument/instrument-serif>).
-- Space Grotesk: Copyright 2020 The Space Grotesk Project Authors
-  (<https://github.com/floriankarsten/space-grotesk>).
-- Unbounded: Copyright 2022 The Unbounded Project Authors
-  (<https://github.com/googlefonts/unbounded>).
-- Merriweather: Copyright 2024 The Merriweather Project Authors
-  (<https://github.com/EbenSorkin/Merriweather4>), with Reserved Font Name "Merriweather".
 - Overpass and Overpass Mono: Copyright 2021 The Overpass Project Authors
   (<https://github.com/RedHatOfficial/Overpass>).

@@ -1,4 +1,5 @@
-// btx-community.com, design draft 02 (/new/design02/) only: the dark and light theme. Loaded in
+// btx-community.com, design draft 02 with the site fonts (/new/design02_font1/) only: the dark and
+// light theme. Loaded in
 // <head> without defer, so a stored choice is set on <html> before the page is drawn. Without a
 // stored choice, and without JavaScript, the draft is dark. The choice is kept in localStorage on
 // this device only, under its own key, so it does not change the theme of the live site.

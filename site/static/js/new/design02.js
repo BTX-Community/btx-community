@@ -1,4 +1,5 @@
-// btx-community.com, design draft 02 (/new/design02/) only. community.js and ci.js fill the live
+// btx-community.com, design draft 02 with the site fonts (/new/design02_font1/) only. community.js
+// and ci.js fill the live
 // data as on the live site; this adds what the draft has on top:
 // 1. The A × B = C animation in the hero: one cell of C per 0.9 s, 16 steps, then again. It has a
 //    pause button and starts paused when the reader asks for reduced motion.
