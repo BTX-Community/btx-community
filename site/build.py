@@ -2672,6 +2672,7 @@ def context(
         "version": version,
         "css_url": asset_url("css/community.css"),
         "js_url": asset_url("js/community.js"),
+        "design_js_url": asset_url("js/design.js"),
         "theme_js_url": asset_url("js/theme.js"),
         "redirect_js_url": asset_url("js/redirect.js"),
         "ci_js_url": asset_url("js/ci.js"),
@@ -3020,7 +3021,7 @@ def build(out: Path, version: str) -> None:
     for page_id in DRAFT_PAGES:
         draft = context(page, guide, hub, texts, "en", version, "home", sayers["en"])
         draft.update(
-            page=page_id, page_title=fast_lane.title, page_lead=fast_lane.lead,
+            page=page_id, subpage=page_id, page_title=fast_lane.title, page_lead=fast_lane.lead,
             page_description=fast_lane.lead, noindex=True,
             alternates=[("en", "en", texts["en"]["lang_name"], page_path("en", page_id))],
             lane=fast_lane, lane_checked=fast_lane.checked.isoformat(),

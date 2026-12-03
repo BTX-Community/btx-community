@@ -1,6 +1,6 @@
 // btx-community.com: the light and dark theme. Loaded in <head> without defer, so a stored choice
 // is set on <html> before the page is drawn and the page does not flash in the other theme.
-// Without a stored choice, and without JavaScript, the page is light.
+// Without a stored choice, and without JavaScript, the page is dark.
 // The choice is kept in localStorage on this device only; nothing is sent anywhere.
 (function () {
   "use strict";
@@ -19,10 +19,7 @@
 
   function current() {
     var chosen = root.getAttribute("data-theme");
-    if (chosen === "light" || chosen === "dark") {
-      return chosen;
-    }
-    return "light";
+    return chosen === "light" ? "light" : "dark";
   }
 
   // The button says what a click does ("Switch to light theme"), in the page's language.
@@ -32,10 +29,7 @@
     button.setAttribute("title", text);
   }
 
-  var choice = stored();
-  if (choice) {
-    root.setAttribute("data-theme", choice);
-  }
+  root.setAttribute("data-theme", stored() || "dark");
 
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.querySelector("[data-theme-switch]");

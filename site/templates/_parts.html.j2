@@ -1,0 +1,61 @@
+{#- Small parts the pages share. -#}
+
+{% macro arrow(external) -%}<span aria-hidden="true">{% if external %}↗{% else %}→{% endif %}</span>{%- endmacro %}
+
+{% macro rel(external) -%}{% if external %} rel="noopener noreferrer"{% endif %}{%- endmacro %}
+
+{#- A step heading: the number in mono and the accent, the title in JetBrains Mono. -#}
+{% macro stephead(id, number, text, tag="h2") -%}
+<{{ tag }} class="d02-step__h" id="{{ id }}-title"><span class="d02-step__n" aria-hidden="true">{{ "%02d" | format(number) }}</span>{{ text }}</{{ tag }}>
+{%- endmacro %}
+
+{% macro note(label, body, kind="") -%}
+<p class="d02-note{% if kind %} d02-note--{{ kind }}{% endif %}"><span class="d02-note__k">{{ label }}</span><span class="d02-note__b">{{ body }}</span></p>
+{%- endmacro %}
+
+{#- The first sentence of a content text, and the rest: for short rows that keep the whole text. -#}
+{% macro first(text) -%}{% set parts = text.split(". ", 1) %}{{ parts[0] }}{% if parts | length > 1 %}.{% endif %}{%- endmacro %}
+{% macro rest(text) -%}{% set parts = text.split(". ", 1) %}{% if parts | length > 1 %}{{ parts[1] }}{% endif %}{%- endmacro %}
+
+{#- A terminal block with a Copy button (Clipboard API, design02.js). Without JavaScript or
+    without clipboard access the button stays hidden and the text can be selected by hand. -#}
+{% macro terminal(id, label, text, copy, copied, prompt=false) -%}
+<div class="d02-term">
+  <div class="d02-term__bar">
+    <span class="d02-term__k">{{ label }}</span>
+    <button type="button" class="d02-term__copy" data-d02-copy="{{ id }}" data-copied="{{ copied }}" hidden>{{ copy }}</button>
+  </div>
+  <pre class="d02-term__pre" id="{{ id }}" tabindex="0" role="region" aria-label="{{ label }}" lang="en" translate="no">{% if prompt %}<span class="d02-term__ps" aria-hidden="true">$ </span>{% endif %}{{ text }}</pre>
+  <p class="d02-sr" aria-live="polite" data-d02-copy-status="{{ id }}"></p>
+</div>
+{%- endmacro %}
+
+{#- An entry of the link list: name ↗, trust label where the data gives one, host in mono. -#}
+{% macro entry(item, ui, trust=None) -%}
+<li class="d02-entry" id="{{ item.id }}"{% if item.tags %} data-tags="{{ item.tags | join(' ') }}"{% endif %}>
+  <p class="d02-entry__head"><span class="d02-entry__num" aria-hidden="true">{{ item.number }}</span><a class="d02-entry__name" href="{{ item.url }}" rel="noopener noreferrer">{{ item.name }} <span aria-hidden="true">↗</span></a>{% if trust %} <span class="d02-trust">{{ trust }}</span>{% endif %}</p>
+  <p class="d02-entry__host">{{ item.url.split("/")[2] }}</p>
+  <p class="d02-entry__text">{{ item.description }}</p>
+  {%- if item.note %}
+  {{ note(ui["note"], item.note, "warn") }}
+  {%- endif %}
+  {%- if item.tags %}
+  <p class="d02-tags">{% for tag in item.tags %}<span class="d02-tag">{{ tag }}</span>{% endfor %}</p>
+  {%- endif %}
+</li>
+{%- endmacro %}
+
+{#- Security reports: the route of SECURITY.md in btxchain/btx, both ways it names. -#}
+{% macro report(infra, ui, id="report") -%}
+  <aside class="warnbox" role="note" id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <svg class="warnbox__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2 1 21h22L12 2Zm0 6 6.5 11h-13L12 8Zm-1 3v4h2v-4h-2Zm0 5v2h2v-2h-2Z" fill="currentColor"/></svg>
+    <div class="warnbox__body">
+      <h2 class="warnbox__title" id="{{ id }}-title">{{ infra.texts.report_title }}</h2>
+      <p>{{ infra.texts.report_text }} {{ ui["infra.report_ways"] }}</p>
+      <p class="warnbox__links">
+        <a href="{{ infra.private_route }}" rel="noopener noreferrer">{{ infra.texts.report_link }} ↗</a>
+        <a href="{{ infra.policy }}" rel="noopener noreferrer">{{ infra.texts.policy_link }} ↗</a>
+      </p>
+    </div>
+  </aside>
+{%- endmacro %}
