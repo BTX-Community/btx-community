@@ -148,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-note", required=True, help="who made it and how it arrived")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"design[0-9]{2}([a-z]|_font[0-9])?", args.name):
-        raise SystemExit("name must look like design04")
+        raise SystemExit("name must look like design01")
     target = ROOT / "new-static" / args.name
     files = target / "files"
     if target.exists():

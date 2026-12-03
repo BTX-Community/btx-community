@@ -1438,7 +1438,8 @@ class DraftsTest(unittest.TestCase):
         cls._tmp.cleanup()
 
     def test_there_is_a_draft(self) -> None:
-        self.assertTrue(self.designs)
+        # Built drafts (templates/new/) and finished static ones (new-static/) both count.
+        self.assertTrue(self.designs or build.load_static_drafts(build.ROOT / build.STATIC_DIR))
 
     def test_every_page_of_every_draft_builds_and_says_it_is_a_draft(self) -> None:
         for name, design in self.designs.items():
