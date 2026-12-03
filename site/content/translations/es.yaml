@@ -38,15 +38,6 @@ translations:
     la comunidad; para preguntas de la comunidad, usa el grupo de arriba.
 - en: The main community group on Telegram, open to everyone.
   es: El grupo principal de la comunidad en Telegram, abierto a todos.
-- en: >-
-    The archives were replaced several times under the same tag, last on 15 November 2026. The
-    current ones bundle libevent, SQLite, ZeroMQ and libgomp; only libc, libstdc++ and the NVIDIA
-    driver come from your system. Check your download against the release's SHA256SUMS.
-  es: >-
-    Los archivos se sustituyeron varias veces bajo la misma etiqueta, la última el 15 de noviembre
-    de 2026. Los actuales incluyen libevent, SQLite, ZeroMQ y libgomp; solo libc, libstdc++ y el
-    controlador de NVIDIA vienen de tu sistema. Comprueba tu descarga con el SHA256SUMS de la
-    versión.
 - en: Live census of BTX nodes and signer witness of the easyBTX team.
   es: >-
     Censo en directo de los nodos BTX y testigo de firmantes del equipo de easyBTX.
@@ -119,68 +110,6 @@ translations:
   es: 'Sin semilla significa que no hay frase semilla que respaldes tú mismo: la página dice que la clave
     se divide mediante MPC, y el acceso y la recuperación pasan por el inicio de sesión de Bonuz. Comprueba
     cómo funciona la recuperación antes de confiar en ella.'
-- en: >-
-    A full release since 15 November 2026, first published on 7 November as a pre-release. Archives
-    for Linux x86_64, with and without CUDA 13; none for macOS or Windows. It packages the 0.35
-    review branches; the 0.35 line stays open.
-  es: >-
-    Versión completa desde el 15 de noviembre de 2026; se publicó primero el 7 de noviembre como
-    versión preliminar. Archivos para Linux x86_64, con y sin CUDA 13; ninguno para macOS ni
-    Windows. Reúne las ramas de revisión de 0.35; la línea 0.35 sigue abierta.
-- en: Cross-chain swaps, off by default
-  es: Intercambios entre cadenas, desactivados por defecto
-- en: >-
-    SwapNet is built into btxd and starts only with -swapnet=1. Its keys for the other chains sit in
-    the data directory: back them up with exportswaprecovery, not by copying files. Turning it off
-    does not cancel a funded swap; refund deadlines keep running.
-  es: >-
-    SwapNet está integrado en btxd y solo arranca con -swapnet=1. Sus claves para las otras cadenas
-    están en el directorio de datos: haz la copia con exportswaprecovery, no copiando archivos.
-    Desactivarlo no cancela un intercambio ya financiado; los plazos de reembolso siguen corriendo.
-- en: Signing keeps your timelocks
-  es: Firmar ya no cambia los bloqueos de tiempo
-- en: >-
-    For a csv, cltv or refund leaf, v0.34.15 rewrote nLockTime, nSequence and version while signing.
-    signrawtransactionwithwallet and walletprocesspsbt now refuse and name the value they need,
-    unless adjust_timelocks is true.
-  es: >-
-    Con una hoja csv, cltv o de reembolso, v0.34.15 reescribía nLockTime, nSequence y la versión al
-    firmar. signrawtransactionwithwallet y walletprocesspsbt ahora se niegan e indican el valor
-    necesario, salvo con adjust_timelocks=true.
-- en: >-
-    No macOS or Windows archive: a Mac node stays on v0.34.15. The CUDA archive is built for NVIDIA
-    Blackwell (sm_120) and does not include the NVIDIA driver.
-  es: >-
-    No hay archivo para macOS ni Windows: un nodo en Mac se queda en v0.34.15. El archivo CUDA está
-    compilado para NVIDIA Blackwell (sm_120) y no incluye el controlador de NVIDIA.
-- en: >-
-    No desktop app: both archives leave out btx-qt and btx-atlas, which need a newer glibc than
-    2.38. Use btxd and btx-cli.
-  es: >-
-    Sin aplicación de escritorio: ambos archivos omiten btx-qt y btx-atlas, que necesitarían una
-    glibc más reciente que la 2.38. Usa btxd y btx-cli.
-- en: >-
-    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
-    v0.34.16 has an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for each file with
-    "shasum -a 256 <file>" ("sha256sum" on Linux).
-  es: >-
-    Las versiones recientes no traen un archivo de sumas de control firmado: el último
-    SHA256SUMS.asc fue para v0.34.6, y v0.34.16 trae un SHA256SUMS sin firmar. Compara el SHA-256
-    que GitHub muestra para cada archivo con "shasum -a 256 <archivo>" ("sha256sum" en Linux).
-- en: >-
-    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 has archives for
-    Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is no official
-    Windows build.
-  es: >-
-    Los binarios de Linux necesitan glibc 2.38 o posterior (Ubuntu 24.04, Debian 13). v0.34.16 tiene
-    archivos para Linux y Linux con CUDA; para Mac con Apple Silicon la más reciente es v0.34.15. No
-    hay compilación oficial para Windows.
-- en: >-
-    Release candidates (rc) are for testing. A node that holds coins, mines or signs belongs on the
-    newest full release.
-  es: >-
-    Las versiones candidatas (rc) son para pruebas. Un nodo con fondos, que mina o que firma debe
-    estar en la última versión completa.
 - en: Build result
   es: Resultado de la compilación
 - en: >-
@@ -547,8 +476,6 @@ translations:
     direcciones P2MR empiezan por btx1z.
 - en: Built on Bitcoin Knots
   es: Basado en Bitcoin Knots
-- en: Presigned swap claims from the wallet
-  es: Reclamaciones de swap prefirmadas desde el monedero
 - en: Before you buy or receive BTX
   es: Antes de comprar o recibir BTX
 - en: >-
@@ -736,27 +663,10 @@ translations:
     Qué puedes editar libremente, qué necesita un segundo par de ojos y cómo informar de una cifra
     errónea si git no es lo tuyo.
 - en: >-
-    A new node cannot sync from genesis: v0.34.15 and v0.34.16 stop at block 126,978. Start from a
-    signed snapshot, and do not run -reindex until a release fixes it.
-  es: >-
-    Un nodo nuevo no puede sincronizar desde el génesis: la v0.34.15 y la v0.34.16 se detienen en el
-    bloque 126.978. Empieza con una instantánea firmada y no ejecutes -reindex hasta que una versión lo
-    corrija.
-- en: >-
-    A node behind a proxy, or with -onlynet excluding IPv4 and IPv6, no longer checks for updates by
-    default. Every other mainnet node still polls btx.dev and installs a newer signed release by itself
-    unless autoupdateseamless=0.
-  es: >-
-    Un nodo detrás de un proxy, o con -onlynet sin IPv4 ni IPv6, ya no busca actualizaciones por
-    defecto. Cualquier otro nodo de mainnet sigue consultando btx.dev e instala por sí mismo una versión
-    firmada más reciente, salvo con autoupdateseamless=0.
-- en: >-
     A sync from genesis still stops at block 126,978 (#272). Start from a snapshot.
   es: >-
     Una sincronización desde el génesis sigue deteniéndose en el bloque 126.978 (#272). Empieza con una
     instantánea.
-- en: Auto-update off behind a proxy
-  es: Actualización automática desactivada tras un proxy
 - en: >-
     Before an upgrade, stop with btx-cli stop and wait until btxd has exited; never kill it. Then back
     up the data directory and wallets.
@@ -776,8 +686,6 @@ translations:
   es: >-
     Descarga las versiones del nodo solo desde github.com/btxchain/btx/releases. Confiar en herramientas
     de la comunidad como easynode o las instantáneas es decisión tuya; comprueba sus firmas.
-- en: Clearer backup warning
-  es: Advertencia de copia de seguridad más clara
 - en: >-
     Instead of hashing, miners multiply large matrices, the work AI accelerators are built for. Since
     block 185,000 a node that checks blocks itself replays each one exactly on a qualified NVIDIA (CUDA)
@@ -796,8 +704,6 @@ translations:
     un único archivo cifrado; guárdalo junto con su frase de contraseña fuera de línea y por separado.
     Cualquier copia puede gastar tus monedas: las exportaciones simples de inmediato, el archivo una vez
     abierto. Restáurala una vez para probarla.
-- en: Model network with fewer open ports
-  es: Red de modelos con menos puertos abiertos
 - en: >-
     Other coins also trade as BTX. A market is only for this chain if its deposit addresses start with
     btx1z.
@@ -818,23 +724,6 @@ translations:
   es: >-
     Envía primero una pequeña cantidad de prueba. Espera al menos 10 confirmaciones antes de dar un pago
     por definitivo; varias veces al día hay reorganizaciones cortas de la cadena.
-- en: >-
-    Since 0.34.13 a swap claim can be signed at funding and completed later by anyone who has the
-    secret. htlc_presign and p2mr_leaf turn the hand-built transactions into a wallet step. The fee is
-    fixed when you presign, and the claim must confirm before the refund height.
-  es: >-
-    Desde la 0.34.13 una reclamación de swap puede firmarse al financiar el swap y completarla después
-    cualquiera que tenga el secreto. htlc_presign y p2mr_leaf convierten las transacciones construidas a
-    mano en un paso del monedero. La comisión queda fijada al prefirmar, y la reclamación debe
-    confirmarse antes de la altura de reembolso.
-- en: >-
-    The network for AI models is on by default and listens on TCP 29447. v0.34.16 no longer opens that
-    port with -listen=0 or a proxy, finds model peers on the local network over UDP 29448, and adds a
-    local security guard. -modelnet=0 turns all of it off; it does not spend coins.
-  es: >-
-    La red para modelos de IA está activada por defecto y escucha en TCP 29447. La v0.34.16 ya no abre
-    ese puerto con -listen=0 o con un proxy, busca pares de modelos en la red local por UDP 29448 y
-    añade un guardián de seguridad local. -modelnet=0 lo desactiva todo; no gasta monedas.
 - en: >-
     The node derives from Bitcoin Knots v29.2, a variant of Bitcoin Core. btxd, btx-cli, the RPC
     interface and PSBTs work the way Bitcoin users know them; what differs is the proof-of-work, the
@@ -859,13 +748,6 @@ translations:
   es: >-
     Descomprime el archivo completo y ejecuta bin/btxd desde él. Un bin/btxd copiado por separado se
     cierra.
-- en: >-
-    Wallet bundle backups now say that the descriptor file inside spends without the wallet passphrase,
-    and warn for an encrypted wallet. Backups made with earlier versions hold the same file.
-  es: >-
-    Las copias de seguridad en paquete del monedero ahora indican que el archivo de descriptores que
-    contienen puede gastar sin la frase de contraseña del monedero, y avisan si el monedero está
-    cifrado. Las copias hechas con versiones anteriores contienen el mismo archivo.
 - en: Become a BTX dev
   es: Hazte desarrollador de BTX
 - en: Measured 12 November 2026 at commit c6f9678d; coverage 14 November at a5d1637f
@@ -3140,3 +3022,126 @@ translations:
   es: "Antes de instalar: la lista"
 - en: "Where to download, how to check the file, and the settings for a node with coins."
   es: "Dónde descargar, cómo comprobar el archivo y los ajustes para un nodo con fondos."
+- en: >-
+    Since 28 November 2026 the tag v0.34.17 points at main (d442b682). GitHub still lists it as a
+    pre-release: its SHA256SUMS is unsigned, and ExactReplay was not run for this commit. The newest
+    full release stays v0.34.16. 0.34.17 does not change consensus, issuance or which MatMul work
+    counts.
+  es: >-
+    Desde el 28 de noviembre de 2026 la etiqueta v0.34.17 apunta a main (d442b682). GitHub la sigue
+    mostrando como versión preliminar: su SHA256SUMS no está firmado y ExactReplay no se ejecutó
+    para este commit. La última versión completa sigue siendo v0.34.16. 0.34.17 no cambia el
+    consenso, la emisión ni qué trabajo MatMul cuenta.
+- en: >-
+    SwapNet starts with the node
+  es: >-
+    SwapNet arranca con el nodo
+- en: >-
+    SwapNet now runs by default as a taker: it looks for offers and can ask for a quote, but it does
+    not spend. Offering trades as a maker, confirming or accepting an invitation still needs your
+    review and a mandate. -swapnet=0 keeps it off; if SwapNet fails to start, btxd stops.
+  es: >-
+    SwapNet funciona ahora por defecto como taker: busca ofertas y puede pedir una cotización, pero
+    no gasta. Ofrecer operaciones como maker, confirmar o aceptar una invitación sigue necesitando
+    tu revisión y un mandato. -swapnet=0 lo deja apagado; si SwapNet no logra arrancar, btxd se
+    detiene.
+- en: >-
+    Swap routes harder to take over
+  es: >-
+    Rutas de swap más difíciles de usurpar
+- en: >-
+    A peer can no longer take over a live SwapNet route by replaying a valid packet; the first live
+    next hop stays until it expires. getswapwalletinfo, which shows the node identity and the
+    accounts on other chains, now requires the owner.
+  es: >-
+    Un par ya no puede apoderarse de una ruta activa de SwapNet repitiendo un paquete válido; el
+    primer salto siguiente activo se mantiene hasta que caduca. getswapwalletinfo, que muestra la
+    identidad del nodo y las cuentas en otras cadenas, ahora exige al propietario.
+- en: >-
+    Fewer peers stuck on an old chain
+  es: >-
+    Menos pares atascados en una cadena antigua
+- en: >-
+    An outbound peer that can serve blocks but stays behind your tip can be dropped again, so a node
+    no longer holds on to it. Which blocks are valid does not change.
+  es: >-
+    Un par saliente que puede servir bloques pero se queda detrás de tu punta puede volver a
+    desconectarse, así que el nodo ya no se aferra a él. Qué bloques son válidos no cambia.
+- en: >-
+    Reorg policy for pools and exchanges
+  es: >-
+    Política de reorganización para pools y exchanges
+- en: >-
+    Pool, exchange and swap-maker nodes should set -reorgpolicy=bounded. Without the option a node
+    keeps the old (legacy) policy.
+  es: >-
+    Los nodos de pools, exchanges y makers de swaps deben fijar -reorgpolicy=bounded. Sin la opción,
+    un nodo mantiene la política antigua (legacy).
+- en: >-
+    Archives bring their libraries
+  es: >-
+    Los archivos traen sus bibliotecas
+- en: >-
+    The Linux archives carry libevent, SQLite, ZeroMQ and libgomp, so a bare system needs no extra
+    packages. libc, libstdc++ and the NVIDIA driver still come from your system.
+  es: >-
+    Los archivos de Linux incluyen libevent, SQLite, ZeroMQ y libgomp, así que un sistema limpio no
+    necesita paquetes extra. libc, libstdc++ y el controlador de NVIDIA siguen viniendo de tu
+    sistema.
+- en: >-
+    Only Linux x86_64 with glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. No
+    macOS or Windows archive and no desktop app (btx-qt). The start scripts need awk.
+  es: >-
+    Solo Linux x86_64 con glibc 2.38 o posterior: Ubuntu 22.04, Debian 12 y EL9 no pueden
+    ejecutarlo. No hay archivo para macOS ni Windows, ni aplicación de escritorio (btx-qt). Los
+    scripts de arranque necesitan awk.
+- en: >-
+    The CUDA archive was not rebuilt from d442b682: it is an earlier build of 0.34.17 that names no
+    commit. It needs a card with compute capability 8.0 or newer and does not include the NVIDIA
+    driver.
+  es: >-
+    El archivo CUDA no se recompiló desde d442b682: es una compilación anterior de 0.34.17 que no
+    indica ningún commit. Necesita una tarjeta con compute capability 8.0 o superior y no incluye el
+    controlador de NVIDIA.
+- en: >-
+    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
+    no swap with real funds, neither BTX/BTC nor BTX/ETH.
+  es: >-
+    Con fondos, minería o un firmante, fija swapnet=0, modelnet=0 y natpmp=0. Las notas de versión
+    no registran ningún swap con fondos reales, ni BTX/BTC ni BTX/ETH.
+- en: >-
+    v0.34.18 has been a pre-release since 29 November 2026, built from its own branch, not from
+    main. It is not described here.
+  es: >-
+    v0.34.18 es una versión preliminar desde el 29 de noviembre de 2026, compilada desde su propia
+    rama, no desde main. Aquí no se describe.
+- en: >-
+    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
+    v0.34.16 and v0.34.17 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for
+    each file with "shasum -a 256 <file>" ("sha256sum" on Linux).
+  es: >-
+    Las versiones recientes no traen un archivo de sumas de control firmado: el último
+    SHA256SUMS.asc fue para v0.34.6, y v0.34.16 y v0.34.17 traen un SHA256SUMS sin firmar. Compara
+    el SHA-256 que GitHub muestra para cada archivo con "shasum -a 256 <archivo>" ("sha256sum" en
+    Linux).
+- en: >-
+    A new node cannot sync from genesis: v0.34.15 to v0.34.17 stop at block 126,978. Start from a
+    signed snapshot, and do not run -reindex until a release fixes it.
+  es: >-
+    Un nodo nuevo no puede sincronizar desde el génesis: de la v0.34.15 a la v0.34.17 se detienen en
+    el bloque 126.978. Empieza con una instantánea firmada y no ejecutes -reindex hasta que una
+    versión lo corrija.
+- en: >-
+    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 and v0.34.17 have
+    archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is
+    no official Windows build.
+  es: >-
+    Los binarios de Linux necesitan glibc 2.38 o posterior (Ubuntu 24.04, Debian 13). v0.34.16 y
+    v0.34.17 tienen archivos para Linux y Linux con CUDA; para Mac con Apple Silicon la más reciente
+    es v0.34.15. No hay compilación oficial para Windows.
+- en: >-
+    Release candidates (rc) and releases that GitHub marks as pre-release are for testing. A node
+    that holds coins, mines or signs belongs on the newest full release.
+  es: >-
+    Las versiones candidatas (rc) y las que GitHub marca como versión preliminar son para pruebas.
+    Un nodo con fondos, que mina o que firma debe estar en la última versión completa.
