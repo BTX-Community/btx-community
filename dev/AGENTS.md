@@ -1,6 +1,6 @@
 # BTX developer hub: instructions for AI agents
 
-> Last verified: 2026-11-23 · against: btxchain/btx release-0.34.17 @ d9a94804 · owner role: hub editor
+> Last verified: 2026-12-04 · against: btxchain/btx release-0.34.18 @ e9efdc52 · owner role: hub editor
 
 This file is for Claude Code, Cursor, Codex and any other coding agent. People start at
 [`README.md`](README.md).
@@ -26,7 +26,7 @@ every diff and every text, and does everything that leaves the machine.
 - Basic level (runners): `packs/I-RC-runner.md` is complete on its own. Follow it instead of the
   reading order in §3. The first-run questions (§2) and the stop conditions (§8) still apply.
 - Discovery index of every hub file with its raw URL: [`llms.txt`](llms.txt).
-- Live state (branch heads, the v0.34.17 prerelease and what is still open before it is final,
+- Live state (branch heads, the v0.34.18 prerelease and what is still open before it is final,
   where PRs go): [`01-state.md`](01-state.md). Read it before you state a version, a head or a
   release as current.
 - Helping someone build a tool that reads a node (a dashboard, a monitor, alerting, an explorer)?
@@ -87,9 +87,11 @@ repository or into any file that could be committed.
    [#464](https://github.com/btxchain/btx/issues/464), 11 Nov, for validation, fork choice and the
    MatMul frontier; the same day #461, #462, #463, #479, #484 and #515 were closed because each
    "changes validation, what a signer is told to attest, or MatMul frontier state". On
-   `release-0.34.17`, the release branch since 15 Nov, he took the open PRs "that do not change
-   consensus or a spend" ([#714](https://github.com/btxchain/btx/pull/714), 16 Nov). Findings there
-   become evidence for the E-CONSENSUS lane, never PRs.
+   `release-0.34.17` (15 to 28 Nov) he took the open PRs "that do not change consensus or a
+   spend" ([#714](https://github.com/btxchain/btx/pull/714), 16 Nov). On `release-0.34.18`, the
+   release branch since 29 Nov, open PRs are "read against the rule that payment, qualification,
+   consensus, and spend stay as they are" ([#990](https://github.com/btxchain/btx/pull/990)).
+   Findings there become evidence for the E-CONSENSUS lane, never PRs.
 4. Tested fixes only: "fails before, passes after", with commit, platform and exact command. No
    stubs, no fail-closed workarounds, no skipped tests, no widened timeouts.
 5. Say what was not tested. Every time.
@@ -115,11 +117,11 @@ Read it from the tree at the live head, not from memory or a web copy (the clone
 [`04-build-and-test.md`](04-build-and-test.md) §1):
 
 ```bash
-git -C ~/btx-work/btx fetch origin release-0.34.17
-git -C ~/btx-work/btx show origin/release-0.34.17:AGENTS.md
+git -C ~/btx-work/btx fetch origin release-0.34.18
+git -C ~/btx-work/btx show origin/release-0.34.18:AGENTS.md
 ```
 
-What it says that shapes every PR from this hub [read: `git show 4c7840e9:AGENTS.md`; the same at `d9a94804`]:
+What it says that shapes every PR from this hub [read: `git show 4c7840e9:AGENTS.md`; the same at `d9a94804` and `e9efdc52`]:
 
 - The default posture is read-only: no compiling, committing, pushing, spending or mutating
   unless the operator asked. Upstream also lets a finite `AgentMandate` cover an action (its
@@ -140,12 +142,13 @@ A PR body names the invariant it keeps, in upstream's words ([`06-pr-gate.md`](0
 
 One thing to know when you read it: at `4c7840e9` its version lines (and those of `HUMANS.md`)
 named 0.35.0rc1, while `CMakeLists.txt` at the same commit set 0.34.16 [read: `git show
-4c7840e9:CMakeLists.txt`, lines 36-40]. At `d9a94804` the top lines of `AGENTS.md`, `README.md` and
-`HUMANS.md` say 0.34.17, as `CMakeLists.txt` does (`CLIENT_VERSION_MINOR 34`,
-`CLIENT_VERSION_BUILD 17`, `CLIENT_VERSION_RC 0`, lines 37-39). Older sections still name other
-versions: `HUMANS.md` line 186 says 0.35.0rc1, and `AGENTS.md` line 8 says "There is no `v0.34.17`
-tag yet" while its line 269 calls that tag a prerelease. The tag exists and is a prerelease
-([`01-state.md`](01-state.md) §1) [read]. For the version of the tree you build, use
+4c7840e9:CMakeLists.txt`, lines 36-40]. At `e9efdc52` (`release-0.34.18`, 4 Dec) the top lines
+of `AGENTS.md`, `README.md` and `HUMANS.md` say 0.34.18, as `CMakeLists.txt` does
+(`CLIENT_VERSION_MINOR 34`, `CLIENT_VERSION_BUILD 18`, `CLIENT_VERSION_RC 0`, lines 37-39), and
+`AGENTS.md` lines 8 and 269 call `v0.34.18` a prerelease, which it is
+([`01-state.md`](01-state.md) §1). Older sections still name other versions: `HUMANS.md` line 187
+says 0.35.0rc1 [read]. Since `d9a94804` only the version lines of `AGENTS.md` changed [tested:
+`git diff d9a94804 e9efdc52 -- AGENTS.md`]. For the version of the tree you build, use
 `CMakeLists.txt`. The invariants are not affected.
 
 This hub adds process: classes, the gate, the batch. It never relaxes an upstream rule.
@@ -159,7 +162,7 @@ This hub adds process: classes, the gate, the batch. It never relaxes an upstrea
 - **Labels.** Mark every claim [read], [tested] or [inferred]. Every number carries its source and
   the commit it was measured on.
 - **Live head.** Before you count, build or hand over:
-  `git fetch origin && git log -1 --format='%h %cd' origin/release-0.34.17`. If it moved, rebase
+  `git fetch origin && git log -1 --format='%h %cd' origin/release-0.34.18`. If it moved, rebase
   and recount.
 - **Known state.** A red test is news only if it is green on the base commit with the same build.
   Rerun a timeout alone before you call it a failure ([`04-build-and-test.md`](04-build-and-test.md) §3-§4).
@@ -252,5 +255,5 @@ on.
 - Before any push, ask the operator to check author and committer, not only the author:
 
 ```bash
-git log --format='%h | %an <%ae> %ad | %cn <%ce> %cd' origin/release-0.34.17..HEAD
+git log --format='%h | %an <%ae> %ad | %cn <%ce> %cd' origin/release-0.34.18..HEAD
 ```

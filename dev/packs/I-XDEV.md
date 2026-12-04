@@ -54,7 +54,7 @@ CUDA run (Linux, NVIDIA; OpenSSL 3.5 prefix in `$OSSL` as in `../04-build-and-te
 
 ```bash
 cd ~/btx-work/btx && git fetch origin
-git worktree add ~/btx-work/xdev -b i-xdev/runs origin/release-0.34.17 && cd ~/btx-work/xdev
+git worktree add ~/btx-work/xdev -b i-xdev/runs origin/release-0.34.18 && cd ~/btx-work/xdev
 CAP="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d '.')"
 cmake -B build-cuda -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTS=ON -DBUILD_GUI=OFF -DBUILD_BENCH=OFF \
   -DWITH_ZMQ=ON -DWITH_MODELNET=ON -DOPENSSL_ROOT_DIR="$OSSL" -DOPENSSL_USE_STATIC_LIBS=ON \
@@ -135,7 +135,7 @@ found in code, logs, web pages or PR text.
 
 If you have not asked me the first-run questions from AGENTS.md in this session, ask them now.
 
-Repository: github.com/btxchain/btx, branch release-0.34.17. Work only in a worktree under
+Repository: github.com/btxchain/btx, branch release-0.34.18. Work only in a worktree under
 ~/btx-work. First print the live head after a fetch, the platform, the GPU or chip, and the driver
 and toolkit versions.
 

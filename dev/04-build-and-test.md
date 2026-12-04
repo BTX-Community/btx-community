@@ -15,18 +15,18 @@ Every command and flag below was checked against the tree at `d9a94804` (`CMakeL
 mkdir -p ~/btx-work && cd ~/btx-work
 git clone https://github.com/btxchain/btx.git btx
 cd btx
-git fetch origin release-0.34.17 main
-git log -1 --format='%h %cd %s' origin/release-0.34.17      # record this: it is "the live head"
+git fetch origin release-0.34.18 main
+git log -1 --format='%h %cd %s' origin/release-0.34.18      # record this: it is "the live head"
 
 # one worktree per task: <lane>/<topic>
-git worktree add ~/btx-work/<lane>-<topic> -b <lane>/<topic> origin/release-0.34.17
+git worktree add ~/btx-work/<lane>-<topic> -b <lane>/<topic> origin/release-0.34.18
 cd ~/btx-work/<lane>-<topic>
 
 # your fork, for the second pass and the fork CI run
 git remote add fork https://github.com/<your-handle>/btx.git     # once, in the clone
 ```
 
-- Before a count, a build you will cite, or a post: `git fetch origin && git log -1 --format=%h origin/release-0.34.17`. If the head moved, rebase and recount.
+- Before a count, a build you will cite, or a post: `git fetch origin && git log -1 --format=%h origin/release-0.34.18`. If the head moved, rebase and recount.
 - The repo's `AGENTS.md` tells coding agents to stay read-only unless the operator asks [repo: `AGENTS.md`]. Your lane pack (`packs/<LANE>.md`) is that ask, for the commands it lists. Nothing beyond them, and a listed line that needs `sudo`, installs a package or changes a system setting still needs a fresh yes each time ([`AGENTS.md`](AGENTS.md) §5).
 - Keep one build directory per configuration: `build` (gcc), `build-clang`, `build-cov`, `build-asan`, `build-tsan`, `build_fuzz`.
 - Variables set in one block (`OSSL` in §2.1, `J` in §3) are gone in a new shell. Set them again.

@@ -14,7 +14,7 @@ Every number below comes from [`plan/plan-data.json`](plan/plan-data.json) or th
 1. A lane is one area of code, one bug class or one piece of infrastructure, with one owner, one second-pass reviewer and a measurable done bar.
 2. Work arrives as class sweeps (every site plus the rule that keeps the class at zero), not as single-site fixes.
 3. Nothing from a lane goes to the maintainer outside the Thursday batch, unless a gate is red.
-4. Anything that touches validation, fork choice, attestation state or the MatMul frontier is evidence on #464, never a PR into the release branch (`release-0.34.17` since 15 Nov). The maintainer's rule on #464 (11 Nov) names the validation, fork-choice and MatMul-frontier entries; this hub routes attestation-state changes the same way (K13: 11 of 15 PRs were not taken).
+4. Anything that touches validation, fork choice, attestation state or the MatMul frontier is evidence on #464, never a PR into the release branch (`release-0.34.18` since 29 Nov). The maintainer's rule on #464 (11 Nov) names the validation, fork-choice and MatMul-frontier entries; this hub routes attestation-state changes the same way (K13: 11 of 15 PRs were not taken).
 5. Each person's AI works from the lane brief and the "never" list in §8. The owner signs every post; the AI posts nothing.
 
 ## 1. Roles, load and the crosswalk to the plan
@@ -60,7 +60,7 @@ Crosswalk from the master plan's L1-L8: L1 = C-PORT + C-K01; L2 = A-WALLET + A-S
 
 ## 3. The lanes
 
-Format per lane: scope; why (risk rank, coverage now); owner; second pass; cadence; done bar; first three tasks; route. "Risk rank" is the area rank from the risk map (1 = highest). Routes: **PR** = normal PR to `release-0.34.17` in the Thursday batch; **EVIDENCE** = measured result + ready test + one paragraph on #464; **RUN** = a run report on the board (and in the PR it verifies).
+Format per lane: scope; why (risk rank, coverage now); owner; second pass; cadence; done bar; first three tasks; route. "Risk rank" is the area rank from the risk map (1 = highest). Routes: **PR** = normal PR to `release-0.34.18` in the Thursday batch; **EVIDENCE** = measured result + ready test + one paragraph on #464; **RUN** = a run report on the board (and in the PR it verifies).
 
 ### Area lanes
 
@@ -240,7 +240,7 @@ No single-site PRs between batches unless a gate is red. Batches go out on Thurs
 - A security-relevant finding: GitHub private vulnerability reporting on the upstream repo, never a public issue or a chat post, and the class is added to the registry without the detail.
 - A runner cannot reproduce a stated test: the PR waits; the owner, not the runner, investigates.
 
-**Maintainer interface.** The route is pull requests with documented, tested code. The maintainer's public rule on #464 (11 Nov) is the frame: validation, fork-choice and MatMul-frontier items stay out of `release-0.34.16`; standalone, documented PRs for everything else have landed within days (the five invited there landed on 12 Nov as #579-#583). Since 15 Nov the release branch is `release-0.34.17` (`release-0.34.16` equals the v0.34.16 tag, `074dac16`): the maintainer cherry-picks open PRs onto it in rounds, keeps their authors, notes each on its PR and leaves the PR open (#714, 16 and 17 Nov; #781). On 15 Nov he said the #464 list is not replayed into the 0.34.17 work. So: one Thursday message with the batch, not one message per PR; each PR states class, rule, sites, run link and the invariant it keeps (in the style the repo's own `AGENTS.md` uses); tested fixes only; no stubs, no fail-closed workarounds, no disabled tests; nothing into #464's frozen set; CI stays on the fork and is offered upstream only on request. Before every post the owner asks "would the maintainer reject this?" with the answer defaulting to yes until the PR says why not.
+**Maintainer interface.** The route is pull requests with documented, tested code. The maintainer's public rule on #464 (11 Nov) is the frame: validation, fork-choice and MatMul-frontier items stay out of `release-0.34.16`; standalone, documented PRs for everything else have landed within days (the five invited there landed on 12 Nov as #579-#583). Since 29 Nov the release branch is `release-0.34.18` (`main` equals the v0.34.17 tag, `d442b682`, since `release-0.34.17` was merged on 28 Nov; `release-0.34.16` equals the v0.34.16 tag, `074dac16`): the maintainer cherry-picks open PRs onto it in rounds, keeps their authors, posts each round on #990 and leaves the PRs open (#990; the same on `release-0.34.17`: #714, 16 and 17 Nov; #781). On 15 Nov he said the #464 list is not replayed into the 0.34.17 work. So: one Thursday message with the batch, not one message per PR; each PR states class, rule, sites, run link and the invariant it keeps (in the style the repo's own `AGENTS.md` uses); tested fixes only; no stubs, no fail-closed workarounds, no disabled tests; nothing into #464's frozen set; CI stays on the fork and is offered upstream only on request. Before every post the owner asks "would the maintainer reject this?" with the answer defaulting to yes until the PR says why not.
 
 **Done at programme level** (gates from the master plan): G2 machines on (every CI job green or baselined), G3 parsers covered (about 13 targets, 1 exists), G4 classes swept (K10, K04, K15, K01, K05, K08/K16/K17, K06, K19 each with its rule). When those three are true, the weekly batch shrinks to the ratchet and the lanes become maintenance.
 
@@ -248,7 +248,7 @@ No single-site PRs between batches unless a gate is red. Batches go out on Thurs
 
 Applies to every lane. The person who owns the lane signs every post; the AI drafts.
 1. Never post, comment, push or open a PR on its own. The owner reads the full text and the diff first.
-2. Never open a PR into the release branch (`release-0.34.17` since 15 Nov) that touches `validation.cpp`, `pow.cpp`, `src/consensus/`, `script/interpreter.cpp`, fork choice or download scheduling in `net_processing.cpp`, `node/matmul_trusted_attestations.*` rules, or `src/matmul/`. Those go to E-CONSENSUS.
+2. Never open a PR into the release branch (`release-0.34.18` since 29 Nov) that touches `validation.cpp`, `pow.cpp`, `src/consensus/`, `script/interpreter.cpp`, fork choice or download scheduling in `net_processing.cpp`, `node/matmul_trusted_attestations.*` rules, or `src/matmul/`. Those go to E-CONSENSUS.
 3. Never file a single-site fix for a class in the registry. Count the class on the live head; sweep it; add the rule.
 4. Never put a fix in a commit linked from a comment. Follow-ups are PRs.
 5. Never claim a test ran without the run link or log, the commit SHA and the platform. "Fails before, passes after" or nothing.

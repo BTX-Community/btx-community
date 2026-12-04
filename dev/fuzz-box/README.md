@@ -75,7 +75,7 @@ Edit `/etc/btxfuzz/fuzzbox.conf` if needed:
 
 - **Branch.** The default, `BRANCH=main`, fuzzes the newest release line. To fuzz the candidate
   under development, set `BRANCH` to the current release branch, for example
-  `BRANCH=release-0.34.17` (branch list: <https://github.com/btxchain/btx/branches>). When the
+  `BRANCH=release-0.34.18` (branch list: <https://github.com/btxchain/btx/branches>). When the
   maintainer moves to a new release branch, change `BRANCH` and restart the loop: it builds the new
   head and replays every corpus against it first.
 - **CPU count.** With `JOBS=0` the loop runs one worker per CPU minus two, and the build uses every

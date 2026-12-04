@@ -16,7 +16,7 @@ Give your AI [`../AGENTS.md`](../AGENTS.md) and this file. This pack adds the la
 
 - `validation.cpp`, `pow.cpp`, `src/consensus/`, `script/interpreter.cpp`; fork choice and download scheduling in `net_processing.cpp`; `node/matmul_trusted_attestations.*`; `src/matmul/`.
 - Classes K13 (MatMul attestation and frontier state) and K14 (block download scheduling). Deep reviews [PLAN §3.1, §3.2b, §3.5b, §3.6].
-- Changes to validation, fork choice, what a signer is told to attest, or MatMul frontier state stay out of `release-0.34.16` (#464, 11 Nov; the closing notes on #461, #462, #463, #479, #484 and #515, 11 Nov). On `release-0.34.17`, the release branch since 15 Nov, the maintainer took the open PRs that do not change consensus or a spend (#714, 16 Nov). On 15 Nov he said the #464 list was taken against an older `release-0.34.16` and is not replayed into the 0.34.17 work (#464). Non-consensus fixes near these files can land, as the PQ attestation lock order (#478) and the attestation blocklist extension (#583) did ([`../06-pr-gate.md`](../06-pr-gate.md) §2), but they are not this lane's work. So the only output of this lane is evidence: one measured result, one ready test and one paragraph per item, in the shape set out in [`../06-pr-gate.md`](../06-pr-gate.md).
+- Changes to validation, fork choice, what a signer is told to attest, or MatMul frontier state stay out of `release-0.34.16` (#464, 11 Nov; the closing notes on #461, #462, #463, #479, #484 and #515, 11 Nov). On `release-0.34.17` (15 to 28 Nov) the maintainer took the open PRs that do not change consensus or a spend (#714, 16 Nov); on `release-0.34.18`, the release branch since 29 Nov, open PRs are read against the rule that payment, qualification, consensus and spend stay as they are (#990). On 15 Nov he said the #464 list was taken against an older `release-0.34.16` and is not replayed into the 0.34.17 work (#464). Non-consensus fixes near these files can land, as the PQ attestation lock order (#478) and the attestation blocklist extension (#583) did ([`../06-pr-gate.md`](../06-pr-gate.md) §2), but they are not this lane's work. So the only output of this lane is evidence: one measured result, one ready test and one paragraph per item, in the shape set out in [`../06-pr-gate.md`](../06-pr-gate.md).
 
 ## 3. Why: current numbers [data; PLAN §1.1, §1.3, §1.4, §1.5]
 
@@ -65,12 +65,12 @@ Twelve pull requests in this area are closed and were not taken into `release-0.
 | The local mint slot and the PQ signed frontier survive a restart | #323, #325 |
 | A mirror that waits for quorum still announces each tip child | #314, #463 |
 
-For each row: read the PR's diff and test, rerun the test on `origin/release-0.34.17` (does it fail or pass there?), and write the item in the evidence shape. The PRs are never re-filed, under the same title or a new one.
+For each row: read the PR's diff and test, rerun the test on `origin/release-0.34.18` (does it fail or pass there?), and write the item in the evidence shape. The PRs are never re-filed, under the same title or a new one.
 
 ```bash
 cd ~/btx-work/btx && git fetch origin
 for n in 314 317 318 320 323 325 351 461 462 463 479 484; do git fetch -q origin "pull/${n}/head:closed-${n}"; done
-git log --oneline -1 closed-484; git diff --stat origin/release-0.34.17...closed-484
+git log --oneline -1 closed-484; git diff --stat origin/release-0.34.18...closed-484
 ```
 
 ### Task 2: the K13 model test
@@ -128,7 +128,7 @@ result (commit, platform, command, output), one ready test, one paragraph.
 
 Task now: Task 1 of section 6.
 1. Fetch the 12 closed PRs as local refs. For each invariant row, read the diffs and tests, then run
-   the test on origin/release-0.34.17 and record whether it fails or passes there, with the output.
+   the test on origin/release-0.34.18 and record whether it fails or passes there, with the output.
 2. Write one evidence item per invariant row in the shape from dev/06-pr-gate.md. Label every claim
    [read], [tested] or [inferred].
 3. Stop and show me the items. Nothing is posted by you.

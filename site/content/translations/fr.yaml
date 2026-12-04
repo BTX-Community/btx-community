@@ -145,12 +145,12 @@ translations:
   fr: compilation réussie
 - en: >-
     ran 12 Nov at 4c7840e9 and 13 Nov at 88c9b49c, red both times; the status page's operator
-    publishes the results of nightly build and test runs on release-0.34.16 and release-0.34.17,
-    one per branch
+    publishes the results of nightly build and test runs on release-0.34.16, release-0.34.17 and
+    release-0.34.18, one per branch
   fr: >-
     exécuté le 12 nov. sur 4c7840e9 et le 13 nov. sur 88c9b49c, en échec les deux fois ;
     l'opérateur de la page d'état publie les résultats d'exécutions nocturnes de compilation et de
-    tests sur release-0.34.16 et release-0.34.17, une par branche
+    tests sur release-0.34.16, release-0.34.17 et release-0.34.18, une par branche
 - en: tests not run
   fr: tests non exécutés
 - en: >-
@@ -836,15 +836,16 @@ translations:
     commande. Dire ce qui n'a pas été testé.
 - en: >-
     Validation, fork choice, attestation and the MatMul frontier stay out of the release branch
-    (release-0.34.17 since 15 November 2026): the maintainer kept them out of release-0.34.16
-    (btxchain/btx #464) and took onto release-0.34.17 the open pull requests that do not change
-    consensus or a spend (#714). Findings there go to E-CONSENSUS as evidence, not as pull requests.
+    (release-0.34.18 since 29 November 2026): the maintainer kept them out of release-0.34.16
+    (btxchain/btx #464) and reads open pull requests against the rule that payment, qualification,
+    consensus and spend stay as they are (#990). Findings there go to E-CONSENSUS as evidence, not
+    as pull requests.
   fr: >-
     La validation, le choix de fork, l'attestation et la frontière MatMul restent hors de la branche
-    de version (release-0.34.17 depuis le 15 nov. 2026) : le mainteneur les a tenues hors de
-    release-0.34.16 (btxchain/btx #464) et a repris dans release-0.34.17 les pull requests ouvertes
-    qui ne changent ni le consensus ni une dépense (#714). Les constats vont à E-CONSENSUS comme
-    preuves, pas en PR.
+    de version (release-0.34.18 depuis le 29 nov. 2026) : le mainteneur les a tenues hors de
+    release-0.34.16 (btxchain/btx #464) et examine les PR ouvertes selon la règle que paiement,
+    qualification, consensus et dépense ne changent pas (#990). Les constats vont à E-CONSENSUS
+    comme preuves, pas en PR.
 - en: >-
     A second person who is not the author reviews before anything goes upstream. Lanes send their
     pull requests together once a week, so the maintainer gets one batch, not a stream.
@@ -1063,10 +1064,10 @@ translations:
 - en: A done bar for every lane
   fr: Un critère d'achèvement pour chaque chantier
 - en: >-
-    A normal pull request to release-0.34.17, sent in the Thursday batch with its fork CI run: fails
+    A normal pull request to release-0.34.18, sent in the Thursday batch with its fork CI run: fails
     before, passes after.
   fr: >-
-    Une pull request normale vers release-0.34.17, envoyée dans le lot du jeudi avec son exécution
+    Une pull request normale vers release-0.34.18, envoyée dans le lot du jeudi avec son exécution
     de CI sur le fork : échoue avant, passe après.
 - en: >-
     A pull request the maintainer closed without taking it is never re-filed; it becomes an evidence
@@ -1389,12 +1390,12 @@ translations:
     Ne jamais garder de clés, de fichiers de portefeuille, de cookies RPC ni de jetons sur une
     machine de test ou de runner ; ne jamais tester sur la machine qui détient un portefeuille.
 - en: >-
-    Never open a PR into the release branch (release-0.34.17 since 15 Nov) that touches
+    Never open a PR into the release branch (release-0.34.18 since 29 Nov) that touches
     validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, fork choice or download
     scheduling in net_processing.cpp, node/matmul_trusted_attestations.* rules, or src/matmul/.
     Those go to E-CONSENSUS.
   fr: >-
-    Ne jamais ouvrir de PR vers la branche de version (release-0.34.17 depuis le 15 nov.) qui touche
+    Ne jamais ouvrir de PR vers la branche de version (release-0.34.18 depuis le 29 nov.) qui touche
     validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, le choix de fork ou la
     planification des téléchargements dans net_processing.cpp, les règles de
     node/matmul_trusted_attestations.* ou src/matmul/. Ces sujets vont à E-CONSENSUS.
@@ -1493,9 +1494,9 @@ translations:
 - en: PR for tests; any accept/reject disagreement -> EVIDENCE immediately
   fr: PR pour les tests ; tout désaccord sur l'acceptation ou le rejet -> PREUVE immédiatement
 - en: >-
-    PR to release-0.34.17 (Thursday batch)
+    PR to release-0.34.18 (Thursday batch)
   fr: >-
-    PR vers release-0.34.17 (lot du jeudi)
+    PR vers release-0.34.18 (lot du jeudi)
 - en: >-
     PR with the fork CI link: fails before, passes after
   fr: >-

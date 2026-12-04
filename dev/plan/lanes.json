@@ -48,7 +48,7 @@
         "enumerate RPCs with a path/file/secret_ref/destination argument; write the K11 allowlist test",
         "K12 UnlockSelected RAII type with the two-sender test"
       ],
-      "route": "PR to release-0.34.17 (Thursday batch)"
+      "route": "PR to release-0.34.18 (Thursday batch)"
     },
     {
       "id": "A-STORES",
@@ -84,7 +84,7 @@
         "the BCP/1 lifecycle table test",
         "the first property-test generator on the bounty store"
       ],
-      "route": "PR to release-0.34.17 (Thursday batch)"
+      "route": "PR to release-0.34.18 (Thursday batch)"
     },
     {
       "id": "E-CONSENSUS",
@@ -649,7 +649,7 @@
     "Hot files (net_processing.cpp, modelnet/helper.cpp, node/matmul_trusted_attestations.*): no per-event PR without a model-based test or a split proposal first",
     "Escalation: gate red -> the lane stops new work and fixes the gate; a PR closed without being taken -> never re-filed, becomes evidence or is dropped; owner/second-pass disagreement -> the batch coordinator decides what goes into the batch, question into the Thursday batch; security-relevant finding -> GitHub private vulnerability reporting upstream, never a public issue or chat post; runner cannot reproduce -> the PR waits and the owner investigates",
     "Maintainer interface: one Thursday message per batch; each PR states class, rule, sites, run link and the invariant it keeps; tested fixes only; no stubs, fail-closed workarounds or disabled tests; nothing into #464's frozen set; CI stays on the fork and is offered upstream only on request; 'would the maintainer reject this?' defaults to yes until the PR says why not",
-    "AI never: posts, comments, pushes or opens a PR on its own; opens a PR into the release branch (release-0.34.17 since 15 Nov) touching the rule (c) set; files a single-site fix for a registered class; puts a fix in a commit linked from a comment; claims a test ran without run link, SHA and platform; adds a stub, fail-closed workaround, skipped test or widened timeout; touches out-of-scope code (sweep rule b); re-runs a baseline tool already run; holds keys, wallets, cookies or tokens on a test box; quotes private chats, names people other than by handle, or states a figure without its source",
+    "AI never: posts, comments, pushes or opens a PR on its own; opens a PR into the release branch (release-0.34.18 since 29 Nov) touching the rule (c) set; files a single-site fix for a registered class; puts a fix in a commit linked from a comment; claims a test ran without run link, SHA and platform; adds a stub, fail-closed workaround, skipped test or widened timeout; touches out-of-scope code (sweep rule b); re-runs a baseline tool already run; holds keys, wallets, cookies or tokens on a test box; quotes private chats, names people other than by handle, or states a figure without its source",
     "Programme done when gates G2 (machines on), G3 (about 13 parser targets; 1 exists) and G4 (K10, K04, K15, K01, K05, K08/K16/K17, K06, K19 each with its rule) are true; then the batch shrinks to the weekly ratchet"
   ],
   "no_work_until_claimed": [
