@@ -63,6 +63,17 @@ audiences:
           de: "Vorher unten „Bevor du BTX kaufst oder empfängst“ lesen."
         anchor: wallets
       - text:
+          en: "Coins in the old btx.dev browser wallet?"
+          de: "Coins in der alten btx.dev-Browser-Wallet?"
+        detail:
+          en: >-
+            They are still on the chain, and your .btxwallet file still controls them. Section 12
+            of the self-custody guide shows how to move them.
+          de: >-
+            Sie liegen weiter auf der Chain, und deine .btxwallet-Datei steuert sie weiter.
+            Abschnitt 12 der Self-Custody-Anleitung zeigt, wie du sie umziehst.
+        url: https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md
+      - text:
           en: >-
             Never share your seed or private key. Nobody from the community will ever ask for it;
             direct messages offering help or "support" are scams.
@@ -307,8 +318,8 @@ categories:
         url: https://btx.dev/
         tags: [docs, wallet]
         description:
-          en: Official website with documentation, the browser wallet and the whitepaper.
-          de: Offizielle Website mit Dokumentation, Browser-Wallet und Whitepaper.
+          en: Official website with documentation and the whitepaper. Its browser wallet is discontinued.
+          de: Offizielle Website mit Dokumentation und Whitepaper. Die Browser-Wallet dort ist eingestellt.
         note:
           en: Last updated for v0.33.2 (August 2026); newer releases are on the GitHub releases page.
           de: Zuletzt für v0.33.2 aktualisiert (August 2026); neuere Releases stehen auf der Release-Seite bei GitHub.
@@ -818,22 +829,48 @@ categories:
     title: { en: Wallets, de: Wallets }
     risk:
       en: >-
-        Not audited by us. Only install wallets from the link here, keep your seed offline and
-        never type it into a website.
+        Not audited by us. Only install wallets from the link here, keep your seed offline, never
+        type it into a website and never upload a wallet file to one.
       de: >-
         Von uns nicht geprüft. Wallets nur über den Link hier installieren, den Seed offline
-        aufbewahren und nie auf einer Website eingeben.
+        aufbewahren, nie auf einer Website eingeben und nie eine Wallet-Datei dorthin hochladen.
     entries:
+      - id: self-custody-guide
+        name: Self-custody guide
+        url: https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md
+        tags: [guide, offline, backup, pq]
+        description:
+          en: >-
+            Community guide by Jpp-matata: a savings wallet made and signed on an offline
+            computer with the official node software, with a restore test before any funding.
+          de: >-
+            Community-Anleitung von Jpp-matata: eine Spar-Wallet, die auf einem Offline-Computer
+            mit der offiziellen Node-Software erstellt und signiert wird, mit einem
+            Wiederherstellungstest vor der ersten Einzahlung.
+        note:
+          en: >-
+            Its commands were dry-run against v0.34.16 on 5 December 2026; the guide lists what
+            was checked. It is in English only, because a wrongly translated command can cost coins.
+          de: >-
+            Die Befehle wurden am 5. Dezember 2026 gegen v0.34.16 durchgespielt; die Anleitung
+            nennt, was geprüft wurde. Sie ist nur auf Englisch, weil ein falsch übersetzter Befehl
+            Coins kosten kann.
       - id: btx-wallet
         name: BTX Wallet
         url: https://btx.dev/wallet/
         tags: [official, browser, pq]
         description:
-          en: Official post-quantum wallet in the browser.
-          de: Offizielle Post-Quanten-Wallet im Browser.
+          en: Former official post-quantum wallet in the browser. It is discontinued and shows no balance.
+          de: Frühere offizielle Post-Quanten-Wallet im Browser. Sie ist eingestellt und zeigt kein Guthaben.
         note:
-          en: Its backup file (.btxwallet) holds the seed in plain text. Keep it offline and never send it to anyone.
-          de: Die Sicherungsdatei (.btxwallet) enthält den Seed im Klartext. Offline aufbewahren und nie an jemanden schicken.
+          en: >-
+            Coins kept there are still on the chain, and its .btxwallet file still controls them.
+            The file holds the seed in plain text: never upload it to a website, this one
+            included. To move the coins, see section 12 of the self-custody guide above.
+          de: >-
+            Dort verwahrte Coins liegen weiter auf der Chain, und die .btxwallet-Datei steuert sie
+            weiter. Die Datei enthält den Seed im Klartext: nie auf eine Website hochladen, auch
+            nicht auf diese. Zum Umziehen siehe Abschnitt 12 der Self-Custody-Anleitung oben.
       - id: node-wallet
         name: Node wallet (btx-qt, btx-cli)
         url: https://github.com/btxchain/btx/releases

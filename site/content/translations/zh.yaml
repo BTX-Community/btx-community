@@ -210,10 +210,6 @@ translations:
 - en: How to report a vulnerability privately to the BTX Development Team. Not for support questions.
   zh: 如何私下向 BTX 开发团队报告漏洞。不用于技术支持问题。
 - en: >-
-    Its backup file (.btxwallet) holds the seed in plain text. Keep it offline and never send it to
-    anyone.
-  zh: 它的备份文件（.btxwallet）以明文保存助记词。请离线保管，绝不要发送给任何人。
-- en: >-
     Last change 2026-08-21. The quick start in its README contains a sample payout address and two
     offline pools (minebtx, Byron); replace all three. 1% dev fee in pool mode; it updates itself
     unless started with --no-auto-update. NVIDIA Ampere (RTX 30 series) or newer only.
@@ -276,8 +272,6 @@ translations:
     配合外部挖矿软件的用法。
 - en: Official step-by-step guide to building btxd and btx-cli on Windows 11.
   zh: 在 Windows 11 上编译 btxd 和 btx-cli 的官方分步指南。
-- en: Official website with documentation, the browser wallet and the whitepaper.
-  zh: 官方网站，含文档、浏览器钱包和白皮书。
 - en: >-
     On mainnet it needs at least two pinned signers and a threshold of two. Pin only signers that
     are live today.
@@ -455,12 +449,6 @@ translations:
   zh: 已知的卡住高度，以及原因和解决方法。
 - en: Wallets
   zh: 钱包
-- en: >-
-    Not audited by us. Only install wallets from the link here, keep your seed offline and never type
-    it into a website.
-  zh: 未经我们审计。只从这里的链接安装钱包，离线保管助记词，绝不在网站上输入。
-- en: Official post-quantum wallet in the browser.
-  zh: 官方浏览器后量子钱包。
 - en: Bridges and testnets
   zh: 跨链桥和测试网
 - en: >-
@@ -2427,3 +2415,33 @@ translations:
     that holds coins, mines or signs belongs on the newest full release.
   zh: >-
     候选版本（rc）和 GitHub 标为预发布的版本仅用于测试。持有币、挖矿或作为签名者的节点应使用最新的正式版。
+- en: >-
+    Coins in the old btx.dev browser wallet?
+  zh: 币还在旧的 btx.dev 浏览器钱包里？
+- en: >-
+    They are still on the chain, and your .btxwallet file still controls them. Section 12 of the
+    self-custody guide shows how to move them.
+  zh: 它们仍在链上，你的 .btxwallet 文件仍然控制着它们。自托管指南第 12 节说明了如何转移。
+- en: >-
+    Official website with documentation and the whitepaper. Its browser wallet is discontinued.
+  zh: 官方网站，含文档和白皮书。其浏览器钱包已停用。
+- en: >-
+    Community guide by Jpp-matata: a savings wallet made and signed on an offline computer with the
+    official node software, with a restore test before any funding.
+  zh: Jpp-matata 编写的社区指南：在离线电脑上用官方节点软件创建并签名的储蓄钱包，存入资金前先做恢复测试。
+- en: >-
+    Its commands were dry-run against v0.34.16 on 5 December 2026; the guide lists what was checked.
+    It is in English only, because a wrongly translated command can cost coins.
+  zh: 其中的命令已于 2026 年 12 月 5 日在 v0.34.16 上试运行；指南列出了检查过的内容。指南只有英文版，因为翻译错误的命令可能造成币的损失。
+- en: >-
+    Former official post-quantum wallet in the browser. It is discontinued and shows no balance.
+  zh: 以前的官方浏览器后量子钱包。已停用，不再显示余额。
+- en: >-
+    Coins kept there are still on the chain, and its .btxwallet file still controls them. The file
+    holds the seed in plain text: never upload it to a website, this one included. To move the
+    coins, see section 12 of the self-custody guide above.
+  zh: 存放在那里的币仍在链上，其 .btxwallet 文件仍然控制着它们。该文件以明文保存种子：切勿上传到任何网站，包括本网站。要转移这些币，请参阅上方自托管指南第 12 节。
+- en: >-
+    Not audited by us. Only install wallets from the link here, keep your seed offline, never type
+    it into a website and never upload a wallet file to one.
+  zh: 未经我们审计。只从这里的链接安装钱包，离线保管种子，绝不在网站上输入，也绝不向网站上传钱包文件。
