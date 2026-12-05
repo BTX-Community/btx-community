@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="es" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dónde está el software del nodo BTX y quién trabaja en qué: la ejecución nocturna de CI-0, cobertura de pruebas, clases de errores, tareas y controles.">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>Trabajo en curso · Comunidad BTX</title>
+  <link rel="alternate" hreflang="en" href="/dev/work/">
+  <link rel="alternate" hreflang="de" href="/de/dev/work/">
+  <link rel="alternate" hreflang="es" href="/es/dev/work/">
+  <link rel="alternate" hreflang="fr" href="/fr/dev/work/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/dev/work/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+  <script src="/static/js/ci.js?v=3f72df6135c5" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">Ir al contenido</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/es/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, página de inicio</span>
+      </a>
+      <nav class="d02-nav" aria-label="Páginas">
+        <a class="d02-nav__a" href="/es/">Empieza aquí</a>
+        <a class="d02-nav__a" href="/es/infra/">Participa</a>
+        <a class="d02-nav__a" href="/es/network/">Red</a>
+        <a class="d02-nav__a" href="/es/links/">Directorio</a>
+        <a class="d02-nav__a" href="/es/dev/" aria-current="page">Desarrolla</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/es/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="es">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Estado: </span><span data-live="overall" data-label-normal="Todo normal" data-label-degraded="Degradado" data-label-incident="Incidencia">Sin datos</span><span class="d02-pill__h"><span class="d02-sr">, Altura de bloque </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/es/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">Buscar</span><span class="d02-sr"> en el directorio</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="Idioma: Español"><span aria-hidden="true">ES</span></summary>
+          <nav class="d02-lang__list" aria-label="Idioma">
+            <a class="d02-lang__a" href="/dev/work/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/dev/work/" hreflang="de" lang="de"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/dev/work/" hreflang="es" lang="es" aria-current="true"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/dev/work/" hreflang="fr" lang="fr"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/dev/work/" hreflang="zh-Hans" lang="zh-Hans"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="Cambiar al tema claro" data-to-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema claro" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">Menú</span></summary>
+          <nav class="d02-sheet" aria-label="Páginas">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/es/"><span class="d02-sheet__n" aria-hidden="true">01</span>Empieza aquí</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/">Resumen</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/learn/">Aprende BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>Participa</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/network/"><span class="d02-sheet__n" aria-hidden="true">03</span>Red</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>Directorio</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/dev/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">05</span>Desarrolla</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/dev/">Empieza aquí</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/dev/work/" aria-current="page">Trabajo en curso</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/projects/">Proyectos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <nav class="d02-subnav" aria-label="Desarrolla">
+      <div class="d02-wrap d02-subnav__in">
+        <a class="d02-subnav__a" href="/es/dev/">Empieza aquí</a>
+        <a class="d02-subnav__a" href="/es/dev/work/" aria-current="page">Trabajo en curso</a>
+        <a class="d02-subnav__a" href="/es/projects/">Proyectos</a>
+      </div>
+    </nav>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="En esta página" data-rail>
+      <p class="d02-rail__k">En esta página</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#ci"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">CI-0 nocturno</span></a></li>
+        <li><a class="d02-rail__a" href="#coverage"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">Cobertura</span></a></li>
+        <li><a class="d02-rail__a" href="#lanes"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">Tareas</span><span class="d02-rail__c">16 · 13 abiertas</span></a></li>
+        <li><a class="d02-rail__a" href="#classes"><span class="d02-rail__n" aria-hidden="true">04</span><span class="d02-rail__t">Clases</span><span class="d02-rail__c">20</span></a></li>
+        <li><a class="d02-rail__a" href="#gates"><span class="d02-rail__n" aria-hidden="true">05</span><span class="d02-rail__t">Controles</span><span class="d02-rail__c">20</span></a></li>
+        <li><a class="d02-rail__a" href="#handbook"><span class="d02-rail__n" aria-hidden="true">06</span><span class="d02-rail__t">Manual</span><span class="d02-rail__c">3</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// desarrolla / trabajo en curso</p>
+        <h1 class="d02-h1">Trabajo en curso</h1>
+        <p class="d02-lead">Dónde está el software del nodo y quién trabaja en qué: cobertura de pruebas, la ejecución nocturna de CI-0, clases de errores, tareas, controles y el ritmo semanal.</p>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">En esta página <span class="d02-otp__c">6</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#ci"><span class="d02-rail__n" aria-hidden="true">01</span>CI-0 nocturno</a></li>
+          <li><a class="d02-otp__a" href="#coverage"><span class="d02-rail__n" aria-hidden="true">02</span>Cobertura</a></li>
+          <li><a class="d02-otp__a" href="#lanes"><span class="d02-rail__n" aria-hidden="true">03</span>Tareas <span class="d02-rail__c">16 · 13 abiertas</span></a></li>
+          <li><a class="d02-otp__a" href="#classes"><span class="d02-rail__n" aria-hidden="true">04</span>Clases <span class="d02-rail__c">20</span></a></li>
+          <li><a class="d02-otp__a" href="#gates"><span class="d02-rail__n" aria-hidden="true">05</span>Controles <span class="d02-rail__c">20</span></a></li>
+          <li><a class="d02-otp__a" href="#handbook"><span class="d02-rail__n" aria-hidden="true">06</span>Manual <span class="d02-rail__c">3</span></a></li>
+        </ol>
+      </details>
+
+      <p class="d02-meta">Cobertura medida en a5d1637f el 2026-11-14; las demás cifras, en c6f9678d el 2026-11-12; los sitios, contados en 4c7840e9. Cada cifra de aquí está copiada del centro; si difieren, vale lo que dice el centro.</p>
+      
+            <section class="d02-step d02-ci d02-panel" id="ci" aria-labelledby="ci-title"
+        data-api="https://network.btx-monitoring.com/api/v1/ci.json" data-repo="btxchain/btx" data-job="CI-0" data-lang="es"
+        data-loading="Cargando las últimas ejecuciones …" data-none="No hay ninguna ejecución actual." data-stale="La última ejecución tiene más de 36 h; las cifras de abajo pueden estar desactualizadas."
+        data-error="Datos de CI no disponibles." data-ok="compilación correcta" data-failed="compilación fallida"
+        data-not-run="pruebas no ejecutadas" data-count="{passed} de {run}" data-unit-sub="superadas · {failed} fallidas"
+        data-functional-sub="superadas · {failed} fallidas · {skipped} omitidas" data-failed-unit="Suites unitarias fallidas ({count})"
+        data-failed-functional="Scripts funcionales fallidos ({count})" data-names-of="{listed} de {failed}"
+        data-more="… y {count} más" data-times="Inicio: {measured} · fin: {finished}" data-run-stale="Esta ejecución tiene más de 36 h; sus cifras pueden estar desactualizadas."
+        data-split="fallos nuevos: {new} · conocidos: {known}" data-new-failures="Fallos nuevos, fuera de la lista de fallos conocidos de la rama ({count})"
+        data-known-passed="Pruebas con fallo conocido que esta vez se superaron ({count})">
+        <div class="d02-ci__head">
+          <h2 class="d02-step__h" id="ci-title"><span class="d02-step__n" aria-hidden="true">01</span>Ejecución nocturna de CI-0</h2>
+          <div class="d02-tabs" role="tablist" aria-label="Rama" data-ci-tabs hidden></div>
+        </div>
+        <p class="d02-run__note">Los resultados de las últimas ejecuciones nocturnas de compilación y pruebas que el operador de la página de estado publica como job CI-0, leídos en directo de su API: una ejecución en Linux por cada rama que compila, la versión más reciente primero. No son la matriz de compilación del fork que aparece en Controles. Las pruebas unitarias dejan fuera las suites lentas matmul_v4_rc_stage3_*.</p>
+        <noscript><p class="d02-run__note">Este panel se rellena con JavaScript. Las ejecuciones como datos sin procesar: <a href="https://network.btx-monitoring.com/api/v1/ci.json" rel="noopener noreferrer">ci.json ↗</a></p></noscript>
+        <p class="d02-run__note" data-ci="status" role="status"></p>
+        <div class="d02-run" data-ci="run" role="group" hidden>
+          <p class="d02-note d02-note--warn" data-ci="run-stale" hidden></p>
+          <dl class="d02-figs">
+            <div class="d02-fig d02-fig--ref"><dt>Rama @ commit</dt><dd class="d02-fig__ref" data-ci="ref">–</dd></div>
+            <div class="d02-fig d02-fig--build"><dt>Resultado de la compilación</dt><dd class="d02-fig__state" data-ci="build">–</dd></div>
+            <div class="d02-fig"><dt>Pruebas unitarias</dt><dd class="d02-fig__v d02-fig__n" data-ci="unit">–</dd><dd class="d02-fig__sub" data-ci="unit-sub"></dd><dd class="d02-fig__sub" data-ci="unit-split"></dd></div>
+            <div class="d02-fig"><dt>Pruebas funcionales</dt><dd class="d02-fig__v d02-fig__n" data-ci="functional">–</dd><dd class="d02-fig__sub" data-ci="functional-sub"></dd><dd class="d02-fig__sub" data-ci="functional-split"></dd></div>
+          </dl>
+          <div class="d02-run__lists">
+            <details class="d02-names" data-ci="new-failures" hidden><summary class="d02-names__sum"></summary><ul class="d02-names__list"></ul></details>
+            <details class="d02-names" data-ci="known-passed" hidden><summary class="d02-names__sum"></summary><ul class="d02-names__list"></ul></details>
+            <details class="d02-names" data-ci="failed-unit" hidden><summary class="d02-names__sum"></summary><ul class="d02-names__list"></ul></details>
+            <details class="d02-names" data-ci="failed-functional" hidden><summary class="d02-names__sum"></summary><ul class="d02-names__list"></ul></details>
+          </div>
+          <p class="d02-run__meta" data-ci="times"></p>
+        </div>
+        <p class="d02-ci__json"><a href="https://network.btx-monitoring.com/api/v1/ci.json" rel="noopener noreferrer">Las ejecuciones en JSON ↗</a></p>
+      </section>
+
+      <section class="d02-step" id="coverage" aria-labelledby="coverage-title">
+        <h2 class="d02-step__h" id="coverage-title"><span class="d02-step__n" aria-hidden="true">02</span>Cobertura de pruebas del software del nodo</h2>
+        <p class="d02-note"><span class="d02-note__k">Nota</span><span class="d02-note__b">Código de producción de swapnet-v2 en a5d1637f, ya en v0.34.16; la compilación de cobertura necesita btxchain/btx #578, que v0.34.16 incluye y v0.34.15 no. En la medición, 42 suites unitarias agotaron el tiempo y fallaron 14 de 220 scripts funcionales; una prueba interrumpida no deja datos. Con menos tiempo que el 12 de noviembre, las cifras son mínimos y la comparación es orientativa.</span></p>
+        <div class="d02-cov2 d02-panel" role="list" aria-label="Cobertura de pruebas del software del nodo">
+          <div class="d02-cov2__row" role="listitem" id="figure-lines-unit">
+            <span class="d02-cov2__label"><strong>Líneas</strong> <span class="d02-muted">pruebas unitarias</span></span>
+            <span class="d02-cov2__fig">67,4 %</span>
+            <span class="d02-cov2__bar"><svg class="d02-bar" width="160" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="8"/><rect class="d02-bar__fill" x="0" y="0" width="67.4" height="8"/></svg></span>
+          </div>
+          <div class="d02-cov2__row" role="listitem" id="figure-lines-functional">
+            <span class="d02-cov2__label"><strong>Líneas</strong> <span class="d02-muted">pruebas unitarias y funcionales</span></span>
+            <span class="d02-cov2__fig">72,3 %</span>
+            <span class="d02-cov2__bar"><svg class="d02-bar" width="160" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="8"/><rect class="d02-bar__fill" x="0" y="0" width="72.3" height="8"/></svg></span>
+          </div>
+          <div class="d02-cov2__row" role="listitem" id="figure-branches-unit">
+            <span class="d02-cov2__label"><strong>Ramas</strong> <span class="d02-muted">pruebas unitarias</span></span>
+            <span class="d02-cov2__fig">38,9 %</span>
+            <span class="d02-cov2__bar"><svg class="d02-bar" width="160" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="8"/><rect class="d02-bar__fill" x="0" y="0" width="38.9" height="8"/></svg></span>
+          </div>
+          <div class="d02-cov2__row" role="listitem" id="figure-branches-functional">
+            <span class="d02-cov2__label"><strong>Ramas</strong> <span class="d02-muted">pruebas unitarias y funcionales</span></span>
+            <span class="d02-cov2__fig">42,6 %</span>
+            <span class="d02-cov2__bar"><svg class="d02-bar" width="160" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="8"/><rect class="d02-bar__fill" x="0" y="0" width="42.6" height="8"/></svg></span>
+          </div>
+        </div>
+        <p class="d02-meta" id="coverage-weekly">A partir del domingo 22 de nov., el operador de la página de estado prevé publicar estas cifras cada semana como coverage.json; esta sección las leerá entonces de ahí. Hasta entonces muestra las cifras del hub.</p>
+
+        <div class="d02-disc">
+          <details class="d02-disc__d">
+            <summary class="d02-disc__sum"><h3 class="d02-disc__title" id="runs-title">Cómo terminaron las ejecuciones de pruebas</h3><span class="d02-disc__meta">2 ejecuciones</span></summary>
+            <div class="d02-disc__body">
+              <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="runs-title">
+                <table class="d02-tbl">
+                  <thead><tr><th scope="col">Ejecución</th><th scope="col" class="d02-num">Total</th><th scope="col" class="d02-num">Superadas</th><th scope="col" class="d02-num">Tiempo agotado</th><th scope="col" class="d02-num">Fallidas</th><th scope="col" class="d02-num">Omitidas</th></tr></thead>
+                  <tbody>
+                    <tr id="run-unit"><th scope="row">Unitarias (ctest)</th><td class="d02-num">2.629</td><td class="d02-num">2.583</td><td class="d02-num">42</td><td class="d02-num">3</td><td class="d02-num">1</td></tr>
+                    <tr id="run-functional"><th scope="row">Scripts funcionales</th><td class="d02-num">220</td><td class="d02-num">204</td><td class="d02-num">0</td><td class="d02-num">14</td><td class="d02-num">2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="d02-disc__d">
+            <summary class="d02-disc__sum"><h3 class="d02-disc__title" id="areas-title">Cobertura por área</h3><span class="d02-disc__meta">16 áreas</span></summary>
+            <div class="d02-disc__body">
+              <p class="d02-small">Líneas cubiertas, unitarias → unitarias + funcionales; ramas con ambas. Tamaño y puesto en el ranking de riesgo según el mapa de riesgos del plan; un guion significa sin datos, no cero.</p>
+              <div class="c-filter d02-sorter" data-filter="areas" role="group" aria-label="Ordenar" hidden>
+                <span class="d02-sorter__label" aria-hidden="true">Ordenar</span>
+                <button type="button" class="d02-chipbtn" data-sort="listed" aria-pressed="true">Como en la lista</button>
+                <button type="button" class="d02-chipbtn" data-sort="lowest" aria-pressed="false">De menor a mayor</button>
+                <button type="button" class="d02-chipbtn" data-sort="risk" aria-pressed="false">Ranking de riesgo</button>
+                <button type="button" class="d02-chipbtn" data-sort="size" aria-pressed="false">Tamaño</button>
+              </div>
+              <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="areas-title">
+                <table class="d02-tbl d02-tbl--areas" id="areas">
+                  <thead>
+                    <tr>
+                      <th scope="col">Área</th>
+                      <th scope="col" class="d02-num" data-sort-column="lowest">Unitarias</th>
+                      <th scope="col" class="d02-num">+ funcionales</th>
+                      <th scope="col" class="d02-num">Ramas</th>
+                      <th scope="col" class="d02-num" data-sort-column="size">Tamaño (líneas)</th>
+                      <th scope="col" class="d02-num" data-sort-column="risk">Ranking de riesgo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="area-consensus" data-unit="95.7" data-rank="" data-loc="2452">
+                      <th scope="row"><span class="d02-code">consensus</span> <span class="d02-hint">src/consensus/</span></th>
+                      <td class="d02-num">95,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="95.7" height="6"/></svg></td>
+                      <td class="d02-num">97,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="97.7" height="6"/></svg></td>
+                      <td class="d02-num">53,7 %</td>
+                      <td class="d02-num">2.452</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                    </tr>
+                    <tr id="area-validation" data-unit="77.0" data-rank="2" data-loc="23687">
+                      <th scope="row"><span class="d02-code">validation.cpp</span></th>
+                      <td class="d02-num">77,0 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="77.0" height="6"/></svg></td>
+                      <td class="d02-num">79,8 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="79.8" height="6"/></svg></td>
+                      <td class="d02-num">48,0 %</td>
+                      <td class="d02-num">23.687</td>
+                      <td class="d02-num">2</td>
+                    </tr>
+                    <tr id="area-pow" data-unit="69.3" data-rank="2" data-loc="9076">
+                      <th scope="row"><span class="d02-code">pow.cpp</span></th>
+                      <td class="d02-num">69,3 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="69.3" height="6"/></svg></td>
+                      <td class="d02-num">70,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="70.7" height="6"/></svg></td>
+                      <td class="d02-num">46,8 %</td>
+                      <td class="d02-num">9.076</td>
+                      <td class="d02-num">2</td>
+                    </tr>
+                    <tr id="area-script" data-unit="80.8" data-rank="11" data-loc="18019">
+                      <th scope="row"><span class="d02-code">script</span></th>
+                      <td class="d02-num">80,8 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="80.8" height="6"/></svg></td>
+                      <td class="d02-num">81,3 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="81.3" height="6"/></svg></td>
+                      <td class="d02-num">54,0 %</td>
+                      <td class="d02-num">18.019</td>
+                      <td class="d02-num">11</td>
+                    </tr>
+                    <tr id="area-wallet" data-unit="37.4" data-rank="4" data-loc="76263">
+                      <th scope="row"><span class="d02-code">wallet</span> <span class="d02-hint">src/wallet/</span></th>
+                      <td class="d02-num">37,4 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="37.4" height="6"/></svg></td>
+                      <td class="d02-num">63,0 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="63.0" height="6"/></svg></td>
+                      <td class="d02-num">36,6 %</td>
+                      <td class="d02-num">76.263</td>
+                      <td class="d02-num">4</td>
+                    </tr>
+                    <tr id="area-net-processing" data-unit="59.8" data-rank="1" data-loc="25300">
+                      <th scope="row"><span class="d02-code">net_processing.cpp</span></th>
+                      <td class="d02-num">59,8 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="59.8" height="6"/></svg></td>
+                      <td class="d02-num">72,1 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="72.1" height="6"/></svg></td>
+                      <td class="d02-num">44,6 %</td>
+                      <td class="d02-num">25.300</td>
+                      <td class="d02-num">1</td>
+                    </tr>
+                    <tr id="area-other-net" data-unit="52.7" data-rank="1" data-loc="">
+                      <th scope="row"><span class="d02-code">other net</span></th>
+                      <td class="d02-num">52,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="52.7" height="6"/></svg></td>
+                      <td class="d02-num">77,3 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="77.3" height="6"/></svg></td>
+                      <td class="d02-num">49,4 %</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                      <td class="d02-num">1</td>
+                    </tr>
+                    <tr id="area-rpc" data-unit="52.0" data-rank="5" data-loc="33765">
+                      <th scope="row"><span class="d02-code">rpc</span> <span class="d02-hint">src/rpc/</span></th>
+                      <td class="d02-num">52,0 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="52.0" height="6"/></svg></td>
+                      <td class="d02-num">76,5 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="76.5" height="6"/></svg></td>
+                      <td class="d02-num">44,6 %</td>
+                      <td class="d02-num">33.765</td>
+                      <td class="d02-num">5</td>
+                    </tr>
+                    <tr id="area-node" data-unit="72.7" data-rank="7" data-loc="28129">
+                      <th scope="row"><span class="d02-code">node</span></th>
+                      <td class="d02-num">72,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="72.7" height="6"/></svg></td>
+                      <td class="d02-num">81,9 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="81.9" height="6"/></svg></td>
+                      <td class="d02-num">51,4 %</td>
+                      <td class="d02-num">28.129</td>
+                      <td class="d02-num">7</td>
+                    </tr>
+                    <tr id="area-matmul" data-unit="63.9" data-rank="9" data-loc="468217">
+                      <th scope="row"><span class="d02-code">matmul</span> <span class="d02-hint">src/matmul/</span><span class="d02-cellnote">41 suites agotaron el tiempo: sin medir</span></th>
+                      <td class="d02-num">63,9 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="63.9" height="6"/></svg></td>
+                      <td class="d02-num">63,9 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="63.9" height="6"/></svg></td>
+                      <td class="d02-num">35,9 %</td>
+                      <td class="d02-num">468.217</td>
+                      <td class="d02-num">9</td>
+                    </tr>
+                    <tr id="area-shielded" data-unit="72.1" data-rank="" data-loc="50060">
+                      <th scope="row"><span class="d02-code">shielded</span> <span class="d02-hint">src/shielded/</span></th>
+                      <td class="d02-num">72,1 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="72.1" height="6"/></svg></td>
+                      <td class="d02-num">76,9 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="76.9" height="6"/></svg></td>
+                      <td class="d02-num">49,0 %</td>
+                      <td class="d02-num">50.060</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                    </tr>
+                    <tr id="area-modelnet" data-unit="84.1" data-rank="3" data-loc="369251">
+                      <th scope="row"><span class="d02-code">modelnet</span></th>
+                      <td class="d02-num">84,1 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="84.1" height="6"/></svg></td>
+                      <td class="d02-num">86,2 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="86.2" height="6"/></svg></td>
+                      <td class="d02-num">48,5 %</td>
+                      <td class="d02-num">369.251</td>
+                      <td class="d02-num">3</td>
+                    </tr>
+                    <tr id="area-kernel" data-unit="88.8" data-rank="12" data-loc="5400">
+                      <th scope="row"><span class="d02-code">kernel</span></th>
+                      <td class="d02-num">88,8 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="88.8" height="6"/></svg></td>
+                      <td class="d02-num">90,9 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="90.9" height="6"/></svg></td>
+                      <td class="d02-num">53,8 %</td>
+                      <td class="d02-num">5.400</td>
+                      <td class="d02-num">12</td>
+                    </tr>
+                    <tr id="area-policy" data-unit="69.7" data-rank="" data-loc="4695">
+                      <th scope="row"><span class="d02-code">policy</span></th>
+                      <td class="d02-num">69,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="69.7" height="6"/></svg></td>
+                      <td class="d02-num">81,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="81.7" height="6"/></svg></td>
+                      <td class="d02-num">50,9 %</td>
+                      <td class="d02-num">4.695</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                    </tr>
+                    <tr id="area-pq" data-unit="92.7" data-rank="" data-loc="">
+                      <th scope="row"><span class="d02-code">pq</span> <span class="d02-hint">src/pq/, src/pqkey.*</span></th>
+                      <td class="d02-num">92,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="92.7" height="6"/></svg></td>
+                      <td class="d02-num">92,7 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="92.7" height="6"/></svg></td>
+                      <td class="d02-num">62,4 %</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                    </tr>
+                    <tr id="area-security-v2" data-unit="0.2" data-rank="" data-loc="5365">
+                      <th scope="row"><span class="d02-code">modelnet/security_v2</span> <span class="d02-hint">src/modelnet/security_v2/</span><span class="d02-cellnote">6 archivos .cpp al 0 % con pruebas funcionales</span></th>
+                      <td class="d02-num">0,2 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="0.2" height="6"/></svg></td>
+                      <td class="d02-num">15,0 %<svg class="d02-bar" width="64" height="6" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="d02-bar__track" x="0" y="0" width="100" height="6"/><rect class="d02-bar__fill" x="0" y="0" width="15.0" height="6"/></svg></td>
+                      <td class="d02-num">4,9 %</td>
+                      <td class="d02-num">5.365</td>
+                      <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="d02-small">La interfaz gráfica (Qt) no se compila en ninguna ejecución: su cobertura es desconocida, no cero.</p>
+            </div>
+          </details>
+          <details class="d02-disc__d">
+            <summary class="d02-disc__sum"><h3 class="d02-disc__title" id="baselines-title">Línea base estática y dinámica</h3><span class="d02-disc__meta">6 recuentos</span></summary>
+            <div class="d02-disc__body">
+              <p class="d02-small">Una ejecución de cada herramienta en el commit medido. Cada resultado es una pista hasta que una persona haya leído el código y lo haya reproducido; nadie vuelve a ejecutar las herramientas para la línea base.</p>
+              <dl class="d02-figs">
+                <div class="d02-fig" id="baseline-codeql"><dt>Resultados de CodeQL fuera de las reglas de mantenibilidad y documentación</dt><dd class="d02-fig__v">260</dd><dd class="d02-fig__sub">150 con etiqueta de seguridad; resultados sin revisar, no defectos confirmados</dd></div>
+                <div class="d02-fig" id="baseline-cppcheck"><dt>errores de cppcheck</dt><dd class="d02-fig__v">26</dd></div>
+                <div class="d02-fig" id="baseline-tsan"><dt>Pares de sitios de TSan</dt><dd class="d02-fig__v">41</dd></div>
+                <div class="d02-fig" id="baseline-thread-safety"><dt>Advertencias de thread-safety</dt><dd class="d02-fig__v">266</dd></div>
+                <div class="d02-fig" id="baseline-lockorder"><dt>Inversiones del orden de bloqueo</dt><dd class="d02-fig__v">1</dd><dd class="d02-fig__sub">en código del monedero; conocida, en el criterio de finalización de la tarea A-SHIELDED</dd></div>
+                <div class="d02-fig" id="baseline-tidy"><dt>advertencias de clang-tidy</dt><dd class="d02-fig__v">1.033</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+        <p class="d02-src">
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/01-state.md" rel="noopener noreferrer">Cifras por área y cómo reproducirlas ↗</a>
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/plan/MASTER-PLAN.md" rel="noopener noreferrer">El plan con todas las tablas ↗</a>
+        </p>
+      </section>
+
+      <section class="d02-step" id="lanes" aria-labelledby="lanes-title">
+        <h2 class="d02-step__h" id="lanes-title"><span class="d02-step__n" aria-hidden="true">03</span>Tareas</h2>
+        <div class="d02-intro2 d02-intro2--wide">
+          <p class="d02-prose">16 tareas, cada una con un alcance y un criterio de finalización que dice cuándo está terminado el trabajo. Los responsables figuran en el centro; una tarea sin responsable está abierta, y la asumes con un pull request. El responsable y el segundo revisor de una tarea nunca son la misma persona.</p>
+          <p class="d02-wl__sum">13 están a la espera de un responsable. 5 tienen alcance y criterio de finalización, pero aún no tienen documento de partida; 4 de ellas no reciben trabajo hasta que alguien las asuma.</p>
+        </div>
+        <div class="c-filter d02-wfilter" data-filter="lanes" role="group" aria-label="Filtrar las tareas" hidden>
+          <div class="d02-seg" role="group" aria-label="Tipo">
+            <button type="button" class="d02-seg__b" data-kind="all" aria-pressed="true">Todas <span class="d02-seg__n">16</span></button>
+            <button type="button" class="d02-seg__b" data-kind="area" aria-pressed="false">Área <span class="d02-seg__n">8</span></button>
+            <button type="button" class="d02-seg__b" data-kind="class" aria-pressed="false">Clase <span class="d02-seg__n">4</span></button>
+            <button type="button" class="d02-seg__b" data-kind="infra" aria-pressed="false">Infraestructura <span class="d02-seg__n">4</span></button>
+          </div>
+          <label class="d02-chkbox"><input type="checkbox" data-waiting-only> Solo tareas a la espera de responsable</label>
+          <p class="c-filter__shown d02-wfilter__shown" aria-live="polite" data-template="{shown} de {total} tareas">16 de 16 tareas</p>
+        </div>
+        <div class="d02-ltable d02-panel">
+          <div class="d02-ltable__head" aria-hidden="true">
+            <span>Lane</span><span>Título</span><span>Vía</span><span>Responsable</span><span class="d02-num">Líneas ahora</span><span class="d02-num">Ranking de riesgo</span><span></span>
+          </div>
+          <section class="d02-lgroup c-lane-group" id="group-area" aria-labelledby="group-area-title">
+            <div class="d02-lgroup__head">
+              <h3 class="d02-lgroup__title" id="group-area-title">Tareas por área <span class="d02-lgroup__n">8</span></h3>
+              <p class="d02-lgroup__desc">Cada una cubre un área del código. E-CONSENSUS prepara evidencias y solo abre un pull request cuando el mantenedor lo pide. A-NET, A-HELPER, A-SHIELDED, A-PQ y A-GUI tienen alcance y criterio de finalización, pero aún no tienen documento de partida.</p>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-WALLET" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-WALLET</span>
+                  <span class="d02-wl__title" id="lane-A-WALLET-title">Monedero, autorización RPC, secretos</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">37,4 % → 63,0 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">4</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>37,4 % → 63,0 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>4</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>El monedero y sus llamadas RPC (el RPC shielded pertenece a A-SHIELDED) y la autorización de los RPC del monedero; clases K05, K11/K12, K25 (parte del monedero) y K27; revisión en profundidad 3.3 del plan.</dd></div>
+                      <div><dt>Por qué</dt><dd>monedero, puesto 4 en el ranking de riesgo; 927 funciones del monedero nunca ejecutadas con pruebas unitarias + funcionales (medido el 12 de noviembre en c6f9678d); en K05, una cadena de 4 PR en 4 días</dd></div>
+                      <div><dt>Objetivo</dt><dd>líneas del monedero &gt;= 70 (fijado aquí); reglas K05/K11/K12 en ctest; el intento de restaurar sin frase de contraseña fracasa; ningún byte de la semilla tras walletlock</dd></div>
+                      <div><dt>Cadencia</dt><dd>una clase por semana desde la fase 2b; revisión 3.3 en la fase 3</dd></div>
+                      <div><dt>Vía</dt><dd>PR a release-0.34.17 (lote del jueves)</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (7 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba K05 que recorre cada RPC del monedero con un monedero bloqueado, registrada en ctest</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba de lista de permitidos K11 para cada RPC de usuario restringido</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>tipo de reserva RAII para K12 más una prueba con dos remitentes</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>aserción K27 por escaneo de logs en el ejecutor de pruebas funcionales</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el intento de restaurar sin frase de contraseña fracasa; un escaneo de memoria tras walletlock no muestra bytes de la semilla</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>líneas del monedero de 63,0 a al menos 70 (objetivo fijado aquí)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada una de las 927 funciones del monedero no ejecutadas (medido el 12 de noviembre en c6f9678d), probada o listada como código muerto</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/A-WALLET.md" rel="noopener noreferrer">El documento de partida de esta tarea: A-WALLET ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-STORES" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-STORES</span>
+                  <span class="d02-wl__title" id="lane-A-STORES-title">Lógica de almacenamiento, depósitos y persistencia de ModelNet</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">84,1 % → 86,2 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">3</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>84,1 % → 86,2 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>3</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Los almacenes de ModelNet (helper, bounty, campaign, mandate, feed, catalog), el código de depósitos BCP/1 y sus planificadores, y la persistencia fuera de MatMul; clases K20/K21/K02 (52 PR); generadores de pruebas, no correcciones puntuales.</dd></div>
+                      <div><dt>Por qué</dt><dd>modelnet, puesto 3 en el ranking de riesgo; helper.cpp tocado por 42 PR de corrección; el 12 de noviembre se incorporaron más correcciones sueltas; los fallos de lógica se esconden tras una cobertura de líneas alta</dd></div>
+                      <div><dt>Objetivo</dt><dd>pruebas de propiedades por almacén y una tabla del ciclo de vida BCP/1 en ctest; división de helper.cpp propuesta; 0 PR nuevos de un solo sitio para K20/K21</dd></div>
+                      <div><dt>Cadencia</dt><dd>un almacén por semana desde la fase 2b</dd></div>
+                      <div><dt>Vía</dt><dd>PR a release-0.34.17 (lote del jueves)</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (5 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>pruebas de propiedades por almacén (claves de idempotencia, paginación completa, contadores monótonos, reinicio = sin reinicio) en ctest</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una prueba del ciclo de vida BCP/1 basada en tablas (nuevo, mempool, confirmado, reemplazado, gastado, consolidado) a través de cada RPC que informa del estado</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba mutar -&gt; reabrir -&gt; comparar por almacén</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>división de helper.cpp propuesta al mantenedor con las pruebas en la mano</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>0 PR nuevos de un solo sitio para K20/K21 una vez incorporados los generadores</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/A-STORES.md" rel="noopener noreferrer">El documento de partida de esta tarea: A-STORES ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-E-CONSENSUS" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">E-CONSENSUS</span>
+                  <span class="d02-wl__title" id="lane-E-CONSENSUS-title">Consenso, elección de fork, atestación, frontera MatMul (solo evidencias)</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">Evidencia</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">59,8 % → 72,1 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">1</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>59,8 % → 72,1 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>1</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Validación, prueba de trabajo, las reglas de consenso, el intérprete de scripts, la elección de fork y la planificación de descargas, las reglas de atestación MatMul y el código MatMul; clases K13 y K14; revisiones en profundidad 3.1, 3.2b, 3.5b y las reglas de 3.6; la lista de #464.</dd></div>
+                      <div><dt>Por qué</dt><dd>net/p2p, puesto 1 en el ranking de riesgo, y validación, puesto 2; net_processing.cpp 113 commits de corrección, validation.cpp 63, matmul_trusted_attestations.h 50; 68 funciones de consenso nunca ejecutadas (medido el 12 nov. en c6f9678d); congelado para 0.34.16 por #464, así que solo entran evidencias; el 15 nov. el mantenedor respondió en #464 que su lista no pasa al trabajo de 0.34.17 (#714)</dd></div>
+                      <div><dt>Objetivo</dt><dd>una lista de evidencias para #464: un resultado medido + una prueba lista + un párrafo por punto; 0 PR reenviados que no se aceptaron</dd></div>
+                      <div><dt>Cadencia</dt><dd>con el lote del jueves, solo cuando exista un punto completo; como mucho una nota breve</dd></div>
+                      <div><dt>Vía</dt><dd>EVIDENCIA en #464; un PR solo si el mantenedor lo pide</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (7 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>lista de evidencias para #464 con un resultado medido, una prueba lista y un párrafo por punto</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>máquina de estados de atestación K13 como una prueba basada en modelos (voto, retirada, reinicio, reorg, índice ausente)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>máquina de estados de descarga K14 como simulación determinista con un planificador adversario (&#34;cada cuerpo de bloque anunciado se solicita en N ticks&#34;)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>68 funciones de consenso no ejecutadas (medido el 12 de noviembre en c6f9678d), listadas como probadas o como código muerto</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>demostración, por diff de bytes, de la validez de los bloques entre main y la rama de publicación</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>advertencias de thread-safety de net_processing y validation entregadas como resultado medido</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>0 PR reenviados que no se aceptaron</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/E-CONSENSUS.md" rel="noopener noreferrer">El documento de partida de esta tarea: E-CONSENSUS ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-NET" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-NET</span>
+                  <span class="d02-wl__title" id="lane-A-NET-title">Límites y parsers P2P fuera del consenso</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">52,7 % → 77,3 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">1</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>52,7 % → 77,3 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>1</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Código peer-to-peer fuera de la elección de fork y la planificación: la red, el gestor de direcciones y los parsers de mensajes; targets de fuzzing para los cinco tipos de mensaje que no tienen ninguno y para el handshake híbrido; límites del stem de Dandelion; K09 (parte de pares) y, con A-WALLET, la prueba K25 con un par observador.</dd></div>
+                      <div><dt>Por qué</dt><dd>net/p2p, puesto 1 en el ranking de riesgo; control G3 en 1 de unos 13 targets de parsers; no existe un inventario de contenedores</dd></div>
+                      <div><dt>Objetivo</dt><dd>tabla de límites completa; 6 targets ejecutados 24 h sin errores con ASan; net_processing.cpp &gt;= 75 líneas con pruebas funcionales (fijado aquí)</dd></div>
+                      <div><dt>Cadencia</dt><dd>ninguna hasta que tenga responsable; el lote de fuzzing de la fase 3 solo produce los targets</dd></div>
+                      <div><dt>Vía</dt><dd>PR para límites y targets; planificación o elección de fork -&gt; E-CONSENSUS</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (4 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada contenedor alimentado por pares en doc/resource-bounds.md con un límite, un desalojo y una prueba unitaria</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>los targets de DLTX, chunks, mmsketch, mdpeers, mmatrefute y del handshake híbrido enlazan y se ejecutan 24 h sin errores con ASan</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba K25 con un par observador en el ejecutor de pruebas funcionales</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>net_processing.cpp en 75 líneas o más con pruebas funcionales, mediante pruebas fuera del consenso (objetivo fijado aquí)</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Aún no hay documento de partida; los primeros trabajos están en el centro. ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-HELPER" data-kind="area" data-waiting="0">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-HELPER</span>
+                  <span class="d02-wl__title" id="lane-A-HELPER-title">Superficie de red del helper de ModelNet y security_v2</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c">jarekpiot</span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">0,2 % → 15,0 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">3</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>jarekpiot</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>0,2 % → 15,0 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>3</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>La superficie de red del helper de ModelNet: su dispatcher de peticiones, los targets de fuzzing que nunca se ejecutaron y el control que garantiza que el build de fuzzing de modelnet enlace, security_v2, el esquema de dos usuarios con -modelrpcsocket y la suite de escapes del jail; K09 (parte del helper) y los resultados fs-trust del helper; revisión en profundidad 3.7.</dd></div>
+                      <div><dt>Por qué</dt><dd>modelnet, puesto 3 en el ranking de riesgo; security_v2 en 0,2/15,0, con 6 archivos en 0 incluso con pruebas funcionales; el dispatcher no tiene target de fuzzing</dd></div>
+                      <div><dt>Objetivo</dt><dd>target del dispatcher 24 h sin errores; cada archivo de security_v2 por encima de 0; pruebas de listeners y de separación de usuarios en el ejecutor de pruebas funcionales</dd></div>
+                      <div><dt>Cadencia</dt><dd>la fija el responsable; hasta entonces, el lote de fuzzing de la fase 3 solo cubre el target del dispatcher y el control de native.cmake</dd></div>
+                      <div><dt>Vía</dt><dd>PR; el usuario por defecto del helper lo decide el mantenedor (nota sobre el alcance de la versión)</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (6 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el target modelnet_native_dispatch se ejecuta 24 h sin errores con ASan</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>los targets que nunca se ejecutaron se ejecutan 1 h sin errores</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada archivo de security_v2 con más de 0 líneas cubiertas</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba funcional: ningún listener fuera de loopback en 29447 sin -modelbind; ninguna asignación NAT-PMP solicitada por defecto</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>con -modelrpcsocket el helper se ejecuta como otro usuario y no puede abrir .cookie ni wallets/</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una respuesta malformada hace fallar la petición, no el helper</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Aún no hay documento de partida; los primeros trabajos están en el centro. ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-SHIELDED" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-SHIELDED</span>
+                  <span class="d02-wl__title" id="lane-A-SHIELDED-title">Integración del shielded pool</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">72,1 % → 76,9 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">4</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>72,1 % → 76,9 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>4</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Integración del shielded pool, el RPC shielded del monedero, la reserva de notas (K12, con A-WALLET) y los límites de coste de verificación; revisión en profundidad 3.5a. La solidez de las pruebas criptográficas corresponde a una revisión externa, no a esta tarea.</dd></div>
+                      <div><dt>Por qué</dt><dd>wallet/shielded_rpc.cpp ocupa el puesto 4 en el ranking de riesgo por archivo, con 15,8/52,7 y sin archivo de pruebas; la única inversión del orden de bloqueo está del lado del monedero</dd></div>
+                      <div><dt>Objetivo</dt><dd>un archivo de pruebas para shielded_rpc.cpp, con el archivo por encima de 50 líneas (fijado aquí); la inversión del orden de bloqueo, corregida; targets de fuzzing de verificación</dd></div>
+                      <div><dt>Cadencia</dt><dd>ninguna hasta que tenga responsable</dd></div>
+                      <div><dt>Vía</dt><dd>PR; ventana de anclaje -&gt; E-CONSENSUS</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (5 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>shielded_rpc_tests existe y wallet/shielded_rpc.cpp supera las 50 líneas cubiertas (objetivo fijado aquí)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>targets de fuzzing de verificación con límites de coste</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una prueba funcional de desconexión y reconexión</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>la única inversión del orden de bloqueo de la que informa DEBUG_LOCKORDER, corregida del lado del monedero, con una prueba DEBUG_LOCKORDER</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el punto de la ventana de anclaje (#317/#461) enviado como EVIDENCIA</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Aún no hay documento de partida; los primeros trabajos están en el centro. ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-PQ" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-PQ</span>
+                  <span class="d02-wl__title" id="lane-A-PQ-title">Uso de la criptografía poscuántica</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">92,7 % → 92,7 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>92,7 % → 92,7 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Cada sitio que llama a la verificación de ML-DSA-44, SLH-DSA y la evaluación P2MR, el cómputo de sigops de las firmas poscuánticas, el transporte ML-KEM y las opciones de compilación del código de tiempo constante; revisión en profundidad 3.4.</dd></div>
+                      <div><dt>Por qué</dt><dd>una discrepancia de verificación entre implementaciones es una división del consenso; solo las pruebas diferenciales sirven de oráculo; ya comprobado: Dilithium solo de referencia con la comprobación de la norma z, ningún crate PQ afectado en Atlas</dd></div>
+                      <div><dt>Objetivo</dt><dd>target diferencial sin errores; vectores ACVP/Wycheproof en ctest; comprobación de las opciones de compilación</dd></div>
+                      <div><dt>Cadencia</dt><dd>ninguna hasta que tenga responsable</dd></div>
+                      <div><dt>Vía</dt><dd>PR para pruebas; cualquier discrepancia de aceptación/rechazo -&gt; EVIDENCIA de inmediato</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (4 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el target diferencial de libFuzzer (verificación de BTX frente a una biblioteca ML-DSA-44/SLH-DSA independiente) se ejecuta sin errores</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>vectores ACVP y Wycheproof en ctest</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>comprobación en la compilación de que las rutas de tiempo constante nunca se compilan con -Os/-O1</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>sumas de comprobación nocturnas entre implementaciones</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Aún no hay documento de partida; los primeros trabajos están en el centro. ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-A-GUI" data-kind="area" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">A-GUI</span>
+                  <span class="d02-wl__title" id="lane-A-GUI-title">Qt y Atlas</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">7</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>7</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>La interfaz gráfica Qt (sin datos de cobertura en ninguna ejecución), los árboles Rust y npm de Atlas (OSV y cargo-audit en la lista, sin ejecutar) y las listas de permitidos RPC de Atlas por pantalla.</dd></div>
+                      <div><dt>Por qué</dt><dd>qt/modelnetpage.cpp ocupa el puesto 7 en el ranking de riesgo por archivo y no tiene datos; nada en el programa compila la interfaz gráfica</dd></div>
+                      <div><dt>Objetivo</dt><dd>compilación de la interfaz gráfica en la matriz de CI del fork; cargo audit y OSV en cada push; prueba de lista de permitidos por pantalla</dd></div>
+                      <div><dt>Cadencia</dt><dd>ninguna hasta que tenga responsable</dd></div>
+                      <div><dt>Vía</dt><dd>PR</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (3 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>un trabajo de compilación de la interfaz gráfica en la matriz de CI del fork</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cargo audit y OSV-Scanner sobre los archivos lock de Atlas en cada push</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una prueba de lista de permitidos RPC por pantalla para Atlas</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Aún no hay documento de partida; los primeros trabajos están en el centro. ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="d02-lgroup c-lane-group" id="group-class" aria-labelledby="group-class-title">
+            <div class="d02-lgroup__head">
+              <h3 class="d02-lgroup__title" id="group-class-title">Barridos por clase <span class="d02-lgroup__n">4</span></h3>
+              <p class="d02-lgroup__desc">Una clase de error cada una: cada lugar del código actual, más la regla que mantiene la clase en cero.</p>
+            </div>
+            <div class="d02-wl c-lane" id="lane-C-K01" data-kind="class" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">C-K01</span>
+                  <span class="d02-wl__title" id="lane-C-K01-title">Escrituras de archivos de estado no atómicas o incompletas</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>La clase K01 en todo el código: 9 archivos de la lista de trabajo en 1e2f8b5f (ModelNet, monedero y nodo), frente a 12 en 4c7840e9. #606 (en v0.34.16) pasó tres archivos a la función auxiliar compartida de escritura atómica (#576), quitó los dos sitios que el filtro por archivo no veía, hizo que sincronice archivo y directorio y añadió un lint con cada escritura directa restante como excepción.</dd></div>
+                      <div><dt>Por qué</dt><dd>22 PR, la clase aparece módulo tras módulo; un cargador que lee un archivo dañado como vacío empieza desde cero</dd></div>
+                      <div><dt>Objetivo</dt><dd>12 archivos a 0 (quedan 9 en 1e2f8b5f); fsync en la función auxiliar (hecho: #606); regla de lint en CI-4; prueba de carga con archivo truncado por almacén</dd></div>
+                      <div><dt>Cadencia</dt><dd>fase 2a-2b, un PR</dd></div>
+                      <div><dt>Vía</dt><dd>PR; los sitios de node/blockstorage.cpp y attested_utxo_snapshot.cpp se comprueban antes por su cercanía al consenso (si están cerca -&gt; EVIDENCIA)</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (5 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>12 archivos de la lista de trabajo a 0 (quedan 9 en 1e2f8b5f; la regla de lint de #606 registra como excepción cada escritura directa que queda en ellos)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>FileCommit del archivo y del directorio dentro de WriteBinaryFileAtomically (hecho: #606, en v0.34.16)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>regla de lint contra ofstream/fopen(&#34;w&#34;) directos a rutas del directorio de datos en CI-4 (#606 añadió test/lint/lint-k01-state-writes.py para los archivos auditados)</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una prueba de carga con archivo truncado por almacén</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>0 PR nuevos de K01 tras el barrido</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/C-K01.md" rel="noopener noreferrer">El documento de partida de esta tarea: C-K01 ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-C-PORT" data-kind="class" data-waiting="0">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">C-PORT</span>
+                  <span class="d02-wl__title" id="lane-C-PORT-title">Windows, macOS, compilación y empaquetado, ciclo de vida de recursos</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c">sunnyriverr</span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sunnyriverr</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Portabilidad y empaquetado: K06 Windows, MinGW y MSVC (33 PR), K07 empaquetado de macOS, libc++ y Qt, K22 divergencias de compilación, empaquetado y control de publicación, K16 ciclo de vida de pipes, PID y sockets; la capa de compatibilidad, el script de empaquetado de versiones y la ruta del instalador.</dd></div>
+                      <div><dt>Por qué</dt><dd>K06 (33 PR), K19/K22 (40), K10 (14) y K07 (6) son clases que una matriz de CI detecta antes de enviar el PR; K06 no dejaba de aparecer en archivos nuevos</dd></div>
+                      <div><dt>Objetivo</dt><dd>regla de lint con grep de POSIX; primeras ejecuciones en verde de Windows y de macOS en fragmentos; paso de otool en el control de publicación; envoltorios RAII con comprobación pidfd</dd></div>
+                      <div><dt>Cadencia</dt><dd>sigue a las primeras ejecuciones en verde de Windows y macOS en el fork (I-CI); después, un PR por clase</dd></div>
+                      <div><dt>Vía</dt><dd>PR</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (6 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>grep de POSIX fuera de #ifndef WIN32 como regla de lint en CI-4</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>primeras ejecuciones en verde de Windows y de macOS en fragmentos en la rama de publicación</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>otool -L en cada binario empaquetado en CI-10</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>envoltorios RAII para fork/socket/pipe con una comprobación de identidad pidfd antes de cada kill</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>0 casos de K06 en sitios nuevos tras la regla de lint</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>trabajo del control de publicación en verde (techo de GLIBC, RUNPATH, elfcheck.py)</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/C-PORT.md" rel="noopener noreferrer">El documento de partida de esta tarea: C-PORT ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-C-STATIC" data-kind="class" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">C-STATIC</span>
+                  <span class="d02-wl__title" id="lane-C-STATIC-title">Barridos con reglas automáticas a partir de los análisis estáticos y dinámicos de referencia</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">67,4 % → 72,3 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>67,4 % → 72,3 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Barridos con reglas automáticas a partir de los análisis estáticos y dinámicos de referencia: K10 y K04 (solo la regla), K15 (28 casts), K03 con TSan y thread-safety en el código de ModelNet, el nodo y el monedero, fs-trust (133), tiempo de vida e inicialización (120), errores de cppcheck (26), las reglas de lint de K19 y el inventario de contenedores de K09; nada bajo la regla de barrido (c).</dd></div>
+                      <div><dt>Por qué</dt><dd>las líneas base existen y están sin revisar; cada regla cuesta una tarde y cierra una clase para siempre</dd></div>
+                      <div><dt>Objetivo</dt><dd>prueba K10 y regla de lint K04 en CI; 28 casts a 0; clases de TSan del código de producción a 0; errores de cppcheck de 26 a 0; política fs-trust con una línea base que se reduce</dd></div>
+                      <div><dt>Cadencia</dt><dd>K10 + K04 + K15 en la fase 2a; K03, fs-trust y tiempo de vida en la fase 2b</dd></div>
+                      <div><dt>Vía</dt><dd>PR; todo lo que caiga bajo la regla (c) -&gt; EVIDENCIA</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (9 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>prueba unitaria K10 sobre la tabla RPCHelpMan en ctest</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>regla de lint K04 de UniValue en CI-4</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>28 casts pasan por ParseUint32Index o tienen probada la comprobación de rango</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>la línea base de TSan de 41 pares solo se reduce; las 5 clases del código de producción en 0</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>-Werror=thread-safety en cada archivo limpio</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una política fs-trust (0600 para secretos y sockets, lista de permitidos auditada de variables de entorno, comprobación de procedencia en cada sumidero); la línea base de CodeQL de 133 solo se reduce</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>120 resultados de tiempo de vida inicializados o documentados</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>errores de cppcheck de 26 a 0</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>tabla de doc/resource-bounds.md empezada</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/C-STATIC.md" rel="noopener noreferrer">El documento de partida de esta tarea: C-STATIC ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-C-PATHS" data-kind="class" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">C-PATHS</span>
+                  <span class="d02-wl__title" id="lane-C-PATHS-title">Rutas, enlaces simbólicos, jail, opciones respetadas</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">PR</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>K08 rutas, enlaces simbólicos y el jail (8 PR) y K17 opciones o modos no respetados (10 PR): -listen=0, -proxy, -onlynet, -v2pqonly y -natpmp=0 en cada superficie de red fuera del código de red principal.</dd></div>
+                      <div><dt>Por qué</dt><dd>un paso del jail que falla y continúa sin jail, o una segunda superficie que ignora -proxy, deshace el perfil seguro del operador</dd></div>
+                      <div><dt>Objetivo</dt><dd>función auxiliar SafePath; pruebas del jail con 0 omisiones; prueba de la matriz de opciones</dd></div>
+                      <div><dt>Cadencia</dt><dd>fase 2b</dd></div>
+                      <div><dt>Vía</dt><dd>PR</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (5 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una función auxiliar SafePath</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>todo fallo de pivot_root|chroot|unshare|mount( es fatal</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>pruebas con un directorio ancestro que es un enlace simbólico y una hoja que es un enlace simbólico</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>pruebas del jail con 0 omisiones por &#34;jail absent&#34; con BTX_TEST_REQUIRE_LINUX_JAIL=1 en CI</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>matriz funcional {-listen=0, -proxy, -onlynet, -v2pqonly} x cada superficie que escucha</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/C-PATHS.md" rel="noopener noreferrer">El documento de partida de esta tarea: C-PATHS ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="d02-lgroup c-lane-group" id="group-infra" aria-labelledby="group-infra-title">
+            <div class="d02-lgroup__head">
+              <h3 class="d02-lgroup__title" id="group-infra-title">Tareas de infraestructura <span class="d02-lgroup__n">4</span></h3>
+              <p class="d02-lgroup__desc">Aquello en lo que se apoyan las demás tareas. I-RC también acepta runners: personas que ejecutan un script en su propio hardware y comunican una línea de resultado.</p>
+            </div>
+            <div class="d02-wl c-lane" id="lane-I-CI" data-kind="infra" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">I-CI</span>
+                  <span class="d02-wl__title" id="lane-I-CI-title">Controles de CI en el fork</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">Rama en el fork</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">67,4 % → 72,3 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>67,4 % → 72,3 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>El workflow de CI del fork (se ejecutó en la rama de publicación el 12 de noviembre sobre 4c7840e9 y el 13 de noviembre sobre 88c9b49c, ambas veces en rojo; hay que conservar los workflows de Atlas de upstream): trabajos CI-0 a CI-10, la lista de fallos conocidos y un trabajo nocturno para las 41 suites stage3 que agotan el tiempo.</dd></div>
+                      <div><dt>Por qué</dt><dd>upstream no usa CI alojada por decisión propia; líneas base: cobertura 72,3/42,6, TSan 41, cppcheck 372, CodeQL 260, tidy 1.033; el trabajo de pruebas de macOS se quedó sin tiempo en la última ejecución del fork, así que se divide en fragmentos</dd></div>
+                      <div><dt>Objetivo</dt><dd>CI-0 ejecutado una vez en el head de la rama de publicación; lista de fallos conocidos escrita y solo a la baja; cada PR de clase enlaza una ejecución; el trinquete falla si un área baja más de 0,2 puntos</dd></div>
+                      <div><dt>Cadencia</dt><dd>CI-0, CI-4, CI-5, CI-6 en la fase 2a; CI-2, CI-9 en la fase 2b; el resto para la fase 4</dd></div>
+                      <div><dt>Vía</dt><dd>rama en el fork; un archivo de workflow solo va upstream si el mantenedor lo pide</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (6 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>CI-0 ejecutado una vez en el head de la rama de publicación; número de fragmentos fijado a partir de él</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>ci/known-failing.txt escrito a partir de esa ejecución (los fallos unitarios; los fallos funcionales, 14 en la medición de cobertura [C3], ninguno atascado en ExactReplay; los fallos de la línea base de gcc tras su triaje) y solo a la baja</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada PR de clase enlaza una ejecución que falla antes y pasa después</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>CI-9 falla si un área baja más de 0,2 puntos respecto a la línea base 72,3/42,6</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>las 42 suites que agotan el tiempo tienen un trabajo y una cifra</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada línea base (TSan 41, cppcheck 372, CodeQL 260) solo se reduce</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-CI.md" rel="noopener noreferrer">El documento de partida de esta tarea: I-CI ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-I-RC" data-kind="infra" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">I-RC</span>
+                  <span class="d02-wl__title" id="lane-I-RC-title">Validación de versiones candidatas y verificación básica</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">Informe de ejecución</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Versiones candidatas: un archivo por sistema operativo con una lista de comprobación fija (la pasada de cuatro comprobaciones publicada en #432, 11 de noviembre: compatibilidad, primer uso en escritorio, reinicio, descarga de modelos y recuperación), el instalador sobre el archivo real y repetir en tu propio hardware la prueba indicada de un pull request.</dd></div>
+                      <div><dt>Por qué</dt><dd>7 PR de corrección en un mismo script de publicación; las cuatro comprobaciones se hicieron una vez, en la candidata de Linux en c6f9678d (#432, 11 nov.); v0.34.16 salió el 15 nov. en 074dac16 solo con archivos de Linux y Linux CUDA, sin esa ejecución en el centro; el primer informe de compilación en Windows de release-0.34.17 (1e2f8b5f, #714, 16 nov.) vio fallar MSVC</dd></div>
+                      <div><dt>Objetivo</dt><dd>una línea de Linux, Windows y macOS con SHA y aprobado/fallado para cada candidata; el instalador arranca un nodo; script de verificación de una línea</dd></div>
+                      <div><dt>Cadencia</dt><dd>cada candidata; las solicitudes de verificación se marcan en el tablero y se responden en la misma semana</dd></div>
+                      <div><dt>Vía</dt><dd>Informe de EJECUCIÓN en el tablero; un fallo se convierte en una entrada del registro y después en un PR del responsable de la clase</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (4 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>líneas de Linux, Windows y macOS con SHA y aprobado/fallado para cada candidata antes de que nadie escriba &#34;lista&#34;</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>install_prebuilt_release_tree sobre el archivo real arranca un nodo</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el script de verificación imprime una línea (commit, prueba, resultado) que el runner pega sin cambios</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>ninguna máquina de runner guarda claves, tokens ni monederos</li>
+                      </ul>
+                      <p class="d02-wl__h">Puestos de runner</p>
+                      <ul class="d02-list d02-list--tight">
+                        <li>runner: Windows nativo con una GPU NVIDIA</li>
+                        <li>runner: Windows 11 + WSL2</li>
+                        <li>runner: Linux (IBD desde el génesis, actualización desde un directorio de datos guardado)</li>
+                        <li>runner: macOS</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-RC.md" rel="noopener noreferrer">El documento de partida de esta tarea: I-RC ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-I-OPS" data-kind="infra" data-waiting="0">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">I-OPS</span>
+                  <span class="d02-wl__title" id="lane-I-OPS-title">Operadores y ejecuciones del sistema completo</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">Informe de ejecución</span>
+                    <span class="d02-wl__c">dr-chambre</span>
+                    <span class="d02-wl__c d02-num d02-wl__lines"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__risk"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>dr-chambre</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>no es una tarea de cobertura</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Espejos de los archivos de versiones e instantáneas firmadas, la monitorización como señal de salud, IBD desde el génesis con un binario sin modificar, actualizaciones escalonadas, interoperabilidad entre versiones (v0.34.15 y v0.34.16 frente a la rama de publicación), el perfil seguro del operador en las guías y qué correcciones le faltan a un nodo v0.34.15 (control G1).</dd></div>
+                      <div><dt>Por qué</dt><dd>el control G1 figura como &#34;en parte&#34;; la mayoría de los nodos usan v0.34.15 y la rama de publicación va muy por delante; los datos de los operadores ya han sacado a la luz errores reales</dd></div>
+                      <div><dt>Objetivo</dt><dd>perfil seguro publicado; la sincronización desde el génesis con un binario sin modificar llega a la punta de la cadena; ejecución de actualización e interoperabilidad por candidata</dd></div>
+                      <div><dt>Cadencia</dt><dd>una línea de ejecución por candidata; el texto del perfil seguro una vez, y después se mantiene al día</dd></div>
+                      <div><dt>Vía</dt><dd>Informe de EJECUCIÓN; hallazgos al registro y después al responsable de la clase o a E-CONSENSUS</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (5 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>el perfil seguro en la guía de la comunidad y en la página de estado</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una sincronización desde el génesis con assumevalid=0 en un binario sin modificar que llega a la punta de la cadena, informada con la altura</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una actualización desde un directorio de datos guardado en cada candidata</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una ejecución de interoperabilidad por candidata</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cronologías en UTC en cada informe</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-OPS.md" rel="noopener noreferrer">El documento de partida de esta tarea: I-OPS ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="d02-wl c-lane" id="lane-I-XDEV" data-kind="infra" data-waiting="1">
+              <details class="c-lane__done d02-wl__d">
+                <summary class="d02-wl__row">
+                  <span class="d02-wl__id">I-XDEV</span>
+                  <span class="d02-wl__title" id="lane-I-XDEV-title">Corpus MatMul entre backends</span>
+                  <span class="d02-wl__meta">
+                    <span class="d02-wl__c">Informe de ejecución</span>
+                    <span class="d02-wl__c"><span class="d02-muted">sin asignar</span></span>
+                    <span class="d02-wl__c d02-num d02-wl__lines">63,9 % → 63,9 %</span>
+                    <span class="d02-wl__c d02-num d02-wl__risk">9</span>
+                  </span>
+                  <span class="d02-wl__more"><span class="d02-wl__more-t">Alcance, motivo, objetivo y criterio de finalización</span></span>
+                </summary>
+                <div class="d02-wl__body">
+                  <p class="d02-badges"><span class="d02-badge d02-badge--amber">A la espera de responsable</span></p>
+                  <dl class="d02-strip">
+                    <div><dt>Responsable</dt><dd>sin asignar</dd></div>
+                    <div><dt>Segundo revisor</dt><dd>sin asignar</dd></div>
+                    <div><dt>Líneas ahora</dt><dd>63,9 % → 63,9 %</dd></div>
+                    <div><dt>Ranking de riesgo</dt><dd>9</dd></div>
+                  </dl>
+                  <div class="d02-wl__cols">
+                    <dl class="d02-wl__dl">
+                      <div><dt>Alcance</dt><dd>Un corpus de bloques mutados reproducido en CPU, CUDA y Metal, un script y una tabla de veredictos; la parte de pruebas de la revisión en profundidad 3.6.</dd></div>
+                      <div><dt>Por qué</dt><dd>matmul 63,9/63,9 con 41 suites sin medir; existe una ejecución del corpus en CPU/CUDA; Metal nunca se ha ejecutado; una discrepancia entre backends es una división del consenso</dd></div>
+                      <div><dt>Objetivo</dt><dd>una tabla de veredictos con una fila por (bloque, backend), sin discrepancias, con una fila de Metal</dd></div>
+                      <div><dt>Cadencia</dt><dd>una vez por candidata, y una vez después de que se incorpore cualquier cambio en matmul</dd></div>
+                      <div><dt>Vía</dt><dd>Informe de EJECUCIÓN; discrepancias -&gt; EVIDENCIA</dd></div>
+                    </dl>
+                    <div>
+                      <p class="d02-wl__h">Criterio de finalización (4 puntos)</p>
+                      <ul class="d02-donebar">
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>corpus y script en el repositorio</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>una fila por (bloque, backend) sin discrepancias</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>existe una fila de Metal</li>
+                        <li><span class="d02-donebar__box" aria-hidden="true"></span>cada discrepancia enviada como EVIDENCIA en la misma semana</li>
+                      </ul>
+                      <p class="d02-wl__brief"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-XDEV.md" rel="noopener noreferrer">El documento de partida de esta tarea: I-XDEV ↗</a></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+        <p class="d02-src">
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">Alcance y criterio de finalización de cada tarea ↗</a>
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/plan/lanes.json" rel="noopener noreferrer">Las tareas en JSON ↗</a>
+        </p>
+      </section>
+
+      <section class="d02-step" id="classes" aria-labelledby="classes-title">
+        <h2 class="d02-step__h" id="classes-title"><span class="d02-step__n" aria-hidden="true">04</span>Clases de errores recurrentes</h2>
+        <div class="d02-intro2">
+          <p class="d02-prose">Una clase de error es un fallo que reaparece en un lugar nuevo. Antes de enviar nada, busca aquí su clase y responde a las ocho preguntas del control.</p>
+          <p class="d02-prose">Una taxonomía de todos los pull requests de corrección a btxchain/btx desde el 1 de agosto: 317 PR de corrección en 26 clases con nombre, más &#34;otros&#34;. La asignación a clases tiene un 10-15 % de ruido. Los sitios se contaron en 4c7840e9, head de release-0.34.16 del 12 de noviembre, salvo que un recuento nombre otro commit; las cifras estáticas y dinámicas se midieron en c6f9678d, sin revisar.</p>
+        </div>
+        <div class="c-filter d02-wfilter d02-wfilter--chips" data-filter="registry" role="group" aria-label="Filtrar las clases por estado" hidden>
+          <button type="button" class="d02-chipbtn" data-status="all" aria-pressed="true">Todas <span class="c-filter__count d02-chipbtn__n">20</span></button>
+          <button type="button" class="d02-chipbtn" data-status="worklist" aria-pressed="false">Lista de trabajo preparada <span class="c-filter__count d02-chipbtn__n">2</span></button>
+          <button type="button" class="d02-chipbtn" data-status="baseline" aria-pressed="false">Línea base medida <span class="c-filter__count d02-chipbtn__n">3</span></button>
+          <button type="button" class="d02-chipbtn" data-status="count-first" aria-pressed="false">Contar primero <span class="c-filter__count d02-chipbtn__n">7</span></button>
+          <button type="button" class="d02-chipbtn" data-status="rule-only" aria-pressed="false">Solo la regla <span class="c-filter__count d02-chipbtn__n">3</span></button>
+          <button type="button" class="d02-chipbtn" data-status="needs-ci" aria-pressed="false">Necesita CI en el fork <span class="c-filter__count d02-chipbtn__n">2</span></button>
+          <button type="button" class="d02-chipbtn" data-status="generators" aria-pressed="false">Generadores <span class="c-filter__count d02-chipbtn__n">1</span></button>
+          <button type="button" class="d02-chipbtn" data-status="evidence" aria-pressed="false">Evidencia <span class="c-filter__count d02-chipbtn__n">2</span></button>
+          <p class="c-filter__shown d02-wfilter__shown" aria-live="polite" data-template="{shown} de {total} clases">20 de 20 clases</p>
+        </div>
+        <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="classes-title">
+          <table class="d02-tbl d02-tbl--classes" id="registry">
+            <thead>
+              <tr>
+                <th scope="col">Clase</th>
+                <th scope="col">Nombre y regla</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="d02-num">PR de corrección</th>
+                <th scope="col" class="d02-num">Sitios abiertos</th>
+                <th scope="col">Tarea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="class-K09" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K09</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>entradas sin límite de pares y de pares de modelos</strong><span class="d02-cellnote">tabla contenedor -&gt; límite -&gt; prueba de desalojo; un target de fuzzing por tipo de mensaje</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar; aún no hay inventario</span></td>
+                <td class="d02-num">18</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-NET">A-NET</a><a class="d02-wl__link c-table__lane" href="#lane-A-HELPER">A-HELPER</a></td>
+              </tr>
+              <tr id="class-K01" data-status="worklist">
+                <th scope="row" class="d02-nw"><span class="d02-code">K01</span></th>
+                <td><strong>escritura no atómica o incompleta de archivos de estado</strong><span class="d02-cellnote">regla de lint contra ofstream directo a rutas del directorio de datos; pruebas de carga con archivos truncados</span></td>
+                <td><span class="d02-stchip">Lista de trabajo preparada</span><span class="d02-cellnote">lista de trabajo preparada (9 archivos en 1e2f8b5f, frente a 12 en 4c7840e9; la regla de lint de #606 registra como excepción cada escritura directa que queda en ellos); la función auxiliar compartida existe (#576) y sincroniza archivo y directorio desde #606</span></td>
+                <td class="d02-num">22</td>
+                <td class="d02-num">9</td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-K01">C-K01</a></td>
+              </tr>
+              <tr id="class-K03" data-status="baseline">
+                <th scope="row" class="d02-nw"><span class="d02-code">K03</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>orden de bloqueos / autobloqueo / condición de carrera</strong><span class="d02-cellnote">-Wthread-safety, TSan + DEBUG_LOCKORDER cada noche</span></td>
+                <td><span class="d02-stchip">Línea base medida</span><span class="d02-cellnote">línea base medida</span></td>
+                <td class="d02-num">9</td>
+                <td class="d02-num">41 <span class="d02-cellnote">Pares de sitios de TSan</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a><a class="d02-wl__link c-table__lane" href="#lane-E-CONSENSUS">E-CONSENSUS</a></td>
+              </tr>
+              <tr id="class-C1-1" data-status="baseline">
+                <th scope="row" class="d02-nw"><span class="d02-code">C1-1</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>confianza en el sistema de archivos y el entorno</strong><span class="d02-cellnote">consultas de CodeQL sobre rutas, permisos y procesos con una línea base que se reduce</span></td>
+                <td><span class="d02-stchip">Línea base medida</span><span class="d02-cellnote">línea base medida, sin revisar</span></td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td class="d02-num">133 <span class="d02-cellnote">resultados de CodeQL</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a></td>
+              </tr>
+              <tr id="class-K05" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K05</span></th>
+                <td><strong>monedero bloqueado / orden de la frase de contraseña</strong><span class="d02-cellnote">cada RPC del monedero probado con un monedero bloqueado</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar (4 archivos llaman a primitivas de financiación)</span></td>
+                <td class="d02-num">10</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-WALLET">A-WALLET</a></td>
+              </tr>
+              <tr id="class-K08" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K08</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>manejo de rutas / enlaces simbólicos / jail</strong><span class="d02-cellnote">función auxiliar SafePath; pruebas del jail con 0 omisiones</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar (44 archivos hacen referencia a API de enlaces simbólicos)</span></td>
+                <td class="d02-num">8</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-PATHS">C-PATHS</a></td>
+              </tr>
+              <tr id="class-K06" data-status="needs-ci">
+                <th scope="row" class="d02-nw"><span class="d02-code">K06</span></th>
+                <td><strong>Portabilidad Windows / MinGW / MSVC</strong><span class="d02-cellnote">trabajos de Windows en la CI del fork + regla de lint con grep de POSIX</span></td>
+                <td><span class="d02-stchip">Necesita CI en el fork</span><span class="d02-cellnote">a la espera de la primera ejecución de CI en Windows</span></td>
+                <td class="d02-num">33</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-PORT">C-PORT</a></td>
+              </tr>
+              <tr id="class-K10" data-status="rule-only">
+                <th scope="row" class="d02-nw"><span class="d02-code">K10</span></th>
+                <td><strong>divergencia en la conversión de parámetros entre CLI y RPC</strong><span class="d02-cellnote">prueba unitaria sobre la tabla RPCHelpMan frente a vRPCConvertParams</span></td>
+                <td><span class="d02-stchip">Solo la regla</span><span class="d02-cellnote">PR solo con la regla; la parte de Atlas la cerró #574</span></td>
+                <td class="d02-num">14</td>
+                <td class="d02-num">1</td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a></td>
+              </tr>
+              <tr id="class-K04" data-status="rule-only">
+                <th scope="row" class="d02-nw"><span class="d02-code">K04</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>referencia colgante / copia desde memoria liberada</strong><span class="d02-cellnote">regla de lint contra la autoasignación de miembros de UniValue</span></td>
+                <td><span class="d02-stchip">Solo la regla</span><span class="d02-cellnote">PR solo con la regla</span></td>
+                <td class="d02-num">2</td>
+                <td class="d02-num">0</td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a></td>
+              </tr>
+              <tr id="class-K15" data-status="worklist">
+                <th scope="row" class="d02-nw"><span class="d02-code">K15</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>ancho de enteros / truncamiento</strong><span class="d02-cellnote">ParseUint32Index en cada cast de un número JSON</span></td>
+                <td><span class="d02-stchip">Lista de trabajo preparada</span><span class="d02-cellnote">lista de trabajo preparada (sin los sitios de consenso y matmul)</span></td>
+                <td class="d02-num">2</td>
+                <td class="d02-num">28</td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a></td>
+              </tr>
+              <tr id="class-K16-K17" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K16/K17</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>ciclo de vida de procesos auxiliares y opciones no respetadas</strong><span class="d02-cellnote">envoltorios RAII; matriz -listen/-proxy/-onlynet sobre cada superficie</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar</span></td>
+                <td class="d02-num">15</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-PORT">C-PORT</a><a class="d02-wl__link c-table__lane" href="#lane-C-PATHS">C-PATHS</a></td>
+              </tr>
+              <tr id="class-K19-K22" data-status="needs-ci">
+                <th scope="row" class="d02-nw"><span class="d02-code">K19/K22</span></th>
+                <td><strong>registro de pruebas, prueba de humo de fuzzing, divergencias de empaquetado</strong><span class="d02-cellnote">diff de registro, prueba de humo de fuzzing de 10 s, regla de lint de bits de ejecución, control de publicación</span></td>
+                <td><span class="d02-stchip">Necesita CI en el fork</span><span class="d02-cellnote">en la rama de CI</span></td>
+                <td class="d02-num">40</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-I-CI">I-CI</a><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a><a class="d02-wl__link c-table__lane" href="#lane-C-PORT">C-PORT</a></td>
+              </tr>
+              <tr id="class-K11-K12" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K11/K12</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>autorización de RPC del monedero y reserva de monedas</strong><span class="d02-cellnote">prueba de lista de permitidos para usuarios restringidos; reserva RAII + prueba con dos remitentes</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar</span></td>
+                <td class="d02-num">8</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-WALLET">A-WALLET</a></td>
+              </tr>
+              <tr id="class-C1-3" data-status="baseline">
+                <th scope="row" class="d02-nw"><span class="d02-code">C1-3</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>tiempo de vida e inicialización</strong><span class="d02-cellnote">ci/cppcheck.sh con opciones fijas; línea base que se reduce</span></td>
+                <td><span class="d02-stchip">Línea base medida</span><span class="d02-cellnote">línea base medida, sin revisar</span></td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td class="d02-num">120 <span class="d02-cellnote">resultados de cppcheck + CodeQL</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-STATIC">C-STATIC</a></td>
+              </tr>
+              <tr id="class-K20-K21-K02" data-status="generators">
+                <th scope="row" class="d02-nw"><span class="d02-code">K20/K21/K02</span></th>
+                <td><strong>lógica de almacenamiento, depósitos y persistencia</strong><span class="d02-cellnote">pruebas de propiedades por almacén; tabla del ciclo de vida BCP/1; mutar-reabrir-comparar</span></td>
+                <td><span class="d02-stchip">Generadores</span><span class="d02-cellnote">generadores, no correcciones puntuales</span></td>
+                <td class="d02-num">52</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-STORES">A-STORES</a></td>
+              </tr>
+              <tr id="class-K07" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K07</span></th>
+                <td><strong>empaquetado macOS / libc++ / Qt</strong><span class="d02-cellnote">comprobación con otool en el control de publicación; CI de macOS</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar</span></td>
+                <td class="d02-num">6</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-C-PORT">C-PORT</a></td>
+              </tr>
+              <tr id="class-K25" data-status="rule-only">
+                <th scope="row" class="d02-nw"><span class="d02-code">K25</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>fuga de privacidad hacia pares o vistas restringidas</strong><span class="d02-cellnote">prueba funcional con un par observador</span></td>
+                <td><span class="d02-stchip">Solo la regla</span><span class="d02-cellnote">5 de 5 PR incorporados; falta la regla</span></td>
+                <td class="d02-num">5</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-WALLET">A-WALLET</a><a class="d02-wl__link c-table__lane" href="#lane-A-NET">A-NET</a></td>
+              </tr>
+              <tr id="class-K27" data-status="count-first">
+                <th scope="row" class="d02-nw"><span class="d02-code">K27</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>secretos o material de semilla expuestos</strong><span class="d02-cellnote">aserción por escaneo de logs; prueba de auditoría de SecureString</span></td>
+                <td><span class="d02-stchip">Contar primero</span><span class="d02-cellnote">sin contar</span></td>
+                <td class="d02-num">3</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-A-WALLET">A-WALLET</a></td>
+              </tr>
+              <tr id="class-K13" data-status="evidence">
+                <th scope="row" class="d02-nw"><span class="d02-code">K13</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>atestación MatMul / estado de la frontera</strong><span class="d02-cellnote">prueba basada en modelos de la máquina de estados</span></td>
+                <td><span class="d02-stchip">Evidencia</span><span class="d02-cellnote">evidencias para #464, no un barrido</span></td>
+                <td class="d02-num">15</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-E-CONSENSUS">E-CONSENSUS</a></td>
+              </tr>
+              <tr id="class-K14" data-status="evidence">
+                <th scope="row" class="d02-nw"><span class="d02-code">K14</span><abbr class="d02-smark" title="Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx." aria-hidden="true">S</abbr><span class="d02-sr">relevante para la seguridad</span></th>
+                <td><strong>planificación de la descarga de bloques</strong><span class="d02-cellnote">simulación determinista de descargas con un planificador adversario</span></td>
+                <td><span class="d02-stchip">Evidencia</span><span class="d02-cellnote">evidencias para #464, no un barrido</span></td>
+                <td class="d02-num">19</td>
+                <td class="d02-num"><span aria-hidden="true">–</span><span class="d02-sr">sin datos</span></td>
+                <td><a class="d02-wl__link c-table__lane" href="#lane-E-CONSENSUS">E-CONSENSUS</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="d02-meta"><span class="d02-smark" aria-hidden="true">S</span> Relevante para la seguridad: solo recuentos. Los hallazgos van por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx.</p>
+        <p class="d02-src"><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/05-bug-classes.md" rel="noopener noreferrer">El registro, con pull requests de ejemplo ↗</a></p>
+      </section>
+
+      <section class="d02-step" id="gates" aria-labelledby="gates-title">
+        <h2 class="d02-step__h" id="gates-title"><span class="d02-step__n" aria-hidden="true">05</span>Controles</h2>
+        <p class="d02-prose">Upstream no usa CI alojada para el software del nodo, por decisión propia. Los controles se ejecutan en el fork de un colaborador, cada pull request de clase enlaza su ejecución y las líneas base solo se reducen. La CI se queda en el fork y solo se ofrece upstream si se pide.</p>
+                <div class="d02-disc">
+        <details class="d02-disc__d">
+        <summary class="d02-disc__sum"><h3 class="d02-disc__title" id="gates-ci-title">Trabajos de CI en el fork (tarea I-CI)</h3><span class="d02-disc__meta">11 trabajos</span></summary>
+        <div class="d02-disc__body">
+        <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="gates-ci-title">
+          <table class="d02-tbl">
+            <thead><tr><th scope="col">Trabajo</th><th scope="col">Nombre</th><th scope="col">Estado</th><th scope="col">Fase</th></tr></thead>
+            <tbody>
+              <tr id="gate-CI-0"><th scope="row"><span class="d02-code">CI-0</span></th><td>matriz de compilación en el fork (Linux, userns, mingw, Windows, macOS)</td><td>se ejecutó el 12 de noviembre sobre 4c7840e9 y el 13 de noviembre sobre 88c9b49c, ambas veces en rojo; el operador de la página de estado publica los resultados de ejecuciones nocturnas de compilación y pruebas sobre release-0.34.16 y release-0.34.17, una por rama</td><td class="d02-nw">fase 2a</td></tr>
+              <tr id="gate-CI-1"><th scope="row"><span class="d02-code">CI-1</span></th><td>linux-unit-functional (en fragmentos)</td><td>previsto</td><td class="d02-nw">fase 4</td></tr>
+              <tr id="gate-CI-2"><th scope="row"><span class="d02-code">CI-2</span></th><td>linux-asan-ubsan</td><td>previsto</td><td class="d02-nw">fase 2b</td></tr>
+              <tr id="gate-CI-3"><th scope="row"><span class="d02-code">CI-3</span></th><td>tsan-lockorder, nocturno</td><td>previsto; línea base de 41 pares</td><td class="d02-nw">fase 4</td></tr>
+              <tr id="gate-CI-4"><th scope="row"><span class="d02-code">CI-4</span></th><td>lint (diff de registro, UniValue, greps de K01/K08/K17, prueba K10, bits de ejecución)</td><td>previsto</td><td class="d02-nw">fase 2a</td></tr>
+              <tr id="gate-CI-5"><th scope="row"><span class="d02-code">CI-5</span></th><td>clang-tidy-diff + -Werror=thread-safety en archivos limpios</td><td>previsto</td><td class="d02-nw">fase 2a</td></tr>
+              <tr id="gate-CI-6"><th scope="row"><span class="d02-code">CI-6</span></th><td>cppcheck con opciones fijas</td><td>previsto; línea base 372</td><td class="d02-nw">fase 2a</td></tr>
+              <tr id="gate-CI-7"><th scope="row"><span class="d02-code">CI-7</span></th><td>prueba de humo de fuzzing (ClusterFuzzLite)</td><td>previsto</td><td class="d02-nw">fase 4</td></tr>
+              <tr id="gate-CI-8"><th scope="row"><span class="d02-code">CI-8</span></th><td>CodeQL semanal en una máquina dedicada</td><td>previsto; línea base 260</td><td class="d02-nw">fase 4</td></tr>
+              <tr id="gate-CI-9"><th scope="row"><span class="d02-code">CI-9</span></th><td>trinquete de cobertura en una máquina dedicada</td><td>previsto; línea base 72,3 % de líneas; corrección de la configuración incorporada (#578)</td><td class="d02-nw">fase 2b</td></tr>
+              <tr id="gate-CI-10"><th scope="row"><span class="d02-code">CI-10</span></th><td>control de publicación</td><td>previsto</td><td class="d02-nw">fase 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        </details>
+        <details class="d02-disc__d">
+        <summary class="d02-disc__sum"><h3 class="d02-disc__title" id="gates-release-title">La lista de comprobación de los colaboradores para una versión final</h3><span class="d02-disc__meta">9 puertas</span></summary>
+        <div class="d02-disc__body">
+        <p class="d02-small">Lo que los colaboradores tienen preparado. Las filas que dependen del mantenedor figuran aquí para que las pruebas estén listas cuando se decida, no como peticiones; el mantenedor decide qué se incorpora.</p>
+        <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="gates-release-title">
+          <table class="d02-tbl">
+            <thead><tr><th scope="col">Control</th><th scope="col">Nombre</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+              <tr id="gate-G1"><th scope="row" class="d02-nw"><span class="d02-code">G1</span></th><td>Operadores a salvo ya</td><td>en parte</td></tr>
+              <tr id="gate-G2"><th scope="row" class="d02-nw"><span class="d02-code">G2</span> <span class="d02-stchip">criterio de finalización</span></th><td>Máquinas en marcha</td><td>abierto</td></tr>
+              <tr id="gate-G3"><th scope="row" class="d02-nw"><span class="d02-code">G3</span> <span class="d02-stchip">criterio de finalización</span></th><td>Parsers cubiertos</td><td>existe 1 de unos 13 targets</td></tr>
+              <tr id="gate-G4"><th scope="row" class="d02-nw"><span class="d02-code">G4</span> <span class="d02-stchip">criterio de finalización</span></th><td>Clases barridas</td><td>abierto; listas de trabajo preparadas</td></tr>
+              <tr id="gate-G5"><th scope="row" class="d02-nw"><span class="d02-code">G5</span></th><td>Dinero separado de la capa de IA</td><td>abierto</td></tr>
+              <tr id="gate-G6"><th scope="row" class="d02-nw"><span class="d02-code">G6</span></th><td>Entradas de pares contabilizadas y acotadas</td><td>abierto; #478 y #313 están en v0.34.16 (en main desde el 15 de noviembre)</td></tr>
+              <tr id="gate-G7"><th scope="row" class="d02-nw"><span class="d02-code">G7</span></th><td>Lo que se ejecuta es lo que se revisó</td><td>abierto</td></tr>
+              <tr id="gate-G8"><th scope="row" class="d02-nw"><span class="d02-code">G8</span></th><td>Cadena verificable desde el génesis</td><td>abierto</td></tr>
+              <tr id="gate-G9"><th scope="row" class="d02-nw"><span class="d02-code">G9</span></th><td>Proceso (matriz de ramas por corrección, la lista de carencias de v0.34.15, una vía de notificación)</td><td>abierto</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        </details>
+        </div>
+        <p class="d02-src">
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/plan/MASTER-PLAN.md" rel="noopener noreferrer">Los controles en el plan ↗</a>
+          <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-CI.md" rel="noopener noreferrer">El documento de partida de la tarea I-CI ↗</a>
+        </p>
+      </section>
+
+      <section class="d02-step" id="handbook" aria-labelledby="handbook-title">
+        <h2 class="d02-step__h" id="handbook-title"><span class="d02-step__n" aria-hidden="true">06</span>Manual</h2>
+        <div class="d02-disc d02-disc--hb">
+          <section id="owner-rules" aria-labelledby="owner-rules-title">
+            <details class="c-fold d02-disc__d">
+              <summary class="d02-disc__sum d02-disc__sum--hb"><h3 class="d02-disc__title" id="owner-rules-title">Reglas para responsables de tareas</h3><span class="d02-disc__lead">Lo que rige cuando eres responsable de una tarea: lo que tu IA nunca hace y cómo funciona un barrido.</span></summary>
+              <div class="d02-disc__body d02-hb__body">
+                <h4 class="d02-h3" id="never">Lo que la IA de cada persona nunca hace</h4>
+                <p class="d02-small">La persona responsable de la tarea firma cada publicación; la IA redacta.</p>
+                <ol class="d02-olist">
+                  <li>Nunca publica, comenta, hace push ni abre un PR por su cuenta. El responsable lee antes el texto completo y el diff.</li>
+                  <li>Nunca abre un PR a la rama de publicación (release-0.34.17 desde el 15 nov.) que toque validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, la elección de fork o la planificación de descargas en net_processing.cpp, las reglas de node/matmul_trusted_attestations.* o src/matmul/. Eso va a E-CONSENSUS.</li>
+                  <li>Nunca envía una corrección de un solo sitio para una clase que está en el registro. Cuenta la clase en el head actual, la barre y añade la regla.</li>
+                  <li>Nunca mete una corrección en un commit enlazado desde un comentario. Las correcciones posteriores van en PR.</li>
+                  <li>Nunca afirma que una prueba se ejecutó sin el enlace o el log de la ejecución, el SHA del commit y la plataforma. &#34;Falla antes, pasa después&#34; o nada.</li>
+                  <li>Nunca añade un stub, una solución provisional fail-closed, una prueba omitida o un tiempo de espera ampliado para poner un trabajo en verde.</li>
+                  <li>Nunca detiene un nodo con kill -9. Primero detiene cualquier keeper o watchdog, hace una copia de seguridad del directorio de datos y después detiene el nodo limpiamente.</li>
+                  <li>Nunca vuelve a ejecutar una herramienta de línea base que ya se ejecutó; reutiliza los resultados de C1-C3 (las cifras de plan/plan-data.json) y solo vuelve a buscar con grep en el head actual.</li>
+                  <li>Nunca guarda claves, archivos de monedero, cookies RPC ni tokens en una máquina de pruebas o de runner; nunca prueba en la máquina que tiene un monedero.</li>
+                  <li>Nunca cita chats privados, nombra a personas salvo por su usuario ni da una cifra sin su fuente.</li>
+                </ol>
+                <h4 class="d02-h3" id="sweeps-title">Reglas de barrido y archivos calientes</h4>
+                <ul class="d02-list" aria-labelledby="sweeps-title">
+                  <li>Regla de barrido (a): una clase &#34;sin contar&#34; se cuenta primero en el head actual; con menos de 3 sitios reales, solo la regla</li>
+                  <li>Regla de barrido (b): un PR de barrido no cambia nada fuera de su clase; todo lo demás que encuentre va a la lista de trabajo de la tarea o a su propio PR</li>
+                  <li>Regla de barrido (c): ningún barrido toca validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, la elección de fork ni src/matmul/; lo que encuentre ahí va a E-CONSENSUS</li>
+                  <li>Archivos calientes (net_processing.cpp, modelnet/helper.cpp, node/matmul_trusted_attestations.*): ningún PR por evento suelto si antes no hay una prueba basada en modelos o una propuesta de división</li>
+                </ul>
+                <p class="d02-src">
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/02-method.md" rel="noopener noreferrer">El método de trabajo ↗</a>
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/03-guardrails.md" rel="noopener noreferrer">Las salvaguardas ↗</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section id="flow" aria-labelledby="flow-title">
+            <details class="c-fold d02-disc__d">
+              <summary class="d02-disc__sum d02-disc__sum--hb"><h3 class="d02-disc__title" id="flow-title">Cómo avanza un hallazgo</h3><span class="d02-disc__lead">Desde que alguien encuentra algo hasta que una línea base se reduce. Dos salidas abandonan el camino antes de tiempo.</span></summary>
+              <div class="d02-disc__body d02-hb__body">
+                <ol class="d02-olist d02-olist--flow">
+                  <li>encontrado</li>
+                  <li>comprobar la clase en doc/bug-classes.md (añadir una clase si es nueva)</li>
+                  <li class="d02-is-exit">si la clase toca validación, elección de fork, atestación o la frontera MatMul -&gt; evidencia para E-CONSENSUS; aquí termina <span class="d02-sr">(una salida: el camino puede terminar aquí)</span></li>
+                  <li class="d02-is-exit">contar los sitios en el head actual (menos de 3 sitios reales: enviar solo la regla) <span class="d02-sr">(una salida: el camino puede terminar aquí)</span></li>
+                  <li>barrer cada sitio + escribir la regla (prueba, regla de lint o trabajo de CI)</li>
+                  <li>PR con el enlace a la CI del fork: falla antes, pasa después</li>
+                  <li>segunda revisión por el revisor de la tarea (miércoles)</li>
+                  <li>lote del jueves al mantenedor</li>
+                  <li>integrado -&gt; tarjeta del tablero movida -&gt; la línea base se reduce</li>
+                </ol>
+                <h4 class="d02-h3" id="routes-title">Dónde termina</h4>
+                <div class="d02-cards" role="group" aria-labelledby="routes-title">
+                  <article class="d02-card" id="route-pr"><h5 class="d02-card__t">Pull request</h5><p>Un pull request normal a release-0.34.17, enviado en el lote del jueves con su ejecución de CI en el fork: falla antes, pasa después.</p></article>
+                  <article class="d02-card" id="route-evidence"><h5 class="d02-card__t">Evidencia</h5><p>Para la validación, la elección de fork, la atestación y la frontera MatMul: un resultado medido, una prueba lista y un párrafo en #464. Un pull request solo si el mantenedor lo pide.</p></article>
+                  <article class="d02-card" id="route-run"><h5 class="d02-card__t">Informe de ejecución</h5><p>Un script en una máquina imprime una línea de resultado, que el runner pega sin cambios, más una línea que dice qué no se probó.</p></article>
+                </div>
+                <h4 class="d02-h3" id="escalation-title">Cuando algo sale mal</h4>
+                <ul class="d02-list" aria-labelledby="escalation-title">
+                  <li>Control en rojo (creció una línea base, creció una lista de fallos conocidos): la tarea detiene todo trabajo nuevo y arregla primero el control.</li>
+                  <li>Un pull request que el mantenedor cerró sin aceptarlo nunca se vuelve a enviar; se convierte en un punto de evidencia o se descarta.</li>
+                  <li>El responsable y el segundo revisor no están de acuerdo: la coordinación del lote decide qué entra en el lote, y la pregunta va al lote del jueves como una línea si hace falta la opinión del mantenedor.</li>
+                  <li>Un hallazgo relevante para la seguridad va por el aviso privado de vulnerabilidades de GitHub (private vulnerability reporting) en btxchain/btx, nunca a un issue público ni a un chat; la clase entra en el registro sin el detalle.</li>
+                  <li>Un runner no puede reproducir una prueba indicada: el pull request espera, y quien investiga es el responsable, no el runner.</li>
+                </ul>
+                <p class="d02-src">
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">El flujo en el centro ↗</a>
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/06-pr-gate.md" rel="noopener noreferrer">Las ocho preguntas antes de un pull request ↗</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section id="rhythm" aria-labelledby="rhythm-title">
+            <details class="c-fold d02-disc__d">
+              <summary class="d02-disc__sum d02-disc__sum--hb"><h3 class="d02-disc__title" id="rhythm-title">Fases y la semana</h3><span class="d02-disc__lead">Las fases se solapan. Los lotes salen los jueves; las fechas están en el tablero y las fijan los responsables de las tareas cuando estas se asumen. Entre lotes no hay pull requests de un solo sitio, salvo que un control esté en rojo.</span></summary>
+              <div class="d02-disc__body d02-hb__body">
+                <div class="d02-cards">
+                  <article class="d02-card" id="phase-2a">
+                    <p class="d02-card__k">Fase 2a</p>
+                    <h4 class="d02-card__t">Primeras mejoras</h4>
+                    <p class="d02-card__d">12-14 nov.</p>
+                    <ul class="d02-list d02-list--tight">
+                      <li>rama de CI del fork sobre 4c7840e9 con lint, clang-tidy-diff y cppcheck</li>
+                      <li>PR solo con la regla: prueba K10, regla de lint K04</li>
+                      <li>K15: 28 casts + 5 resultados sueltos</li>
+                      <li>lista de trabajo y regla de lint de K01 para la tarea de portabilidad</li>
+                      <li>triaje de los fallos funcionales</li>
+                    </ul>
+                  </article>
+                  <article class="d02-card" id="phase-2b">
+                    <p class="d02-card__k">Fase 2b</p>
+                    <h4 class="d02-card__t">Los barridos</h4>
+                    <p class="d02-card__d">15-21 nov.</p>
+                    <ul class="d02-list d02-list--tight">
+                      <li>K05, K08, K03 + anotaciones</li>
+                      <li>política fs-trust</li>
+                      <li>reglas de lint de K16, K17, K19</li>
+                      <li>control de publicación de K22</li>
+                      <li>K11, K12, K07, K25, K27 (contadas primero)</li>
+                      <li>trinquete de cobertura y trabajo de ASan</li>
+                    </ul>
+                  </article>
+                  <article class="d02-card" id="phase-3">
+                    <p class="d02-card__k">Fase 3</p>
+                    <h4 class="d02-card__t">Revisiones en profundidad</h4>
+                    <p class="d02-card__d">18-28 nov.</p>
+                    <ul class="d02-list d02-list--tight">
+                      <li>3.3, 3.4, 3.7, 3.8</li>
+                      <li>artefactos de prueba de 3.2 y 3.6</li>
+                      <li>3.1 y 3.5 como evidencias para #464</li>
+                      <li>lote de fuzzing: dispatcher, DLTX, chunks, handshake híbrido, archivos de modelo</li>
+                    </ul>
+                  </article>
+                  <article class="d02-card" id="phase-4">
+                    <p class="d02-card__k">Fase 4</p>
+                    <h4 class="d02-card__t">Trinquete</h4>
+                    <p class="d02-card__d">semanal desde el 24 de noviembre</p>
+                    <ul class="d02-list d02-list--tight">
+                      <li>las líneas base solo se reducen</li>
+                      <li>CodeQL semanal</li>
+                      <li>Lote del jueves</li>
+                      <li>lista de evidencias para #464</li>
+                      <li>alcance de la revisión externa</li>
+                    </ul>
+                  </article>
+                </div>
+                <h4 class="d02-h3" id="week-title">La semana</h4>
+                <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="week-title">
+                  <table class="d02-tbl">
+                    <thead><tr><th scope="col">Día</th><th scope="col">Qué</th><th scope="col">Quién</th></tr></thead>
+                    <tbody>
+                      <tr id="day-monday"><th scope="row">Lunes</th><td>cada tarea elige una clase o un punto del tablero; los responsables publican la línea del plan en su tarjeta</td><td>responsables</td></tr>
+                      <tr id="day-tuesday_wednesday"><th scope="row">Martes a miércoles</th><td>barrido, regla, ejecución de CI en el fork; segundas revisiones el miércoles</td><td>responsables, segundos revisores</td></tr>
+                      <tr id="day-thursday"><th scope="row">Jueves</th><td>un lote al mantenedor (PR con enlaces a las ejecuciones); una nota de evidencias en #464 solo cuando exista un punto completo; una línea para los operadores (coordinación del lote)</td><td>coordinación del lote</td></tr>
+                      <tr id="day-friday"><th scope="row">Viernes</th><td>tablero actualizado; líneas base revisadas de nuevo; líneas de verificación de I-RC recibidas (coordinación del lote, runners)</td><td>coordinación del lote, runners</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="d02-src">
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">El ritmo en el centro ↗</a>
+                  <a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/plan/MASTER-PLAN.md" rel="noopener noreferrer">El plan con fechas ↗</a>
+                </p>
+              </div>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <nav class="d02-next" aria-label="¿Y ahora?">
+        <a class="d02-next__card" href="/es/projects/">
+          <span class="d02-next__k">siguiente · Proyectos</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/es/infra/">Operar un nodo u otra infraestructura <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">¿Desactualizado o incorrecto? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Propón un cambio en GitHub ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="Todas las páginas">
+        <a href="/es/">Empieza aquí</a>
+        <a href="/es/infra/">Participa</a>
+        <a href="/es/network/">Red</a>
+        <a href="/es/links/">Directorio</a>
+        <a href="/es/dev/">Desarrolla</a>
+        <a href="/es/learn/">Aprende BTX</a>
+        <a href="/es/projects/">Proyectos</a>
+      </nav>
+      <p class="d02-foot__t">Proyecto independiente de la comunidad. Los enlaces llevan a terceros; no somos responsables de su contenido. Nada aquí es asesoramiento financiero.</p>
+      <p class="d02-foot__t d02-foot__arrows">→ lleva a una página de este sitio · ↗ abre otro sitio</p>
+      <p class="d02-foot__t">Esta página se tradujo del inglés con ayuda de IA. <a href="https://github.com/BTX-Community/btx-community/blob/main/site/content/translations/es.yaml" rel="noopener noreferrer">Corregir la traducción ↗</a></p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Código fuente ↗</a> · <span class="d02-mono">c6193e87cc6d</span></p>
+    </div>
+  </footer>
+</body>
+</html>

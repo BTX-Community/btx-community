@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="fr" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les machines que vous pouvez apporter au réseau BTX : ce que fait chaque rôle et ce qu&#39;il lui faut, son guide, à qui demander, et une carte de l&#39;ensemble.">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>Faire tourner l&#39;infrastructure de BTX · Communauté BTX</title>
+  <link rel="alternate" hreflang="en" href="/infra/">
+  <link rel="alternate" hreflang="de" href="/de/infra/">
+  <link rel="alternate" hreflang="es" href="/es/infra/">
+  <link rel="alternate" hreflang="fr" href="/fr/infra/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/infra/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">Aller au contenu</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/fr/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, page d&#39;accueil</span>
+      </a>
+      <nav class="d02-nav" aria-label="Pages">
+        <a class="d02-nav__a" href="/fr/">Commencer ici</a>
+        <a class="d02-nav__a" href="/fr/infra/" aria-current="page">Participer</a>
+        <a class="d02-nav__a" href="/fr/network/">Réseau</a>
+        <a class="d02-nav__a" href="/fr/links/">Annuaire</a>
+        <a class="d02-nav__a" href="/fr/dev/">Développer</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/fr/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="fr">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">État: </span><span data-live="overall" data-label-normal="Tout est normal" data-label-degraded="Dégradé" data-label-incident="Incident">Pas de données</span><span class="d02-pill__h"><span class="d02-sr">, Hauteur de bloc </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/fr/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">Rechercher</span><span class="d02-sr"> dans l&#39;annuaire</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="Langue: Français"><span aria-hidden="true">FR</span></summary>
+          <nav class="d02-lang__list" aria-label="Langue">
+            <a class="d02-lang__a" href="/infra/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/infra/" hreflang="de" lang="de"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/infra/" hreflang="es" lang="es"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/infra/" hreflang="fr" lang="fr" aria-current="true"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/infra/" hreflang="zh-Hans" lang="zh-Hans"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre" aria-label="Passer au thème clair" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">Menu</span></summary>
+          <nav class="d02-sheet" aria-label="Pages">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/fr/"><span class="d02-sheet__n" aria-hidden="true">01</span>Commencer ici</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/fr/">Aperçu</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/fr/learn/">Comprendre BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/fr/infra/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">02</span>Participer</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/fr/network/"><span class="d02-sheet__n" aria-hidden="true">03</span>Réseau</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/fr/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>Annuaire</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/fr/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>Développer</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/fr/dev/">Commencer ici</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/fr/dev/work/">Travaux en cours</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/fr/projects/">Projets</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="Étapes de cette page" data-rail>
+      <p class="d02-rail__k">Étapes</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#paths"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">Deux façons d&#39;aider</span></a></li>
+        <li><a class="d02-rail__a" href="#home-node"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">Avant de faire tourner un nœud chez soi</span></a></li>
+        <li><a class="d02-rail__a" href="#before-installing"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">Avant d&#39;installer une version du nœud</span><span class="d02-rail__c">10</span></a></li>
+        <li><a class="d02-rail__a" href="#roles"><span class="d02-rail__n" aria-hidden="true">04</span><span class="d02-rail__t">Les rôles</span><span class="d02-rail__c">7</span></a></li>
+        <li><a class="d02-rail__a" href="#map"><span class="d02-rail__n" aria-hidden="true">05</span><span class="d02-rail__t">Comment tout s&#39;articule</span></a></li>
+        <li><a class="d02-rail__a" href="#report"><span class="d02-rail__n" aria-hidden="true">06</span><span class="d02-rail__t">Vous avez trouvé un plantage ou un problème de sécurité ?</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// participer / infra</p>
+        <h1 class="d02-h1">Faire tourner l&#39;infrastructure de BTX</h1>
+        <p class="d02-lead">Les machines que vous pouvez apporter au réseau : ce que fait chacune, ce qu&#39;il lui faut, son guide et à qui demander, avec une carte qui montre comment elles s&#39;articulent.</p>
+        <p class="d02-badges">
+          <span class="d02-badge d02-badge--lime">Vérifié le 15 nov. 2026 sur le logiciel du nœud en v0.34.16 (074dac16) et sur la branche release-0.34.17 (8e7045b9).</span>
+        </p>
+        <div class="d02-progress" data-progress>
+          <p class="d02-progress__label">Étape <span data-progress-now>01</span> sur 06</p>
+          <ol class="d02-progress__bar" aria-hidden="true">
+            <li class="d02-progress__seg is-done"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+          </ol>
+        </div>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">Étapes de cette page <span class="d02-otp__c">6</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#paths"><span class="d02-rail__n" aria-hidden="true">01</span>Deux façons d&#39;aider</a></li>
+          <li><a class="d02-otp__a" href="#home-node"><span class="d02-rail__n" aria-hidden="true">02</span>Avant de faire tourner un nœud chez soi</a></li>
+          <li><a class="d02-otp__a" href="#before-installing"><span class="d02-rail__n" aria-hidden="true">03</span>Avant d&#39;installer une version du nœud <span class="d02-rail__c">10</span></a></li>
+          <li><a class="d02-otp__a" href="#roles"><span class="d02-rail__n" aria-hidden="true">04</span>Les rôles <span class="d02-rail__c">7</span></a></li>
+          <li><a class="d02-otp__a" href="#map"><span class="d02-rail__n" aria-hidden="true">05</span>Comment tout s&#39;articule</a></li>
+          <li><a class="d02-otp__a" href="#report"><span class="d02-rail__n" aria-hidden="true">06</span>Vous avez trouvé un plantage ou un problème de sécurité ?</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step" id="paths" aria-labelledby="paths-title">
+        <h2 class="d02-step__h" id="paths-title"><span class="d02-step__n" aria-hidden="true">01</span>Deux façons d&#39;aider</h2>
+        <div class="d02-split">
+          <article class="d02-card" id="yourself" aria-labelledby="yourself-title">
+            <h3 class="d02-card__t" id="yourself-title">Le faire tourner soi-même</h3>
+            <p>Vous faites tourner une machine et suivez son guide. Sept rôles, du nœud à la maison à la machine de fuzzing en baie ; chaque carte dit ce que le réseau y gagne, ce qu&#39;il faut à la machine et à qui demander.</p>
+            <p class="d02-src"><a href="#roles">Les 7 rôles ci-dessus <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article class="d02-card" id="managed" aria-labelledby="managed-title">
+            <h3 class="d02-card__t" id="managed-title">Utiliser une solution gérée</h3>
+            <p>Une application installe et surveille le logiciel du nœud pour vous, sur une machine qui vous appartient. La machine et sa disponibilité restent votre affaire.</p>
+            <ul class="d02-entries d02-entries--tight">
+              <li class="d02-entry" id="easynode" data-tags="desktop open source">
+  <p class="d02-entry__head"><span class="d02-entry__num" aria-hidden="true">01</span><a class="d02-entry__name" href="https://github.com/MendeMatthias/easynode" rel="noopener noreferrer">easynode <span aria-hidden="true">↗</span></a></p>
+  <p class="d02-entry__host">github.com</p>
+  <p class="d02-entry__text">Application de bureau open source (MIT) de l&#39;équipe easyBTX qui installe et supervise btxd sur la machine que vous avez déjà.</p>
+  <p class="d02-note d02-note--warn"><span class="d02-note__k">Remarque</span><span class="d02-note__b">Fonctionne avec la v0.34.15 sans le réseau de modèles. Sans GPU qualifié, le nœud suit les vérifications des signataires au lieu de vérifier lui-même le travail MatMul.</span></p>
+  <p class="d02-tags"><span class="d02-tag">desktop</span><span class="d02-tag">open source</span></p>
+</li>
+            </ul>
+            <p class="d02-meta">Ce site ne répertorie aucun service hébergé qui fasse tourner une infrastructure BTX à votre place.</p>
+          </article>
+        </div>
+      </section>
+      <section class="d02-step" id="home-node" aria-labelledby="home-node-title">
+        <h2 class="d02-step__h" id="home-node-title"><span class="d02-step__n" aria-hidden="true">02</span>Avant de faire tourner un nœud chez soi</h2>
+        <div class="d02-cards">
+          <article class="d02-card" id="home-privacy">
+            <h3 class="d02-card__t">Vie privée</h3>
+            <ul class="d02-list">
+              <li>Votre nœud montre son adresse IP à chaque pair auquel il se connecte. Un nœud qui accepte des connexions entrantes annonce aussi sa propre adresse, et les pairs la relaient.</li>
+              <li>Par défaut, btxd demande à votre routeur (NAT-PMP ou PCP) d&#39;ouvrir deux ports : TCP 19335 pour les pairs et TCP 29447 pour le réseau de modèles, que btxd lance de lui-même. Le réseau de modèles cherche en outre des pairs sur votre réseau local via UDP 29448.</li>
+              <li>btxd interroge aussi btx.dev toutes les 30 minutes pour les mises à jour, directement et sans passer par -proxy, et envoie sa version, sa plateforme, son architecture et son groupe de déploiement. Il installe seul les versions signées plus récentes (autoupdateseamless=0 les signale seulement, autoupdatetelemetry=0 omet ces détails, autoupdate=0 arrête les vérifications).</li>
+              <li>Si votre adresse compte, faites tourner le nœud derrière Tor (-proxy, -onlynet=onion ; le guide Tor conseille onlynet=onion seulement une fois Tor stable) ou plutôt sur un serveur loué. Avec -proxy, ou un -onlynet sans ipv4 ni ipv6, btxd garde le port 29447 fermé et ne cherche pas de mises à jour, sauf si vous les activez.</li>
+              <li>Sur une machine avec des coins, du minage ou une clé de signataire, mettez modelnet=0, natpmp=0 et swapnet=0, comme le dit la liste d&#39;installation.</li>
+            </ul>
+          </article>
+          <article class="d02-card" id="home-reach">
+            <h3 class="d02-card__t">Joignabilité</h3>
+            <ul class="d02-list">
+              <li>Les connexions sortantes fonctionnent par défaut. Pour en accepter d&#39;entrantes, le port TCP 19335 doit être joignable : ouvert par NAT-PMP, redirigé à la main sur le routeur, ou proposé comme service onion Tor (-listenonion). Avec -proxy, le nœud n&#39;écoute que si vous ajoutez -listen=1. Le port 29447 ne sert qu&#39;au réseau de modèles ; modelnet=0 le ferme.</li>
+              <li>Un nœud qui ne fait que se connecter vers l&#39;extérieur reste synchronisé et relaie vers les pairs auxquels il se connecte, mais les nouveaux nœuds ne peuvent pas l&#39;atteindre : il ne les aide donc pas à se synchroniser.</li>
+              <li>Pour vérifier : btx-cli getpeerinfo affiche &#34;inbound&#34;: true pour les pairs qui se sont connectés à vous, et btx-cli getnetworkinfo liste les localaddresses de votre nœud.</li>
+            </ul>
+          </article>
+        </div>
+        <ul class="d02-links d02-links--row">
+          <li><a href="/fr/infra/#before-installing">Nœud complet : la liste d&#39;installation plus bas <span aria-hidden="true">→</span></a></li>
+          <li><a href="https://github.com/btxchain/btx/blob/main/doc/tor.md" rel="noopener noreferrer">Faire tourner le nœud avec Tor (développeurs) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+      <section class="d02-step" id="before-installing" aria-labelledby="before-installing-title">
+        <h2 class="d02-step__h" id="before-installing-title"><span class="d02-step__n" aria-hidden="true">03</span>Avant d&#39;installer une version du nœud</h2>
+                <ul class="d02-checks">
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-1">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-1"><span class="d02-checks__n" aria-hidden="true">01</span>Téléchargez les versions du nœud uniquement depuis github.com/btxchain/btx/releases.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 1</span></summary><p>Faire confiance aux outils de la communauté comme easynode ou les instantanés relève de votre choix ; vérifiez leurs signatures.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-2">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-2"><span class="d02-checks__n" aria-hidden="true">02</span>Les versions récentes n&#39;ont pas de fichier de sommes de contrôle signé : le dernier SHA256SUMS.asc concernait la v0.34.6, et les v0.34.16 et v0.34.17 ont un SHA256SUMS non signé.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 2</span></summary><p>Comparez le SHA-256 que GitHub affiche pour chaque fichier avec « shasum -a 256 &lt;fichier&gt; » (« sha256sum » sous Linux).</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-3">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-3"><span class="d02-checks__n" aria-hidden="true">03</span>Cela prouve que le fichier est bien celui de GitHub, pas qui l&#39;a compilé.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 3</span></summary><p>Si cela compte pour vous, compilez vous-même le code source étiqueté.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-4">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-4"><span class="d02-checks__n" aria-hidden="true">04</span>Décidez d&#39;abord du rôle du nœud.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 4</span></summary><p>Vérifier soi-même les blocs nécessite un GPU qualifié NVIDIA ou Apple. Sans lui, faites-le tourner comme miroir de confiance avec au moins deux signataires, sinon le nœud s&#39;arrête.</p></details>
+            </div>
+          </li>
+        </ul>
+        <details class="d02-showall">
+          <summary class="d02-showall__sum">Afficher les 10 points<span class="d02-chev" aria-hidden="true"></span></summary>
+          <ul class="d02-checks">
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-5">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-5"><span class="d02-checks__n" aria-hidden="true">05</span>Un nouveau nœud ne peut pas se synchroniser depuis la genèse : les v0.34.15 à v0.34.17 s&#39;arrêtent au bloc 126 978.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 5</span></summary><p>Commencez avec un instantané signé et n&#39;exécutez pas -reindex tant qu&#39;une version n&#39;a pas corrigé le problème.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-6">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-6"><span class="d02-checks__n" aria-hidden="true">06</span>Quatre réglages : btxd installe seul les versions signées récentes de btx.dev (autoupdateseamless=0 les signale, autoupdate=0 ne vérifie plus) ; le réseau de modèles écoute sur le port 29447 (modelnet=0) ; natpmp ouvre les ports 19335 et 29447 du routeur (natpmp=0) ; SwapNet démarre seul dès 0.34.17 et son échec arrête btxd (swapnet=0).</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 6</span></summary><p>Avec fonds, minage ou signataire : les trois derniers à 0.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-7">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-7"><span class="d02-checks__n" aria-hidden="true">07</span>Avant une mise à jour, arrêtez le nœud avec btx-cli stop et attendez que btxd se termine ; ne le tuez jamais.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 7</span></summary><p>Sauvegardez ensuite le répertoire de données et les portefeuilles.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-8">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-8"><span class="d02-checks__n" aria-hidden="true">08</span>Lisez les notes de version avant de mettre à jour.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 8</span></summary><p>Certaines versions changent les règles à partir d&#39;une hauteur de bloc fixe ; cette page affiche un compte à rebours quand cela approche. Chaque version cesse aussi de fonctionner environ deux ans après sa compilation ; les actuelles en novembre 2028.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-9">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-9"><span class="d02-checks__n" aria-hidden="true">09</span>Les binaires Linux nécessitent glibc 2.38 ou plus récent (Ubuntu 24.04, Debian 13).</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 9</span></summary><p>Les v0.34.16 et v0.34.17 ont des archives pour Linux et Linux avec CUDA ; pour les Mac Apple Silicon, la plus récente est la v0.34.15. Il n&#39;existe pas de version officielle pour Windows.</p></details>
+            </div>
+          </li>
+          <li class="d02-checks__i">
+            <input class="d02-checks__box" type="checkbox" id="before-installing-10">
+            <div class="d02-checks__body">
+              <label class="d02-checks__l" for="before-installing-10"><span class="d02-checks__n" aria-hidden="true">10</span>Les versions candidates (rc) et celles que GitHub marque comme pré-version servent aux tests.</label>
+              <details class="d02-checks__more"><summary class="d02-checks__sum">Détails<span class="d02-sr"> du point 10</span></summary><p>Un nœud qui détient des coins, mine ou signe doit tourner sur la dernière version complète.</p></details>
+            </div>
+          </li>
+          </ul>
+        </details>
+      </section>
+      <section class="d02-step" id="roles" aria-labelledby="roles-title">
+        <h2 class="d02-step__h" id="roles-title"><span class="d02-step__n" aria-hidden="true">04</span>Les rôles</h2>
+        <div class="d02-scroll" tabindex="0" role="region" aria-labelledby="roles-title">
+          <table class="d02-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Rôle</th>
+                <th scope="col">Type</th>
+                <th scope="col">Machine</th>
+                <th scope="col">Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#role-full-node">Nœud complet</a></th>
+                <td><span class="d02-tag">Réseau</span></td>
+                <td>Un ordinateur ou un petit serveur toujours allumé, avec un SSD et une connexion stable. Le GPU est facultatif.</td>
+                <td><a href="/fr/infra/#before-installing">Avant d&#39;installer une version du nœud : la liste de cette page <span aria-hidden="true">→</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-archive">Nœud d&#39;archive et éditeur de snapshots</a></th>
+                <td><span class="d02-tag">Réseau</span></td>
+                <td>Un serveur avec un grand disque (toute la chaîne, jamais élaguée, plus de la place pour les fichiers de snapshot) et un débit montant capable de les servir.</td>
+                <td><a href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer">Runbook des nœuds d&#39;archive (développeurs) <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-signer">Signataire d&#39;attestations</a></th>
+                <td><span class="d02-tag">Réseau</span></td>
+                <td>Un GPU qui réussit l&#39;autoqualification de btxd en mode strict-device, toute la chaîne (prune=0), en ligne jour et nuit. Le runbook indique que les RTX 5090 et RTX PRO 6000 la réussissent avec CUDA 13.2 et cuBLASLt 13.4 ; les autres cartes doivent réussir le même autotest. Une clé de signature par machine ; jamais sur un mineur.</td>
+                <td><a href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer">Runbook des opérateurs GPU (développeurs) <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-fuzz-box">Machine de fuzzing permanente</a></th>
+                <td><span class="d02-tag">Tests</span></td>
+                <td>Une machine Linux ou une VM dédiée (Ubuntu 24.04) : beaucoup de threads CPU, environ 2 Go de RAM par processus de fuzzing, 80 Go de disque libre, pas de GPU. Rien d&#39;autre dessus : ni nœud, ni portefeuille, ni mineur, ni clés.</td>
+                <td><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/fuzz-box/README.md" rel="noopener noreferrer">Faire tourner une machine de fuzzing continu pour BTX <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-ci-runner">Exécuteur de CI</a></th>
+                <td><span class="d02-tag">Tests</span></td>
+                <td>Un serveur Linux dédié avec beaucoup de threads et quelques dizaines de Go de disque libre. L&#39;exécution CI-0 du 15 nov. a pris environ 70 minutes sur 30 threads ; un arbre de compilation avec couverture occupe à lui seul 27 Go.</td>
+                <td><span class="d02-badge d02-badge--amber">Guide à venir.</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-sanitizers">Exécutions avec sanitizers</a></th>
+                <td><span class="d02-tag">Tests</span></td>
+                <td>Une machine Linux avec clang (clang 20 ou plus récent pour ThreadSanitizer), beaucoup de RAM et de threads. Les exécutions sont plusieurs fois plus lentes : les tests fonctionnels prennent --timeout-factor=4.</td>
+                <td><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/04-build-and-test.md" rel="noopener noreferrer">Compilation et tests, section 6 : sanitizers <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#role-guix">Recompilation avec Guix</a></th>
+                <td><span class="d02-tag">Tests</span></td>
+                <td>Une machine Linux avec Guix : 16 Go libres pour le store Guix plus 8 Go par plateforme compilée. Plus de cœurs compilent plus vite.</td>
+                <td><span class="d02-badge d02-badge--amber">Guide à venir.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d02-folds">
+          <details class="d02-fold" id="role-full-node">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Nœud complet</span><span class="d02-fold__m">Réseau</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Relaie blocs et transactions et garde le réseau joignable. Avec un GPU qualifié, il vérifie lui-même le travail MatMul. Sans GPU, faites-en un miroir de confiance, sinon il ne se synchronise plus : btxd n&#39;inclut aucune clé de signataire, épinglez-en au moins deux de confiance et mettez matmultrustedthreshold=2 (1 par défaut). Sur le mainnet, il ne démarre pas avec moins, sauf si vous le forcez.</dd></div>
+                <div><dt>Machine</dt><dd>Un ordinateur ou un petit serveur toujours allumé, avec un SSD et une connexion stable. Le GPU est facultatif.</dd></div>
+                <div><dt>Guide</dt><dd><a href="/fr/infra/#before-installing">Avant d&#39;installer une version du nœud : la liste de cette page <span aria-hidden="true">→</span></a>
+                  <ul class="d02-links">
+                    <li><a href="/fr/#nodes">Faire tourner un nœud : les étapes de la page d&#39;accueil <span aria-hidden="true">→</span></a></li>
+                    <li><a href="https://network.btx-monitoring.com/help/" rel="noopener noreferrer">Aide pour les nœuds bloqués à une hauteur <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer">Fonctionnement d&#39;un miroir de confiance (développeurs) <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="/fr/links/">D&#39;abord l&#39;aide aux nœuds ; pour le reste, les chats de la communauté sur la page des liens. <span aria-hidden="true">→</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-archive">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Nœud d&#39;archive et éditeur de snapshots</span><span class="d02-fold__m">Réseau</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Un nœud d&#39;archive garde chaque bloc (prune=0) et sert toute la chaîne à ses pairs ; la page d&#39;état mesure la chaîne sur des nœuds d&#39;archive. Un éditeur de snapshots fait des données d&#39;un nœud un fichier signé qui épargne à un nouveau nœud l&#39;essentiel de la synchronisation. Depuis la genèse, la synchronisation s&#39;arrête au bloc 126 978 (#272) : les nouveaux nœuds partent d&#39;un snapshot.</dd></div>
+                <div><dt>Machine</dt><dd>Un serveur avec un grand disque (toute la chaîne, jamais élaguée, plus de la place pour les fichiers de snapshot) et un débit montant capable de les servir.</dd></div>
+                <div><dt>Guide</dt><dd><a href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer">Runbook des nœuds d&#39;archive (développeurs) <span aria-hidden="true">↗</span></a><p class="d02-note"><span class="d02-note__k">Remarque</span><span class="d02-note__b">Sa note d&#39;ouverture appelle encore Epoch A une version candidate ; l&#39;index de la documentation des développeurs dit qu&#39;elle est active sur le mainnet depuis le bloc 185 000.</span></p> <span class="d02-muted">Pas encore de guide de la communauté pour publier un snapshot signé.</span>
+                  <ul class="d02-links">
+                    <li><a href="/fr/links/#cat-node-tools">Snapshots signés dans la liste de liens <span aria-hidden="true">→</span></a></li>
+                    <li><a href="https://github.com/btxchain/btx/blob/main/contrib/devtools/README.md" rel="noopener noreferrer">La recette de snapshot UTXO des développeurs <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-OPS.md" rel="noopener noreferrer">Le ou la responsable du chantier I-OPS, qui couvre les miroirs d&#39;archive et les snapshots signés. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-signer">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Signataire d&#39;attestations</span><span class="d02-fold__m">Réseau</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Rejoue sur un GPU qualifié le travail MatMul des nouveaux blocs (ExactReplay) et signe le résultat. Les miroirs de confiance qui ont épinglé sa clé suivent ces signatures ; un nœud qui vérifie lui-même les blocs ne les met jamais à la place de sa propre vérification. La documentation des développeurs appelle ce rôle archive GPU ou attestateur.</dd></div>
+                <div><dt>Machine</dt><dd>Un GPU qui réussit l&#39;autoqualification de btxd en mode strict-device, toute la chaîne (prune=0), en ligne jour et nuit. Le runbook indique que les RTX 5090 et RTX PRO 6000 la réussissent avec CUDA 13.2 et cuBLASLt 13.4 ; les autres cartes doivent réussir le même autotest. Une clé de signature par machine ; jamais sur un mineur.</dd></div>
+                <div><dt>Guide</dt><dd><a href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer">Runbook des opérateurs GPU (développeurs) <span aria-hidden="true">↗</span></a><p class="d02-note"><span class="d02-note__k">Remarque</span><span class="d02-note__b">Ses lignes d&#39;état appellent encore Epoch A une version candidate ; l&#39;index de la documentation des développeurs dit qu&#39;elle est active sur le mainnet depuis le bloc 185 000.</span></p>
+                  <ul class="d02-links">
+                    <li><a href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer">Signataires et miroirs de confiance (développeurs) <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/btxchain/btx/issues" rel="noopener noreferrer">Les questions sur le runbook, en issue sur btxchain/btx. Aucun chantier de ce hub ne couvre encore les signataires. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-fuzz-box">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Machine de fuzzing permanente</span><span class="d02-fold__m">Tests</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Fait tourner jour et nuit les plus de 270 cibles de fuzzing de BTX et garde chaque entrée qui atteint du code nouveau ; elle trouve ainsi des bugs qui demandent des heures de mutation. Une courte exécution de CI repart de zéro à chaque fois.</dd></div>
+                <div><dt>Machine</dt><dd>Une machine Linux ou une VM dédiée (Ubuntu 24.04) : beaucoup de threads CPU, environ 2 Go de RAM par processus de fuzzing, 80 Go de disque libre, pas de GPU. Rien d&#39;autre dessus : ni nœud, ni portefeuille, ni mineur, ni clés.</dd></div>
+                <div><dt>Guide</dt><dd><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/fuzz-box/README.md" rel="noopener noreferrer">Faire tourner une machine de fuzzing continu pour BTX <span aria-hidden="true">↗</span></a>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-OPS.md" rel="noopener noreferrer">Le ou la responsable d&#39;I-OPS, qui tient à jour le guide de la machine de fuzzing. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-ci-runner">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Exécuteur de CI</span><span class="d02-fold__m">Tests</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Compile et teste chaque nuit le dernier commit d&#39;une branche et publie le résultat, pour qu&#39;une casse se voie en un jour. L&#39;opérateur de la page d&#39;état publie une telle exécution comme tâche CI-0 ; elle figure sur la page des développeurs.</dd></div>
+                <div><dt>Machine</dt><dd>Un serveur Linux dédié avec beaucoup de threads et quelques dizaines de Go de disque libre. L&#39;exécution CI-0 du 15 nov. a pris environ 70 minutes sur 30 threads ; un arbre de compilation avec couverture occupe à lui seul 27 Go.</dd></div>
+                <div><dt>Guide</dt><dd><strong>Guide à venir.</strong> <span class="d02-muted">En attendant : le paquet I-CI liste les tâches, la page de compilation et de tests donne les recettes, et ci/README.md dans l&#39;arborescence de btx lance une étape de CI en local.</span>
+                  <ul class="d02-links">
+                    <li><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/packs/I-CI.md" rel="noopener noreferrer">Paquet I-CI : les tâches de CI sur le fork <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/04-build-and-test.md" rel="noopener noreferrer">Recettes de compilation et de tests <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/btxchain/btx/blob/main/ci/README.md" rel="noopener noreferrer">Les scripts de CI dans l&#39;arborescence de btx <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/07-lanes.md" rel="noopener noreferrer">L&#39;opérateur de la page d&#39;état, qui fait tourner le CI-0 nocturne. Le chantier I-CI n&#39;a pas encore de responsable : prenez-le dans le fichier des chantiers. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-sanitizers">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Exécutions avec sanitizers</span><span class="d02-fold__m">Tests</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Compile le nœud avec AddressSanitizer et UndefinedBehaviorSanitizer, ou avec ThreadSanitizer, et lance les tests. Les bugs de mémoire et de threads qui passent inaperçus dans une compilation normale deviennent des rapports.</dd></div>
+                <div><dt>Machine</dt><dd>Une machine Linux avec clang (clang 20 ou plus récent pour ThreadSanitizer), beaucoup de RAM et de threads. Les exécutions sont plusieurs fois plus lentes : les tests fonctionnels prennent --timeout-factor=4.</dd></div>
+                <div><dt>Guide</dt><dd><a href="https://github.com/BTX-Community/btx-community/blob/hub-v1/dev/04-build-and-test.md" rel="noopener noreferrer">Compilation et tests, section 6 : sanitizers <span aria-hidden="true">↗</span></a>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/BTX-Community/btx-community/issues" rel="noopener noreferrer">Le chantier I-CI, auquel appartiennent les tâches ASan/UBSan et TSan (CI-2, CI-3). Il n&#39;a pas encore de responsable : tant que personne ne le prend, ouvrez une issue dans ce dépôt. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="d02-fold" id="role-guix">
+            <summary class="d02-fold__sum"><span class="d02-fold__t">Recompilation avec Guix</span><span class="d02-fold__m">Tests</span><span class="d02-chev" aria-hidden="true"></span></summary>
+            <div class="d02-fold__body">
+              <dl class="d02-dl">
+                <div><dt>Ce que le réseau y gagne</dt><dd>Recompile une version à partir de son code étiqueté dans un environnement Guix fixe : des personnes indépendantes comparent les hachages, nul ne dépend d&#39;une seule machine. Selon les notes de v0.34.16, ses binaires Linux exigent glibc 2.38 ou plus, ces scripts compilent contre glibc 2.31 : ils n&#39;en sont pas issus, et les recompilateurs ne se comparent qu&#39;entre eux.</dd></div>
+                <div><dt>Machine</dt><dd>Une machine Linux avec Guix : 16 Go libres pour le store Guix plus 8 Go par plateforme compilée. Plus de cœurs compilent plus vite.</dd></div>
+                <div><dt>Guide</dt><dd><strong>Guide à venir.</strong> <span class="d02-muted">Les scripts sont dans l&#39;arborescence de btx (contrib/guix). Leur README est celui de Bitcoin Core et renvoie au dépôt de signatures de Bitcoin Core ; ce site n&#39;en connaît pas encore pour BTX.</span>
+                  <ul class="d02-links">
+                    <li><a href="https://github.com/btxchain/btx/tree/main/contrib/guix" rel="noopener noreferrer">Les scripts Guix dans l&#39;arborescence de btx <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                </dd></div>
+                <div><dt>À qui demander</dt><dd><a href="https://github.com/BTX-Community/btx-community/issues" rel="noopener noreferrer">Aucun chantier ne couvre encore les compilations reproductibles ; ouvrez une issue dans ce dépôt. <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>Problèmes trouvés</dt><dd><a href="#report">Les signaler en privé <span aria-hidden="true">→</span></a></dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="d02-step" id="map" aria-labelledby="map-title">
+        <h2 class="d02-step__h" id="map-title"><span class="d02-step__n" aria-hidden="true">05</span>Comment tout s&#39;articule</h2>
+        <p class="d02-prose">Qui envoie quoi à qui. Chaque case ouvre son guide ou sa carte ; les numéros des flèches renvoient à la liste sous la carte, et chaque ligne de la liste cite sa source dans le logiciel du nœud.</p>
+        <figure class="d02-map" aria-labelledby="map-title">
+
+<svg class="d02-map__svg d02-map__svg--wide" viewBox="0 0 960 651.0" role="group" aria-labelledby="map-wide-title map-wide-desc" font-family="Inter, system-ui, sans-serif">
+          <title id="map-wide-title">Carte de l&#39;infrastructure BTX</title>
+          <desc id="map-wide-desc">Des cases pour les rôles, des flèches pour ce qu&#39;ils s&#39;envoient. Les mêmes liaisons sont décrites en mots sous la carte.</desc>
+          <rect class="d02-map__frame" x="322" y="8.0" width="316" height="524.0" rx="4"/>
+          <text class="d02-map__frame-label" x="334" y="28.0" font-size="12.5" font-family="JetBrains Mono, ui-monospace, monospace" aria-hidden="true">Réseau pair-à-pair BTX</text>
+          <g class="d02-map__arrows" aria-hidden="true">
+            
+            <g class="d02-map__arrow" data-edge="1">
+              <line x1="262" y1="82.6" x2="348" y2="82.6"/>
+              <polygon class="d02-map__head" points="348,82.6 341.0,86.6 341.0,78.6"/><polygon class="d02-map__head" points="262,82.6 269.0,78.6 269.0,86.6"/>
+              <circle class="d02-map__badge" cx="305.0" cy="82.6" r="9"/><text class="d02-map__badge-text" x="305.0" y="82.6" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">1</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="2">
+              <line x1="369" y1="112.6" x2="369" y2="268.2"/><line x1="369" y1="328.2" x2="369" y2="450.4"/>
+              <polygon class="d02-map__head" points="369,268.2 365.0,261.2 373.0,261.2"/><polygon class="d02-map__head" points="369,112.6 373.0,119.6 365.0,119.6"/><polygon class="d02-map__head" points="369,450.4 365.0,443.4 373.0,443.4"/><polygon class="d02-map__head" points="369,328.2 373.0,335.2 365.0,335.2"/>
+              <circle class="d02-map__badge" cx="369.0" cy="190.4" r="9"/><text class="d02-map__badge-text" x="369.0" y="190.4" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">2</text><circle class="d02-map__badge" cx="369.0" cy="389.3" r="9"/><text class="d02-map__badge-text" x="369.0" y="389.3" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">2</text>
+              <text class="d02-map__label" x="386" y="194.8" font-size="12.5">blocs et transactions</text>
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="3">
+              <line x1="262" y1="194.4" x2="322" y2="194.4"/>
+              <polygon class="d02-map__head" points="322,194.4 315.0,198.4 315.0,190.4"/><polygon class="d02-map__head" points="262,194.4 269.0,190.4 269.0,198.4"/>
+              <circle class="d02-map__badge" cx="292.0" cy="194.4" r="9"/><text class="d02-map__badge-text" x="292.0" y="194.4" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">3</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="4">
+              <line x1="698" y1="194.5" x2="638" y2="194.5"/>
+              <polygon class="d02-map__head" points="638,194.5 645.0,190.5 645.0,198.5"/>
+              <circle class="d02-map__badge" cx="668.0" cy="194.5" r="9"/><text class="d02-map__badge-text" x="668.0" y="194.5" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">4</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="5">
+              <line x1="698" y1="298.3" x2="612" y2="298.3"/>
+              <polygon class="d02-map__head" points="612,298.3 619.0,294.3 619.0,302.3"/>
+              <circle class="d02-map__badge" cx="655.0" cy="298.3" r="9"/><text class="d02-map__badge-text" x="655.0" y="298.3" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">5</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="6">
+              <line x1="262" y1="385.3" x2="322" y2="385.3"/>
+              <polygon class="d02-map__head" points="322,385.3 315.0,389.3 315.0,381.3"/>
+              <circle class="d02-map__badge" cx="292.0" cy="385.3" r="9"/><text class="d02-map__badge-text" x="292.0" y="385.3" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">6</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="7">
+              <line x1="612" y1="480.4" x2="698" y2="480.4"/>
+              <polygon class="d02-map__head" points="698,480.4 691.0,484.4 691.0,476.4"/>
+              <circle class="d02-map__badge" cx="655.0" cy="480.4" r="9"/><text class="d02-map__badge-text" x="655.0" y="480.4" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">7</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="8">
+              <line x1="480.0" y1="578.0" x2="480.0" y2="532.0"/>
+              <polygon class="d02-map__head" points="480.0,532.0 484.0,539.0 476.0,539.0"/>
+              <circle class="d02-map__badge" cx="480.0" cy="555.0" r="9"/><text class="d02-map__badge-text" x="480.0" y="555.0" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">8</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="9">
+              <line x1="322" y1="610.5" x2="262" y2="610.5"/>
+              <polygon class="d02-map__head" points="262,610.5 269.0,606.5 269.0,614.5"/>
+              <circle class="d02-map__badge" cx="292.0" cy="610.5" r="9"/><text class="d02-map__badge-text" x="292.0" y="610.5" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">9</text>
+              
+            </g>
+            
+          </g>
+          
+          <a class="d02-map__node d02-map__node--edge" href="/fr/links/#cat-pools" aria-label="Mineurs et pools: ouvrir le guide" data-node="miners">
+            <rect x="16" y="42.0" width="246" height="81.2" rx="4"/>
+            <text class="d02-map__title" x="28" y="68.2" font-size="15" font-weight="600">Mineurs et pools</text>
+            
+            <circle class="d02-map__badge" cx="37" cy="86.2" r="9"/><text class="d02-map__badge-text" x="37" y="86.2" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">1</text>
+            <text class="d02-map__label" x="52" y="90.6" font-size="12.5">modèles à l&#39;aller, blocs au</text><text class="d02-map__label" x="52" y="106.9" font-size="12.5">retour</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="/fr/infra/#before-installing" aria-label="Nœuds complets: ouvrir le guide" data-node="fullnodes">
+            <rect x="348" y="52.6" width="264" height="60.0" rx="4"/>
+            <text class="d02-map__title" x="360" y="78.9" font-size="15" font-weight="600">Nœuds complets</text>
+            <text class="d02-map__code" x="360" y="95.5" font-size="11.5" font-family="JetBrains Mono, ui-monospace, monospace">-matmulvalidation=consensus</text>
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/swapnet/OPERATIONS.md" rel="noopener noreferrer" aria-label="Pairs SwapNet: ouvrir le guide" data-node="swapnet">
+            <rect x="16" y="145.2" width="246" height="98.5" rx="4"/>
+            <text class="d02-map__title" x="28" y="171.5" font-size="15" font-weight="600">Pairs SwapNet</text>
+            <text class="d02-map__code" x="28" y="188.1" font-size="11.5" font-family="JetBrains Mono, ui-monospace, monospace">-swapnet=1</text>
+            <circle class="d02-map__badge" cx="37" cy="206.8" r="9"/><text class="d02-map__badge-text" x="37" y="206.8" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">3</text>
+            <text class="d02-map__label" x="52" y="211.1" font-size="12.5">offres d&#39;échange par les</text><text class="d02-map__label" x="52" y="227.4" font-size="12.5">mêmes liens entre pairs</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Relais de découverte: ouvrir le guide" data-node="relays">
+            <rect x="698" y="153.4" width="246" height="82.2" rx="4"/>
+            <text class="d02-map__title" x="710" y="179.6" font-size="15" font-weight="600">Relais de découverte</text>
+            <text class="d02-map__code" x="710" y="196.2" font-size="11.5" font-family="JetBrains Mono, ui-monospace, monospace">-matmulvalidation=relay</text>
+            <circle class="d02-map__badge" cx="719" cy="214.9" r="9"/><text class="d02-map__badge-text" x="719" y="214.9" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">4</text>
+            <text class="d02-map__label" x="734" y="219.2" font-size="12.5">adresses de pairs uniquement</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer" aria-label="Miroirs de confiance: ouvrir le guide" data-node="mirrors">
+            <rect x="348" y="268.2" width="264" height="60.0" rx="4"/>
+            <text class="d02-map__title" x="360" y="294.5" font-size="15" font-weight="600">Miroirs de confiance</text>
+            <text class="d02-map__code" x="360" y="311.1" font-size="11.5" font-family="JetBrains Mono, ui-monospace, monospace">-matmulvalidation=trusted</text>
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer" aria-label="Signataires d&#39;attestations: ouvrir le guide" data-node="signers">
+            <rect x="698" y="265.8" width="246" height="65.0" rx="4"/>
+            <text class="d02-map__title" x="710" y="292.0" font-size="15" font-weight="600">Signataires d&#39;attestations</text>
+            
+            <circle class="d02-map__badge" cx="719" cy="310.0" r="9"/><text class="d02-map__badge-text" x="719" y="310.0" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">5</text>
+            <text class="d02-map__label" x="734" y="314.4" font-size="12.5">attestations signées</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Éditeurs de snapshots: ouvrir le guide" data-node="snapshots">
+            <rect x="16" y="352.8" width="246" height="65.0" rx="4"/>
+            <text class="d02-map__title" x="28" y="379.0" font-size="15" font-weight="600">Éditeurs de snapshots</text>
+            
+            <circle class="d02-map__badge" cx="37" cy="397.0" r="9"/><text class="d02-map__badge-text" x="37" y="397.0" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">6</text>
+            <text class="d02-map__label" x="52" y="401.4" font-size="12.5">un point de départ signé</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Nœuds d&#39;archive: ouvrir le guide" data-node="archive">
+            <rect x="348" y="450.4" width="264" height="60.0" rx="4"/>
+            <text class="d02-map__title" x="360" y="476.6" font-size="15" font-weight="600">Nœuds d&#39;archive</text>
+            <text class="d02-map__code" x="360" y="493.2" font-size="11.5" font-family="JetBrains Mono, ui-monospace, monospace">prune=0</text>
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://network.btx-monitoring.com/" rel="noopener noreferrer" aria-label="Page d&#39;état: ouvrir le guide" data-node="status">
+            <rect x="698" y="439.8" width="246" height="81.2" rx="4"/>
+            <text class="d02-map__title" x="710" y="466.0" font-size="15" font-weight="600">Page d&#39;état</text>
+            
+            <circle class="d02-map__badge" cx="719" cy="484.0" r="9"/><text class="d02-map__badge-text" x="719" y="484.0" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">7</text>
+            <text class="d02-map__label" x="734" y="488.4" font-size="12.5">données de chaîne d&#39;un nœud</text><text class="d02-map__label" x="734" y="504.6" font-size="12.5">d&#39;archive</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--build" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer" aria-label="Versions: ouvrir le guide" data-node="releases">
+            <rect x="322" y="578.0" width="316" height="65.0" rx="4"/>
+            <text class="d02-map__title" x="334" y="604.2" font-size="15" font-weight="600">Versions</text>
+            
+            <circle class="d02-map__badge" cx="343" cy="622.2" r="9"/><text class="d02-map__badge-text" x="343" y="622.2" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">8</text>
+            <text class="d02-map__label" x="358" y="626.6" font-size="12.5">archives des versions</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--build" href="#role-guix" aria-label="Recompilateurs Guix: aller à sa carte" data-node="guix">
+            <rect x="16" y="578.0" width="246" height="65.0" rx="4"/>
+            <text class="d02-map__title" x="28" y="604.2" font-size="15" font-weight="600">Recompilateurs Guix</text>
+            
+            <circle class="d02-map__badge" cx="37" cy="622.2" r="9"/><text class="d02-map__badge-text" x="37" y="622.2" font-size="11.700000000000001" text-anchor="middle" dominant-baseline="central">9</text>
+            <text class="d02-map__label" x="52" y="626.6" font-size="12.5">code étiqueté à recompiler</text>
+          </a>
+          
+        </svg>
+
+<svg class="d02-map__svg d02-map__svg--narrow" viewBox="0 0 360 788.1" role="group" aria-labelledby="map-narrow-title map-narrow-desc" font-family="Inter, system-ui, sans-serif">
+          <title id="map-narrow-title">Carte de l&#39;infrastructure BTX</title>
+          <desc id="map-narrow-desc">Des cases pour les rôles, des flèches pour ce qu&#39;ils s&#39;envoient. Les mêmes liaisons sont décrites en mots sous la carte.</desc>
+          <rect class="d02-map__frame" x="4" y="8.0" width="154" height="639.9" rx="4"/>
+          <text class="d02-map__frame-label" x="16" y="28.0" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" aria-hidden="true">Réseau pair-à-pair</text><text class="d02-map__frame-label" x="16" y="43.6" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" aria-hidden="true">BTX</text>
+          <g class="d02-map__arrows" aria-hidden="true">
+            
+            <g class="d02-map__arrow" data-edge="1">
+              <line x1="194" y1="92.0" x2="149" y2="92.0"/>
+              <polygon class="d02-map__head" points="149,92.0 156.0,88.0 156.0,96.0"/><polygon class="d02-map__head" points="194,92.0 187.0,96.0 187.0,88.0"/>
+              <circle class="d02-map__badge" cx="171.5" cy="92.0" r="8.5"/><text class="d02-map__badge-text" x="171.5" y="92.0" font-size="11.05" text-anchor="middle" dominant-baseline="central">1</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="2">
+              <line x1="30.5" y1="109.7" x2="30.5" y2="373.4"/><line x1="30.5" y1="426.4" x2="30.5" y2="585.8"/>
+              <polygon class="d02-map__head" points="30.5,373.4 26.5,366.4 34.5,366.4"/><polygon class="d02-map__head" points="30.5,109.7 34.5,116.7 26.5,116.7"/><polygon class="d02-map__head" points="30.5,585.8 26.5,578.8 34.5,578.8"/><polygon class="d02-map__head" points="30.5,426.4 34.5,433.4 26.5,433.4"/>
+              <circle class="d02-map__badge" cx="30.5" cy="241.5" r="8.5"/><text class="d02-map__badge-text" x="30.5" y="241.5" font-size="11.05" text-anchor="middle" dominant-baseline="central">2</text><circle class="d02-map__badge" cx="30.5" cy="506.1" r="8.5"/><text class="d02-map__badge-text" x="30.5" y="506.1" font-size="11.05" text-anchor="middle" dominant-baseline="central">2</text>
+              <text class="d02-map__label" x="47.0" y="237.9" font-size="12">blocs et</text><text class="d02-map__label" x="47.0" y="253.5" font-size="12">transactions</text>
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="3">
+              <line x1="194" y1="188.5" x2="158" y2="188.5"/>
+              <polygon class="d02-map__head" points="158,188.5 165.0,184.5 165.0,192.5"/><polygon class="d02-map__head" points="194,188.5 187.0,192.5 187.0,184.5"/>
+              <circle class="d02-map__badge" cx="176.0" cy="188.5" r="8.5"/><text class="d02-map__badge-text" x="176.0" y="188.5" font-size="11.05" text-anchor="middle" dominant-baseline="central">3</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="4">
+              <line x1="194" y1="293.7" x2="158" y2="293.7"/>
+              <polygon class="d02-map__head" points="158,293.7 165.0,289.7 165.0,297.7"/>
+              <circle class="d02-map__badge" cx="176.0" cy="293.7" r="8.5"/><text class="d02-map__badge-text" x="176.0" y="293.7" font-size="11.05" text-anchor="middle" dominant-baseline="central">4</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="5">
+              <line x1="194" y1="399.9" x2="149" y2="399.9"/>
+              <polygon class="d02-map__head" points="149,399.9 156.0,395.9 156.0,403.9"/>
+              <circle class="d02-map__badge" cx="171.5" cy="399.9" r="8.5"/><text class="d02-map__badge-text" x="171.5" y="399.9" font-size="11.05" text-anchor="middle" dominant-baseline="central">5</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="6">
+              <line x1="194" y1="506.1" x2="158" y2="506.1"/>
+              <polygon class="d02-map__head" points="158,506.1 165.0,502.1 165.0,510.1"/>
+              <circle class="d02-map__badge" cx="176.0" cy="506.1" r="8.5"/><text class="d02-map__badge-text" x="176.0" y="506.1" font-size="11.05" text-anchor="middle" dominant-baseline="central">6</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="7">
+              <line x1="149" y1="603.6" x2="194" y2="603.6"/>
+              <polygon class="d02-map__head" points="194,603.6 187.0,607.6 187.0,599.6"/>
+              <circle class="d02-map__badge" cx="171.5" cy="603.6" r="8.5"/><text class="d02-map__badge-text" x="171.5" y="603.6" font-size="11.05" text-anchor="middle" dominant-baseline="central">7</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="8">
+              <line x1="81.0" y1="698.7" x2="81.0" y2="647.9"/>
+              <polygon class="d02-map__head" points="81.0,647.9 85.0,654.9 77.0,654.9"/>
+              <circle class="d02-map__badge" cx="81.0" cy="673.3" r="8.5"/><text class="d02-map__badge-text" x="81.0" y="673.3" font-size="11.05" text-anchor="middle" dominant-baseline="central">8</text>
+              
+            </g>
+            
+            <g class="d02-map__arrow" data-edge="9">
+              <line x1="158" y1="735.0" x2="194" y2="735.0"/>
+              <polygon class="d02-map__head" points="194,735.0 187.0,739.0 187.0,731.0"/>
+              <circle class="d02-map__badge" cx="176.0" cy="735.0" r="8.5"/><text class="d02-map__badge-text" x="176.0" y="735.0" font-size="11.05" text-anchor="middle" dominant-baseline="central">9</text>
+              
+            </g>
+            
+          </g>
+          
+          <a class="d02-map__node d02-map__node--edge" href="/fr/links/#cat-pools" aria-label="Mineurs et pools: ouvrir le guide" data-node="miners">
+            <rect x="194" y="55.6" width="162" height="72.7" rx="4"/>
+            <text class="d02-map__title" x="203" y="77.9" font-size="14" font-weight="600">Mineurs et pools</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="95.3" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="95.3" font-size="11.05" text-anchor="middle" dominant-baseline="central">1</text>
+            <text class="d02-map__label" x="226.0" y="99.5" font-size="12">modèles à l&#39;aller,</text><text class="d02-map__label" x="226.0" y="115.1" font-size="12">blocs au retour</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="/fr/infra/#before-installing" aria-label="Nœuds complets: ouvrir le guide" data-node="fullnodes">
+            <rect x="13" y="74.2" width="136" height="35.5" rx="4"/>
+            <text class="d02-map__title" x="22" y="96.5" font-size="14" font-weight="600">Nœuds complets</text>
+            
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/swapnet/OPERATIONS.md" rel="noopener noreferrer" aria-label="Pairs SwapNet: ouvrir le guide" data-node="swapnet">
+            <rect x="194" y="144.3" width="162" height="88.3" rx="4"/>
+            <text class="d02-map__title" x="203" y="166.6" font-size="14" font-weight="600">Pairs SwapNet</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="184.0" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="184.0" font-size="11.05" text-anchor="middle" dominant-baseline="central">3</text>
+            <text class="d02-map__label" x="226.0" y="188.2" font-size="12">offres d&#39;échange</text><text class="d02-map__label" x="226.0" y="203.8" font-size="12">par les mêmes liens</text><text class="d02-map__label" x="226.0" y="219.4" font-size="12">entre pairs</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Relais de découverte: ouvrir le guide" data-node="relays">
+            <rect x="194" y="248.6" width="162" height="90.2" rx="4"/>
+            <text class="d02-map__title" x="203" y="270.9" font-size="14" font-weight="600">Relais de</text><text class="d02-map__title" x="203" y="288.4" font-size="14" font-weight="600">découverte</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="305.8" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="305.8" font-size="11.05" text-anchor="middle" dominant-baseline="central">4</text>
+            <text class="d02-map__label" x="226.0" y="310.0" font-size="12">adresses de pairs</text><text class="d02-map__label" x="226.0" y="325.6" font-size="12">uniquement</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer" aria-label="Miroirs de confiance: ouvrir le guide" data-node="mirrors">
+            <rect x="13" y="373.4" width="136" height="53.0" rx="4"/>
+            <text class="d02-map__title" x="22" y="395.7" font-size="14" font-weight="600">Miroirs de</text><text class="d02-map__title" x="22" y="413.2" font-size="14" font-weight="600">confiance</text>
+            
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer" aria-label="Signataires d&#39;attestations: ouvrir le guide" data-node="signers">
+            <rect x="194" y="354.8" width="162" height="90.2" rx="4"/>
+            <text class="d02-map__title" x="203" y="377.1" font-size="14" font-weight="600">Signataires</text><text class="d02-map__title" x="203" y="394.6" font-size="14" font-weight="600">d&#39;attestations</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="412.0" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="412.0" font-size="11.05" text-anchor="middle" dominant-baseline="central">5</text>
+            <text class="d02-map__label" x="226.0" y="416.2" font-size="12">attestations</text><text class="d02-map__label" x="226.0" y="431.8" font-size="12">signées</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Éditeurs de snapshots: ouvrir le guide" data-node="snapshots">
+            <rect x="194" y="461.0" width="162" height="90.2" rx="4"/>
+            <text class="d02-map__title" x="203" y="483.3" font-size="14" font-weight="600">Éditeurs de</text><text class="d02-map__title" x="203" y="500.8" font-size="14" font-weight="600">snapshots</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="518.2" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="518.2" font-size="11.05" text-anchor="middle" dominant-baseline="central">6</text>
+            <text class="d02-map__label" x="226.0" y="522.4" font-size="12">un point de départ</text><text class="d02-map__label" x="226.0" y="538.0" font-size="12">signé</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--chain" href="https://github.com/btxchain/btx/blob/main/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer" aria-label="Nœuds d&#39;archive: ouvrir le guide" data-node="archive">
+            <rect x="13" y="585.8" width="136" height="35.5" rx="4"/>
+            <text class="d02-map__title" x="22" y="608.1" font-size="14" font-weight="600">Nœuds d&#39;archive</text>
+            
+            
+            
+          </a>
+          
+          <a class="d02-map__node d02-map__node--edge" href="https://network.btx-monitoring.com/" rel="noopener noreferrer" aria-label="Page d&#39;état: ouvrir le guide" data-node="status">
+            <rect x="194" y="567.2" width="162" height="72.7" rx="4"/>
+            <text class="d02-map__title" x="203" y="589.5" font-size="14" font-weight="600">Page d&#39;état</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="606.9" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="606.9" font-size="11.05" text-anchor="middle" dominant-baseline="central">7</text>
+            <text class="d02-map__label" x="226.0" y="611.1" font-size="12">données de chaîne</text><text class="d02-map__label" x="226.0" y="626.7" font-size="12">d&#39;un nœud d&#39;archive</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--build" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer" aria-label="Versions: ouvrir le guide" data-node="releases">
+            <rect x="4" y="698.7" width="154" height="72.7" rx="4"/>
+            <text class="d02-map__title" x="13" y="721.0" font-size="14" font-weight="600">Versions</text>
+            
+            <circle class="d02-map__badge" cx="21.5" cy="738.4" r="8.5"/><text class="d02-map__badge-text" x="21.5" y="738.4" font-size="11.05" text-anchor="middle" dominant-baseline="central">8</text>
+            <text class="d02-map__label" x="36.0" y="742.6" font-size="12">archives des</text><text class="d02-map__label" x="36.0" y="758.2" font-size="12">versions</text>
+          </a>
+          
+          <a class="d02-map__node d02-map__node--build" href="#role-guix" aria-label="Recompilateurs Guix: aller à sa carte" data-node="guix">
+            <rect x="194" y="689.9" width="162" height="90.2" rx="4"/>
+            <text class="d02-map__title" x="203" y="712.2" font-size="14" font-weight="600">Recompilateurs</text><text class="d02-map__title" x="203" y="729.7" font-size="14" font-weight="600">Guix</text>
+            
+            <circle class="d02-map__badge" cx="211.5" cy="747.1" r="8.5"/><text class="d02-map__badge-text" x="211.5" y="747.1" font-size="11.05" text-anchor="middle" dominant-baseline="central">9</text>
+            <text class="d02-map__label" x="226.0" y="751.3" font-size="12">code étiqueté à</text><text class="d02-map__label" x="226.0" y="766.9" font-size="12">recompiler</text>
+          </a>
+          
+        </svg>
+
+          <figcaption class="d02-meta">Vérifié le 15 nov. 2026 sur le logiciel du nœud en v0.34.16 (074dac16) et sur la branche release-0.34.17 (8e7045b9).</figcaption>
+        </figure>
+        <details class="d02-fold">
+          <summary class="d02-fold__sum"><span class="d02-fold__t" id="map-list-title">Les liaisons en mots</span><span class="d02-fold__m">9</span><span class="d02-chev" aria-hidden="true"></span></summary>
+          <div class="d02-fold__body">
+            <ol class="d02-edges" aria-labelledby="map-list-title">
+              <li id="edge-1">
+                <p><strong>Mineurs et pools ⇄ Nœuds complets</strong></p>
+                <p>Un nœud complet distribue des modèles de bloc ; mineurs et pools renvoient les blocs résolus (getblocktemplate, puis une tâche stratum, puis submitblock).</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-miner-pool-readiness.md" rel="noopener noreferrer"><code>doc/btx-miner-pool-readiness.md:4-5</code></a></p>
+              </li>
+              <li id="edge-2">
+                <p><strong>Nœuds complets ⇄ Miroirs de confiance ⇄ Nœuds d&#39;archive</strong></p>
+                <p>Blocs et transactions circulent entre pairs. Un nœud qui garde chaque bloc sert toute la chaîne ; un miroir de confiance vérifie toujours lui-même le contenu des blocs, les transactions, les scripts et l&#39;état, et pour le travail MatMul il s&#39;appuie sur ses signataires.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/protocol.h" rel="noopener noreferrer"><code>src/protocol.h:504-506</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer"><code>doc/btx-matmul-trusted-rpc-mirrors.md:22-32</code></a></p>
+              </li>
+              <li id="edge-3">
+                <p><strong>Pairs SwapNet ⇄ Réseau pair-à-pair BTX</strong></p>
+                <p>Un nœud démarré avec -swapnet=1 trouve d&#39;autres nœuds SwapNet par les connexions entre pairs qu&#39;il a déjà : pas de nouveau port, pas de liste de seeds, pas de service hébergé. SwapNet est désactivé par défaut.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/swapnet/OPERATIONS.md" rel="noopener noreferrer"><code>doc/swapnet/OPERATIONS.md:5</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/swapnet/node.cpp" rel="noopener noreferrer"><code>src/swapnet/node.cpp:96</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/protocol.h" rel="noopener noreferrer"><code>src/protocol.h:61-68</code></a></p>
+              </li>
+              <li id="edge-4">
+                <p><strong>Relais de découverte → Réseau pair-à-pair BTX</strong></p>
+                <p>Un relais de découverte (-matmulvalidation=relay) est le mode prévu pour les seeds DNS publics et les hôtes addnode. Il ne distribue que des adresses de pairs : il ne sert aucun bloc, ne fait pas autorité sur la chaîne et ne demande ni ne sert jamais de signatures.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/init.cpp" rel="noopener noreferrer"><code>src/init.cpp:651</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/init.cpp" rel="noopener noreferrer"><code>src/init.cpp:2134-2136</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-public-node-bootstrap.md" rel="noopener noreferrer"><code>doc/btx-public-node-bootstrap.md:60-62</code></a></p>
+              </li>
+              <li id="edge-5">
+                <p><strong>Signataires d&#39;attestations → Miroirs de confiance</strong></p>
+                <p>Un signataire signe chaque bloc dont il a rejoué le travail MatMul (messages getmmattest et mmattest). Sur le mainnet, par défaut, un miroir de confiance n&#39;accepte ce travail qu&#39;avec les signatures d&#39;au moins deux clés qu&#39;il a épinglées ; tout pair peut les relayer. Un nœud qui vérifie lui-même les blocs ne les met jamais à la place de sa propre vérification.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/protocol.h" rel="noopener noreferrer"><code>src/protocol.h:320-327</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer"><code>doc/btx-matmul-trusted-rpc-mirrors.md:34-38</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer"><code>doc/btx-matmul-trusted-rpc-mirrors.md:94-95</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-matmul-trusted-rpc-mirrors.md" rel="noopener noreferrer"><code>doc/btx-matmul-trusted-rpc-mirrors.md:131-134</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer"><code>doc/btx-matmul-v4.7-gpu-operator-runbook.md:121-125</code></a></p>
+              </li>
+              <li id="edge-6">
+                <p><strong>Éditeurs de snapshots → Réseau pair-à-pair BTX</strong></p>
+                <p>Un snapshot épargne à un nouveau nœud l&#39;essentiel de la synchronisation : une copie signée des données d&#39;un nœud, ou un snapshot UTXO à une hauteur compilée dans btxd (loadtxoutset). Vérifiez son SHA-256 et sa signature avant de le charger. Un nœud qui détient un snapshot UTXO attesté peut aussi le proposer à ses pairs sur le réseau P2P.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-mining-node-snapshot-runbook.md" rel="noopener noreferrer"><code>doc/btx-mining-node-snapshot-runbook.md:76-95</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/contrib/devtools/README.md" rel="noopener noreferrer"><code>contrib/devtools/README.md:179-182</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/protocol.h" rel="noopener noreferrer"><code>src/protocol.h:564-567</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/src/init.cpp" rel="noopener noreferrer"><code>src/init.cpp:765</code></a></p>
+              </li>
+              <li id="edge-7">
+                <p><strong>Nœuds d&#39;archive → Page d&#39;état</strong></p>
+                <p>La page d&#39;état mesure l&#39;offre, la hauteur de la chaîne et les chiffres du réseau à partir d&#39;un nœud d&#39;archive.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/BTX-Community/btx-community/blob/main/README.md" rel="noopener noreferrer"><code>btx-community/README.md:50</code></a></p>
+              </li>
+              <li id="edge-8">
+                <p><strong>Versions → Réseau pair-à-pair BTX</strong></p>
+                <p>Les archives des versions sont publiées sur la page des releases de btxchain/btx. Pour v0.34.16 il y en a deux, toutes deux pour Linux x86_64 (l&#39;une compilée avec CUDA 13), et un fichier SHA256SUMS ; sur les autres plateformes, le nœud se compile depuis les sources.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/btx-github-release-automation.md" rel="noopener noreferrer"><code>doc/btx-github-release-automation.md:25-26</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/releases/tag/v0.34.16" rel="noopener noreferrer"><code>release v0.34.16</code></a></p>
+              </li>
+              <li id="edge-9">
+                <p><strong>Versions → Recompilateurs Guix</strong></p>
+                <p>Un recompilateur compile avec contrib/guix le code étiqueté d&#39;une version, atteste le résultat et vérifie les attestations des autres. Selon les notes de v0.34.16, ses binaires Linux exigent glibc 2.38 ou plus et ces scripts compilent contre glibc 2.31 : leurs hachages ne peuvent donc pas encore correspondre à une recompilation.</p>
+                <p class="d02-src"><span class="d02-muted">Source</span> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/contrib/guix/README.md" rel="noopener noreferrer"><code>contrib/guix/README.md:179-199</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/contrib/guix/manifest.scm" rel="noopener noreferrer"><code>contrib/guix/manifest.scm:123</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/blob/v0.34.16/doc/release-notes-0.34.16.md" rel="noopener noreferrer"><code>doc/release-notes-0.34.16.md:32-33</code></a> <a class="d02-cite" href="https://github.com/btxchain/btx/releases/tag/v0.34.16" rel="noopener noreferrer"><code>release v0.34.16</code></a></p>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <div class="d02-step d02-step--report">
+        <p class="d02-step__h d02-step__h--mark" aria-hidden="true"><span class="d02-step__n">06</span></p>
+<aside class="warnbox" role="note" id="report" aria-labelledby="report-title">
+    <svg class="warnbox__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2 1 21h22L12 2Zm0 6 6.5 11h-13L12 8Zm-1 3v4h2v-4h-2Zm0 5v2h2v-2h-2Z" fill="currentColor"/></svg>
+    <div class="warnbox__body">
+      <h2 class="warnbox__title" id="report-title">Vous avez trouvé un plantage ou un problème de sécurité ?</h2>
+      <p>Signalez-le en privé via le signalement privé de vulnérabilités de GitHub sur btxchain/btx, comme le demande sa politique de sécurité. Ne publiez jamais un plantage, un rapport de sanitizer ou une entrée qui fait planter dans une issue, une pull request ou un chat publics : cela peut montrer à un attaquant comment faire planter des nœuds en service. Le SECURITY.md de btxchain/btx indique deux voies privées : le signalement privé de vulnérabilités de GitHub et un e-mail à team@btx.dev (demandez la clé de divulgation actuelle avant d&#39;envoyer des éléments sensibles).</p>
+      <p class="warnbox__links">
+        <a href="https://github.com/btxchain/btx/security/advisories/new" rel="noopener noreferrer">Signaler une vulnérabilité en privé ↗</a>
+        <a href="https://github.com/btxchain/btx/blob/main/SECURITY.md" rel="noopener noreferrer">La politique de sécurité (SECURITY.md) ↗</a>
+      </p>
+    </div>
+  </aside>
+      </div>
+
+
+      <nav class="d02-next" aria-label="Et ensuite">
+        <a class="d02-next__card" href="/fr/network/">
+          <span class="d02-next__k">suite · L&#39;état du réseau</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/fr/projects/#projects">Projets de la communauté <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">Obsolète ou faux ? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Proposer une modification sur GitHub ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="Toutes les pages">
+        <a href="/fr/">Commencer ici</a>
+        <a href="/fr/infra/">Participer</a>
+        <a href="/fr/network/">Réseau</a>
+        <a href="/fr/links/">Annuaire</a>
+        <a href="/fr/dev/">Développer</a>
+        <a href="/fr/learn/">Comprendre BTX</a>
+        <a href="/fr/projects/">Projets</a>
+      </nav>
+      <p class="d02-foot__t">Projet communautaire indépendant. Les liens mènent vers des tiers ; nous ne sommes pas responsables de leur contenu. Rien ici n&#39;est un conseil financier.</p>
+      <p class="d02-foot__t d02-foot__arrows">→ mène à une page de ce site · ↗ ouvre un autre site</p>
+      <p class="d02-foot__t">Cette page a été traduite de l&#39;anglais avec l&#39;aide de l&#39;IA. <a href="https://github.com/BTX-Community/btx-community/blob/main/site/content/translations/fr.yaml" rel="noopener noreferrer">Corriger la traduction ↗</a></p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Code source ↗</a> · <span class="d02-mono">c6193e87cc6d</span></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Der Live-Zustand des BTX-Netzes, etwa Blockhöhe und nächstes Halving, und die Entwicklung der Node-Software auf GitHub.">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>Netz und Entwicklung · BTX Community</title>
+  <link rel="alternate" hreflang="en" href="/network/">
+  <link rel="alternate" hreflang="de" href="/de/network/">
+  <link rel="alternate" hreflang="es" href="/es/network/">
+  <link rel="alternate" hreflang="fr" href="/fr/network/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/network/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">Zum Inhalt springen</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/de/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, Startseite</span>
+      </a>
+      <nav class="d02-nav" aria-label="Seiten">
+        <a class="d02-nav__a" href="/de/">Hier anfangen</a>
+        <a class="d02-nav__a" href="/de/infra/">Mitmachen</a>
+        <a class="d02-nav__a" href="/de/network/" aria-current="page">Netz</a>
+        <a class="d02-nav__a" href="/de/links/">Verzeichnis</a>
+        <a class="d02-nav__a" href="/de/dev/">Entwickeln</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/de/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="de">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="Alles normal" data-label-degraded="Eingeschränkt" data-label-incident="Störung">Keine Daten</span><span class="d02-pill__h"><span class="d02-sr">, Blockhöhe </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/de/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">Suche</span><span class="d02-sr"> im Verzeichnis</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="Sprache: Deutsch"><span aria-hidden="true">DE</span></summary>
+          <nav class="d02-lang__list" aria-label="Sprache">
+            <a class="d02-lang__a" href="/network/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/network/" hreflang="de" lang="de" aria-current="true"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/network/" hreflang="es" lang="es"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/network/" hreflang="fr" lang="fr"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/network/" hreflang="zh-Hans" lang="zh-Hans"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="Zum hellen Design wechseln" data-to-dark="Zum dunklen Design wechseln" aria-label="Zum hellen Design wechseln" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">Menü</span></summary>
+          <nav class="d02-sheet" aria-label="Seiten">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/de/"><span class="d02-sheet__n" aria-hidden="true">01</span>Hier anfangen</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/de/">Überblick</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/de/learn/">BTX verstehen</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/de/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>Mitmachen</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/de/network/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">03</span>Netz</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/de/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>Verzeichnis</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/de/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>Entwickeln</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/de/dev/">Hier anfangen</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/de/dev/work/">Laufende Arbeit</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/de/projects/">Projekte</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="Auf dieser Seite" data-rail>
+      <p class="d02-rail__k">Auf dieser Seite</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#live"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">Das Netz gerade</span></a></li>
+        <li><a class="d02-rail__a" href="#numbers"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">BTX in Zahlen</span></a></li>
+        <li><a class="d02-rail__a" href="#dev-activity"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">Entwicklung der Node-Software</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// netz / das netz gerade</p>
+        <h1 class="d02-h1">Netz und Entwicklung</h1>
+        <p class="d02-lead">Der Live-Zustand des Netzes aus der öffentlichen Status-API und die Entwicklung der Node-Software, gemessen auf GitHub.</p>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">Auf dieser Seite <span class="d02-otp__c">3</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#live"><span class="d02-rail__n" aria-hidden="true">01</span>Das Netz gerade</a></li>
+          <li><a class="d02-otp__a" href="#numbers"><span class="d02-rail__n" aria-hidden="true">02</span>BTX in Zahlen</a></li>
+          <li><a class="d02-otp__a" href="#dev-activity"><span class="d02-rail__n" aria-hidden="true">03</span>Entwicklung der Node-Software</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step d02-panel d02-net" id="live" aria-labelledby="live-title" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="de"
+               data-level-green="OK" data-level-yellow="Warnung"
+               data-level-red="Kritisch" data-level-unknown="Unbekannt">
+        <div class="d02-panel__head">
+          <h2 class="d02-step__h" id="live-title"><span class="d02-step__n" aria-hidden="true">01</span>Das Netz gerade</h2>
+          <a class="d02-panel__link" href="https://network.btx-monitoring.com/de/" rel="noopener noreferrer">Ganze Statusseite ↗</a>
+        </div>
+        <p class="d02-note d02-note--warn" role="alert" data-live="stale" hidden><span class="d02-note__k">Hinweis</span><span class="d02-note__b">Die Daten sind veraltet; die Werte können falsch sein.</span></p>
+        <div class="d02-net__fork" data-live="fork" data-template="{name}: Block {height}, noch {remaining} Blöcke (etwa {time})" hidden>
+          <h3 class="d02-h3">Netz-Upgrade steht an</h3>
+          <p>Ab dem Block unten ändern sich die Regeln. Jeder Node und Miner braucht bis dahin ein Release, das die Änderung kennt, sonst folgt er dem Netz nicht mehr.</p>
+          <ul class="d02-list" data-live="fork-rows"></ul>
+          <a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">Releases und Release-Notes ↗</a>
+        </div>
+        <p class="d02-net__state"><span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="Alles normal" data-label-degraded="Eingeschränkt" data-label-incident="Störung">Keine Daten</span></p>
+        <ul class="d02-verdicts">
+          <li class="d02-verdict c-verdict--unknown" data-verdict="stable"><span class="d02-dot" aria-hidden="true"></span>Stabil: <span data-verdict-label>Unbekannt</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="performant"><span class="d02-dot" aria-hidden="true"></span>Performant: <span data-verdict-label>Unbekannt</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="secure"><span class="d02-dot" aria-hidden="true"></span>Sicher: <span data-verdict-label>Unbekannt</span></li>
+        </ul>
+        <dl class="d02-figs">
+          <div class="d02-fig"><dt>Blockhöhe</dt><dd class="d02-fig__v" data-live="height">Keine Daten</dd></div>
+          <div class="d02-fig"><dt>Neueste Node-Version</dt><dd class="d02-fig__v" data-live="release">Keine Daten</dd></div>
+          <div class="d02-fig"><dt>Nodes damit</dt><dd class="d02-fig__v" data-live="on-release" data-template="{count} von {total} Nodes">Keine Daten</dd></div>
+          <div class="d02-fig"><dt>Mittlere Blockzeit (24 h)</dt><dd class="d02-fig__v" data-live="interval">Keine Daten</dd></div>
+          <div class="d02-fig"><dt>Aktive Signer</dt><dd class="d02-fig__v" data-live="signers">Keine Daten</dd></div>
+        </dl>
+
+        <div class="d02-net__numbers" id="numbers">
+          <h3 class="d02-step__h d02-step__h--sub" id="numbers-title"><span class="d02-step__n" aria-hidden="true">02</span>BTX in Zahlen</h3>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>Bisher gemint</dt><dd class="d02-fig__v" data-live="supply">Keine Daten</dd><dd class="d02-fig__sub" data-live="supply-share" data-template="{pct} % von 21 Millionen"></dd></div>
+            <div class="d02-fig"><dt>Blockbelohnung</dt><dd class="d02-fig__v" data-live="reward">Keine Daten</dd></div>
+            <div class="d02-fig"><dt>Nächstes Halving</dt><dd class="d02-fig__v" data-live="halving" data-template="{count} Blöcke">Keine Daten</dd><dd class="d02-fig__sub" data-live="halving-time" data-template="etwa {time}"></dd></div>
+            <div class="d02-fig"><dt>Transaktionen (24 h)</dt><dd class="d02-fig__v" data-live="tx">Keine Daten</dd></div>
+            <div class="d02-fig"><dt>Größe der Kette</dt><dd class="d02-fig__v" data-live="size">Keine Daten</dd></div>
+          </dl>
+        </div>
+        <p class="d02-meta" data-live="updated" data-template="Daten von {time}">Live-Daten werden geladen …</p>
+        <p class="d02-src"><a href="https://explorer.btxbyronbay.com/observatory" rel="noopener noreferrer">Live-Ansicht und Node-Karte des Archive-Nodes von Byron Bay ↗</a></p>
+      </section>
+      <div class="d02-step" id="dev-activity">
+        <h2 class="d02-step__h" id="dev-activity-title"><span class="d02-step__n" aria-hidden="true">03</span>Entwicklung der Node-Software</h2>
+        <p class="d02-prose">Commits und Pull Requests in btxchain/btx, der Referenz-Implementierung des BTX-Nodes. GitHub öffnet das Repository auf main, dem Standard-Branch; die anderen Zeilen sind die Branches mit den jüngsten Commits. main enthält das letzte volle Release; die laufende Arbeit passiert auf den Release- und Review-Branches.</p>
+        <section class="d02-panel" aria-label="Entwicklung der Node-Software" id="development" hidden
+          data-api="https://network.btx-monitoring.com/api/v1/development.json" data-repo="btxchain/btx" data-lang="de"
+          data-default="Standard-Branch" data-today="heute"
+          data-day="vor 1 Tag" data-days="vor {count} Tagen">
+          <p class="d02-note d02-note--warn" role="alert" data-dev="stale" hidden><span class="d02-note__k">Hinweis</span><span class="d02-note__b">Diese Messung ist älter als drei Stunden; die Zahlen können veraltet sein.</span></p>
+          <div class="d02-branches" role="table" aria-label="Entwicklung der Node-Software">
+            <div class="c-branch c-branch--head" role="row">
+              <span role="columnheader">Branch</span>
+              <span role="columnheader">Letzter Commit</span>
+              <span role="columnheader">Commits, 30 Tage</span>
+            </div>
+            <div role="rowgroup" data-dev="branches"></div>
+          </div>
+          <p class="d02-meta">Commits werden je Branch nach Commit-Datum gezählt, höchstens 100 pro Branch (angezeigt als 100+). Ein Commit, der auf mehreren Branches liegt, zählt bei jedem davon.</p>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>Aktualisierte Pull Requests, 7 Tage</dt><dd class="d02-fig__v" data-dev="pulls">Keine Daten</dd></div>
+            <div class="d02-fig"><dt>Letztes Release</dt><dd class="d02-fig__v" data-dev="release">Keine Daten</dd><dd class="d02-fig__sub" data-dev="release-date"></dd></div>
+            <div class="d02-fig" data-dev="prerelease-tile" hidden><dt>Neueres Pre-Release</dt><dd class="d02-fig__v" data-dev="prerelease">Keine Daten</dd><dd class="d02-fig__sub" data-dev="prerelease-date"></dd></div>
+          </dl>
+          <p class="d02-meta" data-dev="measured" data-template="Bei GitHub gemessen am {time}, stündlich."></p>
+        </section>
+        <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">btxchain/btx auf GitHub ↗</a></p>
+      </div>
+
+      <nav class="d02-next" aria-label="Wie geht es weiter">
+        <a class="d02-next__card" href="/de/infra/">
+          <span class="d02-next__k">weiter · Einen Node oder andere Infrastruktur betreiben</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/de/dev/work/">Laufende Arbeit der Entwickler <span aria-hidden="true">→</span></a></li>
+          <li><a href="/de/learn/">Was BTX ist <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">Veraltet oder falsch? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Änderung auf GitHub vorschlagen ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="Alle Seiten">
+        <a href="/de/">Hier anfangen</a>
+        <a href="/de/infra/">Mitmachen</a>
+        <a href="/de/network/">Netz</a>
+        <a href="/de/links/">Verzeichnis</a>
+        <a href="/de/dev/">Entwickeln</a>
+        <a href="/de/learn/">BTX verstehen</a>
+        <a href="/de/projects/">Projekte</a>
+      </nav>
+      <p class="d02-foot__t">Unabhängiges Community-Projekt. Links führen zu Dritten; für deren Inhalte sind wir nicht verantwortlich. Nichts hier ist eine Finanzberatung.</p>
+      <p class="d02-foot__t d02-foot__arrows">→ führt zu einer Seite dieser Website · ↗ öffnet eine andere Website</p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Quellcode ↗</a> · <span class="d02-mono">c6193e87cc6d</span></p>
+    </div>
+  </footer>
+</body>
+</html>

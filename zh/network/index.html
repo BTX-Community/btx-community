@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hans" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BTX 网络的实时状态，如区块高度和下次减半，以及在 GitHub 上测量的节点软件开发情况。">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>网络与开发 · BTX 社区</title>
+  <link rel="alternate" hreflang="en" href="/network/">
+  <link rel="alternate" hreflang="de" href="/de/network/">
+  <link rel="alternate" hreflang="es" href="/es/network/">
+  <link rel="alternate" hreflang="fr" href="/fr/network/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/network/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">跳到正文</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/zh/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, 首页</span>
+      </a>
+      <nav class="d02-nav" aria-label="页面">
+        <a class="d02-nav__a" href="/zh/">从这里开始</a>
+        <a class="d02-nav__a" href="/zh/infra/">参与</a>
+        <a class="d02-nav__a" href="/zh/network/" aria-current="page">网络</a>
+        <a class="d02-nav__a" href="/zh/links/">目录</a>
+        <a class="d02-nav__a" href="/zh/dev/">开发</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/zh/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="zh">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">状态: </span><span data-live="overall" data-label-normal="一切正常" data-label-degraded="性能下降" data-label-incident="故障">暂无数据</span><span class="d02-pill__h"><span class="d02-sr">, 区块高度 </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/zh/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">搜索</span><span class="d02-sr"> 目录</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="语言: 中文"><span aria-hidden="true">ZH</span></summary>
+          <nav class="d02-lang__list" aria-label="语言">
+            <a class="d02-lang__a" href="/network/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/network/" hreflang="de" lang="de"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/network/" hreflang="es" lang="es"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/network/" hreflang="fr" lang="fr"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/network/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="切换到浅色主题" data-to-dark="切换到深色主题" aria-label="切换到浅色主题" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">菜单</span></summary>
+          <nav class="d02-sheet" aria-label="页面">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/zh/"><span class="d02-sheet__n" aria-hidden="true">01</span>从这里开始</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/">概览</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/learn/">了解 BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>参与</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/network/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">03</span>网络</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>目录</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>开发</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/dev/">从这里开始</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/dev/work/">进行中的工作</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/projects/">项目</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="本页内容" data-rail>
+      <p class="d02-rail__k">本页内容</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#live"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">网络实时状态</span></a></li>
+        <li><a class="d02-rail__a" href="#numbers"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">BTX 数据</span></a></li>
+        <li><a class="d02-rail__a" href="#dev-activity"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">节点软件的开发</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// 网络 / 网络实时状态</p>
+        <h1 class="d02-h1">网络与开发</h1>
+        <p class="d02-lead">来自公开状态 API 的网络实时状态，以及在 GitHub 上测量的节点软件开发情况。</p>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">本页内容 <span class="d02-otp__c">3</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#live"><span class="d02-rail__n" aria-hidden="true">01</span>网络实时状态</a></li>
+          <li><a class="d02-otp__a" href="#numbers"><span class="d02-rail__n" aria-hidden="true">02</span>BTX 数据</a></li>
+          <li><a class="d02-otp__a" href="#dev-activity"><span class="d02-rail__n" aria-hidden="true">03</span>节点软件的开发</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step d02-panel d02-net" id="live" aria-labelledby="live-title" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="zh"
+               data-level-green="正常" data-level-yellow="警告"
+               data-level-red="严重" data-level-unknown="未知">
+        <div class="d02-panel__head">
+          <h2 class="d02-step__h" id="live-title"><span class="d02-step__n" aria-hidden="true">01</span>网络实时状态</h2>
+          <a class="d02-panel__link" href="https://network.btx-monitoring.com/" rel="noopener noreferrer">完整状态页 ↗</a>
+        </div>
+        <p class="d02-note d02-note--warn" role="alert" data-live="stale" hidden><span class="d02-note__k">备注</span><span class="d02-note__b">数据已过时，数值可能不准确。</span></p>
+        <div class="d02-net__fork" data-live="fork" data-template="{name}：区块 {height}，还剩 {remaining} 个区块（约 {time}）" hidden>
+          <h3 class="d02-h3">网络即将升级</h3>
+          <p>规则将在下方所示区块发生变化。在此之前，每个节点和矿工都需要一个支持此变更的版本，否则将无法继续跟随网络。</p>
+          <ul class="d02-list" data-live="fork-rows"></ul>
+          <a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">版本发布与发布说明 ↗</a>
+        </div>
+        <p class="d02-net__state"><span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">状态: </span><span data-live="overall" data-label-normal="一切正常" data-label-degraded="性能下降" data-label-incident="故障">暂无数据</span></p>
+        <ul class="d02-verdicts">
+          <li class="d02-verdict c-verdict--unknown" data-verdict="stable"><span class="d02-dot" aria-hidden="true"></span>稳定: <span data-verdict-label>未知</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="performant"><span class="d02-dot" aria-hidden="true"></span>性能: <span data-verdict-label>未知</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="secure"><span class="d02-dot" aria-hidden="true"></span>安全: <span data-verdict-label>未知</span></li>
+        </ul>
+        <dl class="d02-figs">
+          <div class="d02-fig"><dt>区块高度</dt><dd class="d02-fig__v" data-live="height">暂无数据</dd></div>
+          <div class="d02-fig"><dt>最新节点版本</dt><dd class="d02-fig__v" data-live="release">暂无数据</dd></div>
+          <div class="d02-fig"><dt>运行该版本的节点</dt><dd class="d02-fig__v" data-live="on-release" data-template="{total} 个节点中的 {count} 个">暂无数据</dd></div>
+          <div class="d02-fig"><dt>平均出块时间（24 小时）</dt><dd class="d02-fig__v" data-live="interval">暂无数据</dd></div>
+          <div class="d02-fig"><dt>活跃签名者</dt><dd class="d02-fig__v" data-live="signers">暂无数据</dd></div>
+        </dl>
+
+        <div class="d02-net__numbers" id="numbers">
+          <h3 class="d02-step__h d02-step__h--sub" id="numbers-title"><span class="d02-step__n" aria-hidden="true">02</span>BTX 数据</h3>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>已挖出</dt><dd class="d02-fig__v" data-live="supply">暂无数据</dd><dd class="d02-fig__sub" data-live="supply-share" data-template="占 2100 万的 {pct} %"></dd></div>
+            <div class="d02-fig"><dt>区块奖励</dt><dd class="d02-fig__v" data-live="reward">暂无数据</dd></div>
+            <div class="d02-fig"><dt>下次减半</dt><dd class="d02-fig__v" data-live="halving" data-template="{count} 个区块">暂无数据</dd><dd class="d02-fig__sub" data-live="halving-time" data-template="约 {time}"></dd></div>
+            <div class="d02-fig"><dt>交易数（24 小时）</dt><dd class="d02-fig__v" data-live="tx">暂无数据</dd></div>
+            <div class="d02-fig"><dt>区块链大小</dt><dd class="d02-fig__v" data-live="size">暂无数据</dd></div>
+          </dl>
+        </div>
+        <p class="d02-meta" data-live="updated" data-template="数据时间 {time}">正在加载实时数据 …</p>
+        <p class="d02-src"><a href="https://explorer.btxbyronbay.com/observatory" rel="noopener noreferrer">Byron Bay 归档节点的实时视图与节点地图 ↗</a></p>
+      </section>
+      <div class="d02-step" id="dev-activity">
+        <h2 class="d02-step__h" id="dev-activity-title"><span class="d02-step__n" aria-hidden="true">03</span>节点软件的开发</h2>
+        <p class="d02-prose">btxchain/btx 中的提交和拉取请求，这是 BTX 节点的参考实现。GitHub 默认打开 main 分支；其余各行是最近有提交的分支。main 保存最近一个正式版本；当前的工作在发布分支和评审分支上进行。</p>
+        <section class="d02-panel" aria-label="节点软件的开发" id="development" hidden
+          data-api="https://network.btx-monitoring.com/api/v1/development.json" data-repo="btxchain/btx" data-lang="zh"
+          data-default="默认分支" data-today="今天"
+          data-day="1 天前" data-days="{count} 天前">
+          <p class="d02-note d02-note--warn" role="alert" data-dev="stale" hidden><span class="d02-note__k">备注</span><span class="d02-note__b">此测量已超过三小时，数据可能已过时。</span></p>
+          <div class="d02-branches" role="table" aria-label="节点软件的开发">
+            <div class="c-branch c-branch--head" role="row">
+              <span role="columnheader">分支</span>
+              <span role="columnheader">最近提交</span>
+              <span role="columnheader">提交数（30 天）</span>
+            </div>
+            <div role="rowgroup" data-dev="branches"></div>
+          </div>
+          <p class="d02-meta">提交按分支和提交日期统计，每个分支最多 100 个（显示为 100+）。同时存在于多个分支的提交在每个分支中都会计入。</p>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>7 天内更新的拉取请求</dt><dd class="d02-fig__v" data-dev="pulls">暂无数据</dd></div>
+            <div class="d02-fig"><dt>最新正式版</dt><dd class="d02-fig__v" data-dev="release">暂无数据</dd><dd class="d02-fig__sub" data-dev="release-date"></dd></div>
+            <div class="d02-fig" data-dev="prerelease-tile" hidden><dt>更新的预发布版</dt><dd class="d02-fig__v" data-dev="prerelease">暂无数据</dd><dd class="d02-fig__sub" data-dev="prerelease-date"></dd></div>
+          </dl>
+          <p class="d02-meta" data-dev="measured" data-template="于 {time} 在 GitHub 测量，每小时一次。"></p>
+        </section>
+        <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">GitHub 上的 btxchain/btx ↗</a></p>
+      </div>
+
+      <nav class="d02-next" aria-label="接下来">
+        <a class="d02-next__card" href="/zh/infra/">
+          <span class="d02-next__k">下一步 · 运行节点或其他基础设施</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/zh/dev/work/">开发者正在进行的工作 <span aria-hidden="true">→</span></a></li>
+          <li><a href="/zh/learn/">BTX 是什么 <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">内容过时或有误？ <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">在 GitHub 上提出修改 ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="所有页面">
+        <a href="/zh/">从这里开始</a>
+        <a href="/zh/infra/">参与</a>
+        <a href="/zh/network/">网络</a>
+        <a href="/zh/links/">目录</a>
+        <a href="/zh/dev/">开发</a>
+        <a href="/zh/learn/">了解 BTX</a>
+        <a href="/zh/projects/">项目</a>
+      </nav>
+      <p class="d02-foot__t">独立的社区项目。链接指向第三方，我们不对其内容负责。本页内容均不构成投资建议。</p>
+      <p class="d02-foot__t d02-foot__arrows">→ 前往本站页面 · ↗ 打开其他网站</p>
+      <p class="d02-foot__t">本页由英文借助 AI 翻译。 <a href="https://github.com/BTX-Community/btx-community/blob/main/site/content/translations/zh.yaml" rel="noopener noreferrer">修正翻译 ↗</a></p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">源代码 ↗</a> · <span class="d02-mono">c6193e87cc6d</span></p>
+    </div>
+  </footer>
+</body>
+</html>
