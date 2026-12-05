@@ -268,12 +268,6 @@ translations:
     Cómo informar en privado de una vulnerabilidad al BTX Development Team. No es para consultas de
     soporte.
 - en: >-
-    Its backup file (.btxwallet) holds the seed in plain text. Keep it offline and never send it to
-    anyone.
-  es: >-
-    Su archivo de copia de seguridad (.btxwallet) contiene la semilla en texto plano. Guárdalo fuera
-    de línea y nunca se lo envíes a nadie.
-- en: >-
     Last change 2026-08-21. The quick start in its README contains a sample payout address and two
     offline pools (minebtx, Byron); replace all three. 1% dev fee in pool mode; it updates itself
     unless started with --no-auto-update. NVIDIA Ampere (RTX 30 series) or newer only.
@@ -362,8 +356,6 @@ translations:
     instalaciones más grandes, el README remite a getblocktemplate con mineros externos.
 - en: Official step-by-step guide to building btxd and btx-cli on Windows 11.
   es: Guía oficial paso a paso para compilar btxd y btx-cli en Windows 11.
-- en: Official website with documentation, the browser wallet and the whitepaper.
-  es: Web oficial con documentación, el monedero de navegador y el whitepaper.
 - en: >-
     On mainnet it needs at least two pinned signers and a threshold of two. Pin only signers that
     are live today.
@@ -595,14 +587,6 @@ translations:
   es: Alturas de atasco conocidas, con su causa y solución.
 - en: Wallets
   es: Monederos
-- en: >-
-    Not audited by us. Only install wallets from the link here, keep your seed offline and never type
-    it into a website.
-  es: >-
-    No auditados por nosotros. Instala monederos solo desde el enlace de aquí, guarda tu semilla fuera
-    de línea y nunca la escribas en una web.
-- en: Official post-quantum wallet in the browser.
-  es: Monedero poscuántico oficial en el navegador.
 - en: Bridges and testnets
   es: Puentes y redes de prueba
 - en: >-
@@ -3145,3 +3129,49 @@ translations:
   es: >-
     Las versiones candidatas (rc) y las que GitHub marca como versión preliminar son para pruebas.
     Un nodo con fondos, que mina o que firma debe estar en la última versión completa.
+- en: >-
+    Coins in the old btx.dev browser wallet?
+  es: >-
+    ¿Monedas en el antiguo monedero de navegador de btx.dev?
+- en: >-
+    They are still on the chain, and your .btxwallet file still controls them. Section 12 of the
+    self-custody guide shows how to move them.
+  es: >-
+    Siguen en la cadena, y tu archivo .btxwallet las sigue controlando. La sección 12 de la guía de
+    autocustodia explica cómo moverlas.
+- en: >-
+    Official website with documentation and the whitepaper. Its browser wallet is discontinued.
+  es: >-
+    Web oficial con documentación y el whitepaper. Su monedero de navegador está descontinuado.
+- en: >-
+    Community guide by Jpp-matata: a savings wallet made and signed on an offline computer with the
+    official node software, with a restore test before any funding.
+  es: >-
+    Guía de la comunidad de Jpp-matata: un monedero de ahorro creado y firmado en un ordenador sin
+    conexión con el software oficial del nodo, con una prueba de restauración antes de cualquier
+    depósito.
+- en: >-
+    Its commands were dry-run against v0.34.16 on 5 December 2026; the guide lists what was checked.
+    It is in English only, because a wrongly translated command can cost coins.
+  es: >-
+    Sus comandos se probaron con v0.34.16 el 5 de diciembre de 2026; la guía indica qué se comprobó.
+    Solo está en inglés, porque un comando mal traducido puede costar monedas.
+- en: >-
+    Former official post-quantum wallet in the browser. It is discontinued and shows no balance.
+  es: >-
+    Antiguo monedero poscuántico oficial en el navegador. Está descontinuado y no muestra ningún
+    saldo.
+- en: >-
+    Coins kept there are still on the chain, and its .btxwallet file still controls them. The file
+    holds the seed in plain text: never upload it to a website, this one included. To move the
+    coins, see section 12 of the self-custody guide above.
+  es: >-
+    Las monedas guardadas allí siguen en la cadena, y su archivo .btxwallet las sigue controlando.
+    El archivo contiene la semilla en texto plano: nunca lo subas a una web, tampoco a esta. Para
+    mover las monedas, consulta la sección 12 de la guía de autocustodia de arriba.
+- en: >-
+    Not audited by us. Only install wallets from the link here, keep your seed offline, never type
+    it into a website and never upload a wallet file to one.
+  es: >-
+    No auditados por nosotros. Instala monederos solo desde el enlace de aquí, guarda tu semilla
+    fuera de línea, nunca la escribas en una web y nunca subas un archivo de monedero a una web.
