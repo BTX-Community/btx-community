@@ -327,6 +327,14 @@ translations:
     licence. 2% dev fee, 0% on ninjaraider.
   zh: 该挖矿软件的源代码未公开：仓库包含脚本和二进制版本，没有许可证。开发者费用为 2%，在 ninjaraider 上为 0%。
 - en: >-
+    A single Bash script that installs nekominer with a checked SHA-256, keeps it running and shows a
+    status menu; it also runs headless over SSH or cron. Supports several GPUs per machine.
+  zh: 一个 Bash 脚本：安装 nekominer 并校验 SHA-256，保持其持续运行，并提供状态菜单；也可通过 SSH 或 cron 无界面运行。支持单台机器多块 GPU。
+- en: >-
+    MIT licence. The script is open, the miner it runs is nekominer (closed source). It starts on
+    ninjaraider, where nekominer charges no dev fee, with BTX Pool as fallback.
+  zh: MIT 许可证。脚本是开源的，它运行的挖矿软件 nekominer 是闭源的。默认使用 ninjaraider（nekominer 在该矿池不收开发者费用），BTX Pool 作为备用。
+- en: >-
     The same WBTX test bridge as btx.supply, on the Robinhood Chain testnet. Test tokens have no
     value.
   zh: 与 btx.supply 相同的 WBTX 测试跨链桥，位于 Robinhood Chain 测试网上。测试代币没有价值。
