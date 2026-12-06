@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Everything a newcomer needs on one page: what BTX is, how to get a wallet, buy, mine or run a node, and what to watch out for.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BTX fast lane · BTX Community</title>
+  <link rel="alternate" hreflang="en" href="/fast-lane/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">Skip to content</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, start page</span>
+      </a>
+      <nav class="d02-nav" aria-label="Pages">
+        <a class="d02-nav__a" href="/" aria-current="page">Start here</a>
+        <a class="d02-nav__a" href="/infra/">Take part</a>
+        <a class="d02-nav__a" href="/network/">Network</a>
+        <a class="d02-nav__a" href="/links/">Directory</a>
+        <a class="d02-nav__a" href="/dev/">Build</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="en">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="All systems normal" data-label-degraded="Degraded" data-label-incident="Incident">No data</span><span class="d02-pill__h"><span class="d02-sr">, Block height </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">Search</span><span class="d02-sr"> the directory</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="Language: English"><span aria-hidden="true">EN</span></summary>
+          <nav class="d02-lang__list" aria-label="Language">
+            <a class="d02-lang__a" href="/fast-lane/" hreflang="en" lang="en" aria-current="true"><span class="d02-lang__code">EN</span> English</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">Menu</span></summary>
+          <nav class="d02-sheet" aria-label="Pages">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">01</span>Start here</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/">Overview</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/learn/">Learn BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>Take part</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/network/"><span class="d02-sheet__n" aria-hidden="true">03</span>Network</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>Directory</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>Build</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/dev/">Start here</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/dev/work/">Ongoing work</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/projects/">Projects</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <nav class="d02-subnav" aria-label="Start here">
+      <div class="d02-wrap d02-subnav__in">
+        <a class="d02-subnav__a" href="/">Overview</a>
+        <a class="d02-subnav__a" href="/learn/">Learn BTX</a>
+      </div>
+    </nav>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="On this page" data-rail>
+      <p class="d02-rail__k">On this page</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#facts"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">The facts</span><span class="d02-rail__c">8</span></a></li>
+        <li><a class="d02-rail__a" href="#paths"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">What do you want to do?</span><span class="d02-rail__c">4</span></a></li>
+        <li><a class="d02-rail__a" href="#watch-out"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">Watch out</span></a></li>
+        <li><a class="d02-rail__a" href="#ask"><span class="d02-rail__n" aria-hidden="true">04</span><span class="d02-rail__t">Stuck? Ask</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// fast lane</p>
+        <h1 class="d02-h1">BTX fast lane</h1>
+        <p class="d02-lead">Everything a newcomer needs on one page: what BTX is, how to get a wallet, buy, mine or run a node, and what to watch out for.</p>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">On this page <span class="d02-otp__c">4</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#facts"><span class="d02-rail__n" aria-hidden="true">01</span>The facts <span class="d02-rail__c">8</span></a></li>
+          <li><a class="d02-otp__a" href="#paths"><span class="d02-rail__n" aria-hidden="true">02</span>What do you want to do? <span class="d02-rail__c">4</span></a></li>
+          <li><a class="d02-otp__a" href="#watch-out"><span class="d02-rail__n" aria-hidden="true">03</span>Watch out</a></li>
+          <li><a class="d02-otp__a" href="#ask"><span class="d02-rail__n" aria-hidden="true">04</span>Stuck? Ask</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step" id="facts" aria-labelledby="facts-title">
+        <h2 class="d02-step__h" id="facts-title"><span class="d02-step__n" aria-hidden="true">01</span>The facts</h2>
+        <div class="d02-cards">
+          <article class="d02-card">
+            <h3 class="d02-card__t">What it is</h3>
+            <p>A Bitcoin fork (Bitcoin Knots v29.2) with two changes: proof-of-work by matrix multiplication on GPUs, and post-quantum signatures.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Supply</h3>
+            <p>At most 21,000,000 BTX. 20 BTX per block, halving every 525,000 blocks (about 18 months).</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Blocks</h3>
+            <p>One block about every 90 seconds; difficulty adjusts every block.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Addresses</h3>
+            <p>Start with btx1z. Signed with ML-DSA-44 (NIST FIPS 204), with SLH-DSA (FIPS 205) as a hash-based fallback.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-pqc-spec.md" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Mining needs a GPU</h3>
+            <p>Since block 185,000 every block is replayed on a qualified NVIDIA (CUDA) or Apple (Metal) GPU. No CPU mining.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-gpu-verified-network-transition.md" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Current release</h3>
+            <p>v0.34.16, for Linux x86_64 only (CPU and CUDA builds). The last macOS build is v0.34.15 (Apple Silicon). There is no official Windows build.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">The first million</h3>
+            <p>Blocks 1 to 50,000 paid 1,000,000 BTX (4.76 % of the maximum) to one address. All of it left through shielded transactions by May 2026; where it went cannot be seen.</p>
+            <p class="d02-src"><a href="https://github.com/BTX-Community/btx-community/blob/main/research/deployment-reward.md" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">No exchange</h3>
+            <p>No exchange lists this BTX. Trading is person to person or over the counter. The &#34;BTX&#34; on CoinGecko and similar sites is a different coin.</p>
+            <p class="d02-src"><a href="https://btxotc.com/research/btx-market-structure/" rel="noopener noreferrer">Source ↗</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="d02-step" id="paths" aria-labelledby="paths-title">
+        <h2 class="d02-step__h" id="paths-title"><span class="d02-step__n" aria-hidden="true">02</span>What do you want to do?</h2>
+        <h3 class="d02-h3" id="wallet">Get a wallet</h3>
+        <p class="d02-prose">Pick one. Write the recovery words on paper, never into a website or chat.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://pq-wallet.com" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">PQ Wallet: desktop, macOS, Windows, Linux</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://www.bonuz.xyz/en/btx-wallet" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">Bonuz: phone, iOS and Android</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://btx.dev/wallet/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">BTX Wallet: in the browser, from btx.dev</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-key-management-guide.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">Backups and keys: the official guide</span><span aria-hidden="true">↗</span></a>
+          </li>
+        </ol>
+        <h3 class="d02-h3" id="buy">Buy BTX</h3>
+        <p class="d02-prose">There is no exchange and no escrow. You usually pay first and trust the seller.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/learn/#before-buying"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">Read the checklist before you buy</span><span aria-hidden="true">→</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://easybtx.com/buy" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">easyBTX seller board: person to person, no escrow</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <p class="d02-todo__d">Start with a small amount and wait for confirmations</p>
+          </li>
+          <li class="d02-todo__i">
+            <p class="d02-todo__d">Anyone who messages you first is not a seller</p>
+          </li>
+        </ol>
+        <h3 class="d02-h3" id="miners">Mine</h3>
+        <p class="d02-prose">You need a GPU (NVIDIA, AMD or Apple), mining software and a pool.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://easybtx.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">easyBTX miner: macOS, Windows, Linux</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/vanities/matador-miner" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">matador: open source, NVIDIA</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://ninjaraider.com" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Pool: ninjaraider</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://btx-pool.com" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">Pool: BTX Pool</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">05</span><span class="d02-todo__t">Two pools find almost every block. Check their shares before you pick one</span><span aria-hidden="true">↗</span></a>
+          </li>
+        </ol>
+        <h3 class="d02-h3" id="nodes">Run a node</h3>
+        <p class="d02-prose">Linux x86_64. Start from a snapshot instead of syncing from the first block.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">Download v0.34.16 and compare it with SHA256SUMS</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/dr-chambre/btx-snapshots/releases/latest" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">Load the latest snapshot</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/help/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Node holds coins or mines? Set modelnet=0, natpmp=0 and swapnet=0</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="d02-todo__i">
+            <p class="d02-todo__d">Updates install themselves by default; set autoupdate=0 to decide yourself</p>
+          </li>
+          <li class="d02-todo__i">
+            <p class="d02-todo__d">Open TCP port 19335 for incoming peers</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/infra/#before-installing"><span class="d02-todo__n" aria-hidden="true">06</span><span class="d02-todo__t">Read the checklist before you install</span><span aria-hidden="true">→</span></a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="d02-step" id="watch-out" aria-labelledby="watch-out-title">
+        <h2 class="d02-step__h" id="watch-out-title"><span class="d02-step__n" aria-hidden="true">03</span>Watch out</h2>
+        <ul class="d02-list">
+          <li>Nobody from the team or a seller will message you first. Treat every direct message as a scam.</li>
+          <li>Never type your recovery words or upload a wallet file into any website.</li>
+          <li>Release files have been replaced under the same version tag, and SHA256SUMS is not signed. Compare your download with it on the day you download.</li>
+          <li>The price on btxprice.com is a model price, not the result of exchange trades.</li>
+        </ul>
+      </section>
+
+      <section class="d02-step" id="ask" aria-labelledby="ask-title">
+        <h2 class="d02-step__h" id="ask-title"><span class="d02-step__n" aria-hidden="true">04</span>Stuck? Ask</h2>
+        <ul class="d02-links">
+          <li><a href="https://t.me/BTX_COMMUNITY_ENTRY" rel="noopener noreferrer">BTX Community (Telegram) <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://t.me/+9dWCGQgHD785YmJh" rel="noopener noreferrer">BTX main chat (Telegram) <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://t.me/easyBTX" rel="noopener noreferrer">easyBTX chat (Telegram) <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://network.btx-monitoring.com/" rel="noopener noreferrer">Network status <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://btxscan.io/" rel="noopener noreferrer">Explorer: BTXScan <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="d02-meta">Checked on 2026-11-16. Not financial advice.</p>
+      </section>
+
+      <p class="d02-edit">Outdated or wrong? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Suggest an edit on GitHub ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="Pages, again">
+        <a href="/">Start here</a>
+        <a href="/infra/">Take part</a>
+        <a href="/network/">Network</a>
+        <a href="/links/">Directory</a>
+        <a href="/dev/">Build</a>
+        <a href="/learn/">Learn BTX</a>
+        <a href="/projects/">Projects</a>
+      </nav>
+      <p class="d02-foot__t">Independent community project. Links lead to third parties; we are not responsible for their content. Nothing here is financial advice.</p>
+      <p class="d02-foot__t d02-foot__arrows">→ goes to a page of this site · ↗ opens another site</p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Source code ↗</a> · <span class="d02-mono">7c8b3a85af06</span></p>
+    </div>
+  </footer>
+</body>
+</html>

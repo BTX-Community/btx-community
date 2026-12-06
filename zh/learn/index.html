@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hans" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BTX 是什么（每项事实都附可打开的来源），以及最新的节点版本带来了什么。">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>了解 BTX · BTX 社区</title>
+  <link rel="alternate" hreflang="en" href="/learn/">
+  <link rel="alternate" hreflang="de" href="/de/learn/">
+  <link rel="alternate" hreflang="es" href="/es/learn/">
+  <link rel="alternate" hreflang="fr" href="/fr/learn/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/learn/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">跳到正文</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/zh/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, 首页</span>
+      </a>
+      <nav class="d02-nav" aria-label="页面">
+        <a class="d02-nav__a" href="/zh/" aria-current="page">从这里开始</a>
+        <a class="d02-nav__a" href="/zh/infra/">参与</a>
+        <a class="d02-nav__a" href="/zh/network/">网络</a>
+        <a class="d02-nav__a" href="/zh/links/">目录</a>
+        <a class="d02-nav__a" href="/zh/dev/">开发</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/zh/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="zh">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">状态: </span><span data-live="overall" data-label-normal="一切正常" data-label-degraded="性能下降" data-label-incident="故障">暂无数据</span><span class="d02-pill__h"><span class="d02-sr">, 区块高度 </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/zh/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">搜索</span><span class="d02-sr"> 目录</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="语言: 中文"><span aria-hidden="true">ZH</span></summary>
+          <nav class="d02-lang__list" aria-label="语言">
+            <a class="d02-lang__a" href="/learn/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/learn/" hreflang="de" lang="de"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/learn/" hreflang="es" lang="es"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/learn/" hreflang="fr" lang="fr"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/learn/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="切换到浅色主题" data-to-dark="切换到深色主题" aria-label="切换到浅色主题" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">菜单</span></summary>
+          <nav class="d02-sheet" aria-label="页面">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/zh/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">01</span>从这里开始</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/">概览</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/learn/" aria-current="page">了解 BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>参与</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/network/"><span class="d02-sheet__n" aria-hidden="true">03</span>网络</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>目录</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/zh/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>开发</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/dev/">从这里开始</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/dev/work/">进行中的工作</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/zh/projects/">项目</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <nav class="d02-subnav" aria-label="从这里开始">
+      <div class="d02-wrap d02-subnav__in">
+        <a class="d02-subnav__a" href="/zh/">概览</a>
+        <a class="d02-subnav__a" href="/zh/learn/" aria-current="page">了解 BTX</a>
+      </div>
+    </nav>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="本页步骤" data-rail>
+      <p class="d02-rail__k">步骤</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#about"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">BTX 是什么？</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-newcomers"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">BTX 新手</span><span class="d02-rail__c">7</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-miners"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">挖矿</span><span class="d02-rail__c">4</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-nodes"><span class="d02-rail__n" aria-hidden="true">04</span><span class="d02-rail__t">运行节点</span><span class="d02-rail__c">7</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-developers"><span class="d02-rail__n" aria-hidden="true">05</span><span class="d02-rail__t">成为 BTX 开发者</span><span class="d02-rail__c">3</span></a></li>
+        <li><a class="d02-rail__a" href="#next"><span class="d02-rail__n" aria-hidden="true">06</span><span class="d02-rail__t">v0.34.17 的新内容</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// 从这里开始 / 了解 btx</p>
+        <h1 class="d02-h1">了解 BTX</h1>
+        <p class="d02-lead">BTX 是什么，以及下一个版本会带来什么。</p>
+        <p class="d02-badges">
+          <span class="d02-badge d02-badge--lime">发布说明 2026-12-03 已核对</span>
+          <span class="d02-badge d02-badge--cyan">适用于 v0.34.17</span>
+        </p>
+        <div class="d02-progress" data-progress>
+          <p class="d02-progress__label">第 <span data-progress-now>01</span> 步，共 06 步</p>
+          <ol class="d02-progress__bar" aria-hidden="true">
+            <li class="d02-progress__seg is-done"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+          </ol>
+        </div>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">本页步骤 <span class="d02-otp__c">6</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#about"><span class="d02-rail__n" aria-hidden="true">01</span>BTX 是什么？</a></li>
+          <li><a class="d02-otp__a" href="#lane-newcomers"><span class="d02-rail__n" aria-hidden="true">02</span>BTX 新手 <span class="d02-rail__c">7</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-miners"><span class="d02-rail__n" aria-hidden="true">03</span>挖矿 <span class="d02-rail__c">4</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-nodes"><span class="d02-rail__n" aria-hidden="true">04</span>运行节点 <span class="d02-rail__c">7</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-developers"><span class="d02-rail__n" aria-hidden="true">05</span>成为 BTX 开发者 <span class="d02-rail__c">3</span></a></li>
+          <li><a class="d02-otp__a" href="#next"><span class="d02-rail__n" aria-hidden="true">06</span>v0.34.17 的新内容</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step" id="about" aria-labelledby="about-title">
+        <h2 class="d02-step__h" id="about-title"><span class="d02-step__n" aria-hidden="true">01</span>BTX 是什么？</h2>
+        <div class="d02-cards">
+          <article class="d02-card" id="fact-supply" aria-labelledby="fact-supply-title">
+            <h3 class="d02-card__t" id="fact-supply-title">固定供应量</h3>
+            <p>与比特币一样，最多 2100 万枚 BTX。大约每 90 秒出一个区块；每个区块 20 BTX 的奖励每 525,000 个区块减半一次，约每 18 个月一次。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" rel="noopener noreferrer">来源: 固定供应量 ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-matmul" aria-labelledby="fact-matmul-title">
+            <h3 class="d02-card__t" id="fact-matmul-title">矩阵乘法挖矿</h3>
+            <p>矿工不做哈希运算，而是计算大型矩阵乘法，这正是 AI 加速器擅长的工作。自区块 185,000 起，自行验证区块的节点要在合格的 NVIDIA（CUDA）或 Apple（Metal）GPU 上精确重算每个区块；没有这种 GPU 的节点依赖他人签名的验证结果。无法用 CPU 挖矿。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-gpu-verified-network-transition.md" rel="noopener noreferrer">来源: 矩阵乘法挖矿 ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-post-quantum" aria-labelledby="fact-post-quantum-title">
+            <h3 class="d02-card__t" id="fact-post-quantum-title">后量子签名</h3>
+            <p>币由旨在抵御量子计算机的签名锁定：日常支付使用 ML-DSA-44（NIST FIPS 204），SLH-DSA（FIPS 205）作为基于哈希的备用方案。这类 P2MR 地址以 btx1z 开头。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-pqc-spec.md" rel="noopener noreferrer">来源: 后量子签名 ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-bitcoin-core" aria-labelledby="fact-bitcoin-core-title">
+            <h3 class="d02-card__t" id="fact-bitcoin-core-title">基于 Bitcoin Knots</h3>
+            <p>节点源自 Bitcoin Knots v29.2（Bitcoin Core 的一个变体）。btxd、btx-cli、RPC 接口和 PSBT 的用法与比特币用户熟悉的一样；不同的是工作量证明、签名和部分网络规则。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">来源: 基于 Bitcoin Knots ↗</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="d02-step" id="lane-newcomers" aria-labelledby="lane-newcomers-title">
+        <h2 class="d02-step__h" id="lane-newcomers-title"><span class="d02-step__n" aria-hidden="true">02</span>BTX 新手</h2>
+        <p class="d02-prose">BTX 是比特币的后量子分叉，拥有固定的最大供应量和自己的工作量证明（MatMul）。它由开放的社区维护，而非公司。</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/learn/"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">BTX 是什么</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">几条事实，每条都附有来源。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://btx.dev/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">官方介绍</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">针对 v0.33.2 编写；较新版本在部分地方有所不同。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">网络状况</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">状态页，用通俗的话说明。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/links/#cat-community"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">向社区提问</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Telegram 上的社区群组。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/links/#cat-wallets"><span class="d02-todo__n" aria-hidden="true">05</span><span class="d02-todo__t">选择钱包</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">请先阅读下方的“购买或接收 BTX 之前”。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">06</span><span class="d02-todo__t">币还在旧的 btx.dev 浏览器钱包里？</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">它们仍在链上，你的 .btxwallet 文件仍然控制着它们。自托管指南第 12 节说明了如何转移。</p>
+          </li>
+          <li class="d02-todo__i d02-todo__i--warn">
+            <aside class="d02-warn" role="note">
+              <svg class="d02-warn__ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3l9 16H3z M12 10v4 M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p><strong>永远不要泄露你的助记词或私钥。社区里没有人会向你索要；主动私信提供帮助或“客服”的都是骗局。</strong></p>
+            </aside>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-miners" aria-labelledby="lane-miners-title">
+        <h2 class="d02-step__h" id="lane-miners-title"><span class="d02-step__n" aria-hidden="true">03</span>挖矿</h2>
+        <p class="d02-prose">挖矿需要一块 GPU。你可以连接自己的节点单独挖矿并保留每个区块，也可以加入矿池以获得更稳定的收益。</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/links/#cat-miners"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">选择挖矿软件</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">例如 easyBTX（适用于 Mac 和 Linux 的应用；Windows 上通过 WSL）或 matador（开源）。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">优先选择较小的矿池</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">如果一个矿池找到大部分区块，网络就会依赖它；状态页显示当前份额。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/links/#cat-pools"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">使用你自己的 btx1z 地址</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">matador 的快速入门里有一个不属于你的示例收款地址和两个已下线的矿池。请填写你自己的地址和我们链接列表中的矿池。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-cuda-mining-troubleshooting.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">NVIDIA 显卡出现问题</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">官方 CUDA 故障排查指南；其中部分内容描述的是区块 185,000 之前的 CUDA 方式。</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-nodes" aria-labelledby="lane-nodes-title">
+        <h2 class="d02-step__h" id="lane-nodes-title"><span class="d02-step__n" aria-hidden="true">04</span>运行节点</h2>
+        <p class="d02-prose">每个节点都会转发区块，让网络保持可达。只有配备通过 btxd 自检的 GPU，节点才会自行验证每个区块。没有这样的 GPU，就把它作为受信任镜像运行，跟随至少两个签名者签署的验证结果；否则它会停止同步。签名者的要求最高。</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/MendeMatthias/easynode" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">在家最简单的开始：easynode</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">为你安装并监控 btxd。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">在服务器上</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">v0.34.16 有两个 Linux x86_64 压缩包，需要 glibc 2.38 或更新（Ubuntu 24.04、Debian 13）：一个普通版，一个用于 GPU 节点的 -cuda13（sm_120：Blackwell RTX 50 和 RTX PRO 显卡；不含驱动）。没有官方 Windows 或 macOS 压缩包。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/infra/#before-installing"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">安装之前：检查清单</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">从哪里下载、如何校验文件，以及持有资金的节点应如何设置。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/dr-chambre/btx-snapshots/releases/latest" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">从签名快照开始</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">几分钟即可追上。目前从创世区块同步会停在区块 126,978（issue #272）。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/help/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">05</span><span class="d02-todo__t">节点卡在某个高度？</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">节点帮助说明了每种已知情况及其解决办法。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/infra/"><span class="d02-todo__n" aria-hidden="true">06</span><span class="d02-todo__t">有闲置的机器？</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">为 BTX 提供基础设施的七种方式，从节点到 fuzz box。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">07</span><span class="d02-todo__t">运行签名者</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">签名者（GPU 证明者）需要一块通过 btxd 自检的 GPU，并且必须保持在线。官方 CUDA 压缩包支持 Blackwell 显卡（sm_120）；其他 NVIDIA 显卡需要从源代码编译，而且可能不合格。请遵循开发者的运维手册。</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-developers" aria-labelledby="lane-developers-title">
+        <h2 class="d02-step__h" id="lane-developers-title"><span class="d02-step__n" aria-hidden="true">05</span>成为 BTX 开发者</h2>
+        <p class="d02-prose">节点软件是开源的，任何人都可以在 GitHub 上向它提交拉取请求。开发者中心会告诉你以及你使用的 AI 工具，如何构建、测试一项更改并为其编写文档，使它能够被合并，以及哪些工作仍然开放。</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/dev/"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">从这里开始</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">从哪里开始、给你的 AI 工具的提示词，以及三个级别。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/dev/work/"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">正在进行的工作</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">测试覆盖率、每晚的 CI-0 运行，以及等待负责人的 lane。</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/zh/projects/"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">社区项目</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">在节点软件之外构建和运行的东西。</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="next" aria-labelledby="next-title">
+        <h2 class="d02-step__h" id="next-title"><span class="d02-step__n" aria-hidden="true">06</span>v0.34.17 的新内容</h2>
+        <p class="d02-prose">自 2026 年 11 月 28 日起，标签 v0.34.17 指向 main（d442b682）。GitHub 仍将其列为预发布版：其 SHA256SUMS 未签名，且未对该提交运行 ExactReplay。最新的正式版仍是 v0.34.16。0.34.17 不改变共识、发行量，也不改变哪些 MatMul 工作有效。</p>
+        <p class="d02-src">于 2026-12-03 从发布说明读取。 <a href="https://github.com/btxchain/btx/releases/tag/v0.34.17" rel="noopener noreferrer">发布说明 v0.34.17 ↗</a></p>
+        <div class="d02-cards">
+          <article class="d02-card">
+            <h3 class="d02-card__t">SwapNet 随节点启动</h3>
+            <p>SwapNet 现在默认以 taker 身份运行：它会查找报价并可以请求报价，但不会花费资金。以 maker 身份提供交易、确认或接受邀请，仍需要你的审核和授权（mandate）。-swapnet=0 可将其关闭；如果 SwapNet 启动失败，btxd 会停止。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">来源: SwapNet 随节点启动 ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">兑换路由更难被劫持</h3>
+            <p>对等节点不能再通过重放一个有效数据包来接管正在使用的 SwapNet 路由；第一个有效的下一跳会一直保留到过期。getswapwalletinfo 会显示节点身份和其他链上的账户，现在需要所有者权限。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">来源: 兑换路由更难被劫持 ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">更少卡在旧链上的对等节点</h3>
+            <p>能提供区块但一直落后于你的链顶的出站对等节点可以重新被断开，节点因此不会再一直保留它。哪些区块有效不会改变。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">来源: 更少卡在旧链上的对等节点 ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">矿池和交易所的重组策略</h3>
+            <p>矿池、交易所和兑换 maker 的节点应设置 -reorgpolicy=bounded。没有该选项时，节点保持旧策略（legacy）。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">来源: 矿池和交易所的重组策略 ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">归档自带所需的库</h3>
+            <p>Linux 归档自带 libevent、SQLite、ZeroMQ 和 libgomp，因此干净的系统无需安装额外软件包。libc、libstdc++ 和 NVIDIA 驱动仍来自你的系统。</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">来源: 归档自带所需的库 ↗</a></p>
+          </article>
+        </div>
+        <h3 class="d02-h3">切换之前</h3>
+        <ul class="d02-checks">
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-1"><label class="d02-checks__l" for="caveat-1">仅支持 glibc 2.38 或更新版本的 Linux x86_64：Ubuntu 22.04、Debian 12 和 EL9 无法运行。没有 macOS 或 Windows 归档，也没有桌面应用（btx-qt）。启动脚本需要 awk。</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-2"><label class="d02-checks__l" for="caveat-2">CUDA 归档没有从 d442b682 重新构建：它是 0.34.17 的较早构建，未标明任何提交。它需要计算能力（compute capability）8.0 或更高的显卡，且不包含 NVIDIA 驱动。</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-3"><label class="d02-checks__l" for="caveat-3">持有币、挖矿或作为签名者时，请设置 swapnet=0、modelnet=0 和 natpmp=0。发布说明没有记录任何使用真实资金的兑换，BTX/BTC 和 BTX/ETH 都没有。</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-4"><label class="d02-checks__l" for="caveat-4">解压整个压缩包，并从中运行 bin/btxd。单独复制出来的 bin/btxd 会直接退出。</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-5"><label class="d02-checks__l" for="caveat-5">从创世区块开始同步仍会停在区块 126,978（#272）。请从快照开始。</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-6"><label class="d02-checks__l" for="caveat-6">v0.34.18 自 2026 年 11 月 29 日起为预发布版，构建自其自身分支，而不是 main。此处不作介绍。</label></li>
+        </ul>
+      </section>
+
+      <nav class="d02-next" aria-label="接下来">
+        <a class="d02-next__card" href="/zh/#before-buying">
+          <span class="d02-next__k">下一步 · 购买或接收 BTX 之前</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/zh/links/#cat-wallets">选择钱包 <span aria-hidden="true">→</span></a></li>
+          <li><a href="/zh/network/">网络状况 <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">内容过时或有误？ <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">在 GitHub 上提出修改 ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="所有页面">
+        <a href="/zh/">从这里开始</a>
+        <a href="/zh/infra/">参与</a>
+        <a href="/zh/network/">网络</a>
+        <a href="/zh/links/">目录</a>
+        <a href="/zh/dev/">开发</a>
+        <a href="/zh/learn/">了解 BTX</a>
+        <a href="/zh/projects/">项目</a>
+      </nav>
+      <p class="d02-foot__t">独立的社区项目。链接指向第三方，我们不对其内容负责。本页内容均不构成投资建议。</p>
+      <p class="d02-foot__t d02-foot__arrows">→ 前往本站页面 · ↗ 打开其他网站</p>
+      <p class="d02-foot__t">本页由英文借助 AI 翻译。 <a href="https://github.com/BTX-Community/btx-community/blob/main/site/content/translations/zh.yaml" rel="noopener noreferrer">修正翻译 ↗</a></p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">源代码 ↗</a> · <span class="d02-mono">7c8b3a85af06</span></p>
+    </div>
+  </footer>
+</body>
+</html>
