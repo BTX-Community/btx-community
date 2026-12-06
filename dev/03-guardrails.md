@@ -31,7 +31,7 @@ differ, follow the stricter one. The stop conditions an agent obeys while it wor
    a fresh data directory, no wallet and `-listen=0` (§6).
 8. Never make a test green with a non-default mode such as `-matmulvalidation=economic`, a skipped
    test or a widened timeout (§7).
-9. Never open a PR into the release branch (`release-0.34.17` since 15 Nov) that changes
+9. Never open a PR into the release branch (`release-0.34.18` since 29 Nov) that changes
    validation, fork choice, what a signer is told to attest, or MatMul frontier state; that is an
    evidence item
    ([`06-pr-gate.md`](06-pr-gate.md) §2).
@@ -74,7 +74,7 @@ git config user.email "<id>+<handle>@users.noreply.github.com"   # GitHub > Sett
 git config --get user.name; git config --get user.email
 
 # before every push: author AND committer, name, email and date
-git log --format='%h | %an <%ae> %ad | %cn <%ce> %cd' origin/release-0.34.17..HEAD
+git log --format='%h | %an <%ae> %ad | %cn <%ce> %cd' origin/release-0.34.18..HEAD
 ```
 
 - `git commit`, `git am`, `git cherry-pick` and `git rebase` take the **committer** from your
@@ -84,14 +84,14 @@ git log --format='%h | %an <%ae> %ad | %cn <%ce> %cd' origin/release-0.34.17..HE
 - Dates carry your UTC offset. If you do not want it public, commit with `TZ=UTC git commit ...`
   and check that `%ad` and `%cd` end in `+0000`.
 - Wrong committer already in your branch: fix the config, then re-create the commits on the same
-  base with `TZ=UTC git rebase -f "$(git merge-base HEAD origin/release-0.34.17)"` and check again
+  base with `TZ=UTC git rebase -f "$(git merge-base HEAD origin/release-0.34.18)"` and check again
   (exam question 7). It rewrites the committer name, email and date, and keeps each author name,
   email and author date with its original offset. Add `--reset-author-date` to set the author dates
-  to now in UTC as well. (`git rebase -f origin/release-0.34.17` also works, but if the remote head
+  to now in UTC as well. (`git rebase -f origin/release-0.34.18` also works, but if the remote head
   moved it moves your branch onto the new head as well: then re-run the tests and update the SHAs
   in "Tested on".)
 - Wrong author on commits you wrote yourself (never on a co-author's):
-  `TZ=UTC git rebase -f --exec 'git commit --amend --no-edit --reset-author --allow-empty' "$(git merge-base HEAD origin/release-0.34.17)"`.
+  `TZ=UTC git rebase -f --exec 'git commit --amend --no-edit --reset-author --allow-empty' "$(git merge-base HEAD origin/release-0.34.18)"`.
 - A commit pushed anywhere public stays reachable by its SHA, even after a force-push: treat what
   leaked as public.
 
@@ -105,12 +105,12 @@ about other authors (fine for a co-author's commit you checked) and notes non-UT
 set -euo pipefail
 name=$(git config user.name); email=$(git config user.email)
 zero=0000000000000000000000000000000000000000
-git rev-parse -q --verify origin/release-0.34.17 >/dev/null \
-  || { echo "pre-push: fetch origin/release-0.34.17 first" >&2; exit 1; }
+git rev-parse -q --verify origin/release-0.34.18 >/dev/null \
+  || { echo "pre-push: fetch origin/release-0.34.18 first" >&2; exit 1; }
 rc=0
 while read -r lref lsha rref rsha; do
   [ "$lsha" = "$zero" ] && continue                              # a branch deletion
-  if [ "$rsha" = "$zero" ]; then range="origin/release-0.34.17..$lsha"; else range="$rsha..$lsha"; fi
+  if [ "$rsha" = "$zero" ]; then range="origin/release-0.34.18..$lsha"; else range="$rsha..$lsha"; fi
   while IFS='|' read -r h an ae ad cn ce cd; do
     if [ "$cn" != "$name" ] || [ "$ce" != "$email" ]; then
       echo "pre-push: REFUSED $h committer '$cn <$ce>'" >&2; rc=1
@@ -226,8 +226,9 @@ that start from the framework's cache are past it (the cache miner runs
 `-matmulvalidation=economic -matmulrcexecution=cpu-diagnostic`); tests with
 `setup_clean_chain=True` that mine past 99 blocks hit it. Since `773da6e5` (14 Nov, in v0.34.16) the
 framework starts every regtest node with `-matmulvalidation=economic -matmulrcexecution=cpu-diagnostic`
-unless the script passes its own mode, so on `release-0.34.17` the trap hits the scripts that opt
-into consensus [read: `test/functional/test_framework/test_framework.py:564-579` at `d9a94804`]. The
+unless the script passes its own mode, so on `release-0.34.18` the trap hits the scripts that opt
+into consensus [read: `test/functional/test_framework/test_framework.py:575-590` at `e9efdc52`,
+`:564-579` at `d9a94804`]. The
 rule below stays: a PR does not change a script's mode to make it green.
 
 What to do:

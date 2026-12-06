@@ -108,9 +108,9 @@ translations:
   zh: 构建通过
 - en: >-
     ran 12 Nov at 4c7840e9 and 13 Nov at 88c9b49c, red both times; the status page's operator
-    publishes the results of nightly build and test runs on release-0.34.16 and release-0.34.17,
-    one per branch
-  zh: 11 月 12 日在 4c7840e9 上、11 月 13 日在 88c9b49c 上各运行过一次，两次结果均失败；状态页运营者发布 release-0.34.16 和 release-0.34.17 上每晚构建和测试运行的结果，每个分支一次
+    publishes the results of nightly build and test runs on release-0.34.16, release-0.34.17 and
+    release-0.34.18, one per branch
+  zh: 11 月 12 日在 4c7840e9 上、11 月 13 日在 88c9b49c 上各运行过一次，两次结果均失败；状态页运营者发布 release-0.34.16、release-0.34.17 和 release-0.34.18 上每晚构建和测试运行的结果，每个分支一次
 - en: tests not run
   zh: 测试未运行
 - en: >-
@@ -603,11 +603,12 @@ translations:
   zh: 只提交经过测试的修复：修复前失败，修复后通过，并注明提交、平台和命令。说明哪些没有测试。
 - en: >-
     Validation, fork choice, attestation and the MatMul frontier stay out of the release branch
-    (release-0.34.17 since 15 November 2026): the maintainer kept them out of release-0.34.16
-    (btxchain/btx #464) and took onto release-0.34.17 the open pull requests that do not change
-    consensus or a spend (#714). Findings there go to E-CONSENSUS as evidence, not as pull requests.
+    (release-0.34.18 since 29 November 2026): the maintainer kept them out of release-0.34.16
+    (btxchain/btx #464) and reads open pull requests against the rule that payment, qualification,
+    consensus and spend stay as they are (#990). Findings there go to E-CONSENSUS as evidence, not
+    as pull requests.
   zh: >-
-    验证、分叉选择、证明和 MatMul 前沿不进入发布分支（自 2026 年 11 月 15 日起为 release-0.34.17）：维护者把它们挡在 release-0.34.16 之外（btxchain/btx #464），并把既不改变共识、也不改变花费的未合并拉取请求纳入 release-0.34.17（#714）。这些方面的发现作为证据交给 E-CONSENSUS，而不是作为拉取请求。
+    验证、分叉选择、证明和 MatMul 前沿不进入发布分支（自 2026 年 11 月 29 日起为 release-0.34.18）：维护者把它们挡在 release-0.34.16 之外（btxchain/btx #464），并按照“支付、资格、共识和花费保持不变”的规则审阅未合并的拉取请求（#990）。这些方面的发现作为证据交给 E-CONSENSUS，而不是作为拉取请求。
 - en: >-
     A second person who is not the author reviews before anything goes upstream. Lanes send their
     pull requests together once a week, so the maintainer gets one batch, not a stream.
@@ -783,10 +784,10 @@ translations:
 - en: A done bar for every lane
   zh: 每项任务都有完成标准
 - en: >-
-    A normal pull request to release-0.34.17, sent in the Thursday batch with its fork CI run: fails
+    A normal pull request to release-0.34.18, sent in the Thursday batch with its fork CI run: fails
     before, passes after.
   zh: >-
-    向 release-0.34.17 提交的普通拉取请求，随周四批次发出，并附上它在 fork 上的 CI 运行：修复前失败，修复后通过。
+    向 release-0.34.18 提交的普通拉取请求，随周四批次发出，并附上它在 fork 上的 CI 运行：修复前失败，修复后通过。
 - en: >-
     A pull request the maintainer closed without taking it is never re-filed; it becomes an evidence
     item or is dropped.
@@ -1030,12 +1031,12 @@ translations:
     machine that holds a wallet.
   zh: 绝不在测试机或运行者机器上存放密钥、钱包文件、RPC cookie 或令牌；绝不在存有钱包的机器上测试。
 - en: >-
-    Never open a PR into the release branch (release-0.34.17 since 15 Nov) that touches
+    Never open a PR into the release branch (release-0.34.18 since 29 Nov) that touches
     validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, fork choice or download
     scheduling in net_processing.cpp, node/matmul_trusted_attestations.* rules, or src/matmul/.
     Those go to E-CONSENSUS.
   zh: >-
-    绝不向发布分支（自 11 月 15 日起为 release-0.34.17）提交涉及以下内容的 PR：validation.cpp、pow.cpp、src/consensus/、script/interpreter.cpp、net_processing.cpp 中的分叉选择或下载调度、node/matmul_trusted_attestations.* 中的规则，或 src/matmul/。这些交给 E-CONSENSUS。
+    绝不向发布分支（自 11 月 29 日起为 release-0.34.18）提交涉及以下内容的 PR：validation.cpp、pow.cpp、src/consensus/、script/interpreter.cpp、net_processing.cpp 中的分叉选择或下载调度、node/matmul_trusted_attestations.* 中的规则，或 src/matmul/。这些交给 E-CONSENSUS。
 - en: >-
     Never post, comment, push or open a PR on its own. The owner reads the full text and the diff
     first.
@@ -1100,9 +1101,9 @@ translations:
 - en: PR for tests; any accept/reject disagreement -> EVIDENCE immediately
   zh: 测试走 PR；任何接受/拒绝上的分歧 -> 立即作为证据
 - en: >-
-    PR to release-0.34.17 (Thursday batch)
+    PR to release-0.34.18 (Thursday batch)
   zh: >-
-    向 release-0.34.17 提交 PR（周四批次）
+    向 release-0.34.18 提交 PR（周四批次）
 - en: >-
     PR with the fork CI link: fails before, passes after
   zh: 附 fork CI 运行链接的 PR：修复前失败，修复后通过

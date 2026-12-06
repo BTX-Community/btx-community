@@ -125,8 +125,8 @@ The count command; paste it and its output into the sweep PR:
 
 ```bash
 # in a btxchain/btx clone: the K01 worklist at the live head
-git fetch origin release-0.34.17
-H=$(git rev-parse --short=8 origin/release-0.34.17)
+git fetch origin release-0.34.18
+H=$(git rev-parse --short=8 origin/release-0.34.18)
 git grep -l -E 'std::ofstream|fopen\([^)]*"w' "$H" -- src/modelnet src/wallet src/node src/rpc src/init.cpp \
   | sed "s/^$H://" | grep -v -E '/test/|_tests?\.cpp|/fuzz/' \
   | while read -r f; do

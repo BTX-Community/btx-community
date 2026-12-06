@@ -51,10 +51,10 @@ Give your AI [`../AGENTS.md`](../AGENTS.md) and this file. This pack adds the la
 
 ```bash
 cd ~/btx-work/btx && git fetch origin && git fetch fork
-git worktree add ~/btx-work/ci -b ci/release-0.34.17 origin/release-0.34.17 && cd ~/btx-work/ci
+git worktree add ~/btx-work/ci -b ci/release-0.34.18 origin/release-0.34.18 && cd ~/btx-work/ci
 git show <draft branch named on the board>:.github/workflows/<workflow file> > .github/workflows/<workflow file>
 ls .github/workflows/        # atlas-native.yml, atlas-source.yml, release-atlas-binaries.yml must still be there
-git diff --stat origin/release-0.34.17
+git diff --stat origin/release-0.34.18
 ```
 
 - The header says what the workflow is for (a fork-side gate for the release line) and that it is not proposed upstream.
@@ -107,7 +107,7 @@ If you have not asked me the first-run questions from AGENTS.md in this session,
 The first run is the measurement: do not tune anything before it. Baselines only shrink.
 
 Task now: Task 1 of section 6.
-1. In a worktree under ~/btx-work, bring the fork workflow I name onto origin/release-0.34.17, keep
+1. In a worktree under ~/btx-work, bring the fork workflow I name onto origin/release-0.34.18, keep
    the three upstream Atlas workflows, and rewrite the header (purpose: fork-side gate for the
    release line; not proposed upstream). Show the diff.
 2. List every job with its runner, its expected minutes from section 3, and the shard plan.

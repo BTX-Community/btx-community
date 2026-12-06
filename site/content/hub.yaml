@@ -741,8 +741,8 @@ lanes:
             de: ab Phase 2b eine Klasse pro Woche; Prüfung 3.3 in Phase 3
           route: pr
           route_text:
-            en: PR to release-0.34.17 (Thursday batch)
-            de: PR an release-0.34.17 (Donnerstagspaket)
+            en: PR to release-0.34.18 (Thursday batch)
+            de: PR an release-0.34.18 (Donnerstagspaket)
           coverage:
             unit: 37.4
             functional: 63.0
@@ -804,8 +804,8 @@ lanes:
           cadence: { en: one store per week from phase 2b, de: ab Phase 2b ein Speicher pro Woche }
           route: pr
           route_text:
-            en: PR to release-0.34.17 (Thursday batch)
-            de: PR an release-0.34.17 (Donnerstagspaket)
+            en: PR to release-0.34.18 (Thursday batch)
+            de: PR an release-0.34.18 (Donnerstagspaket)
           coverage:
             unit: 84.1
             functional: 86.2
@@ -1710,10 +1710,10 @@ routes:
     title: { en: Pull request, de: Pull Request }
     text:
       en: >-
-        A normal pull request to release-0.34.17, sent in the Thursday batch with its fork CI run:
+        A normal pull request to release-0.34.18, sent in the Thursday batch with its fork CI run:
         fails before, passes after.
       de: >-
-        Ein normaler Pull Request an release-0.34.17, verschickt im Donnerstagspaket mit seinem
+        Ein normaler Pull Request an release-0.34.18, verschickt im Donnerstagspaket mit seinem
         Fork-CI-Lauf: schlägt vorher fehl, besteht danach.
   - id: evidence
     title: { en: Evidence, de: Beleg }
@@ -1780,12 +1780,12 @@ gates:
     state:
       en: >-
         ran 12 Nov at 4c7840e9 and 13 Nov at 88c9b49c, red both times; the status page's operator
-        publishes the results of nightly build and test runs on release-0.34.16 and
-        release-0.34.17, one per branch
+        publishes the results of nightly build and test runs on release-0.34.16, release-0.34.17
+        and release-0.34.18, one per branch
       de: >-
         lief am 12. Nov. auf 4c7840e9 und am 13. Nov. auf 88c9b49c, beide Male rot; der Betreiber
         der Statusseite veröffentlicht die Ergebnisse nächtlicher Build- und Testläufe auf
-        release-0.34.16 und release-0.34.17, einen je Branch
+        release-0.34.16, release-0.34.17 und release-0.34.18, einen je Branch
     phase: 2a
   - id: CI-1
     name: { en: linux-unit-functional (sharded), de: linux-unit-functional (aufgeteilt) }
@@ -2068,15 +2068,15 @@ rules:
       Plattform und Befehl. Sagen, was nicht getestet wurde.
   - en: >-
       Validation, fork choice, attestation and the MatMul frontier stay out of the release branch
-      (release-0.34.17 since 15 November 2026): the maintainer kept them out of release-0.34.16
-      (btxchain/btx #464) and took onto release-0.34.17 the open pull requests that do not change
-      consensus or a spend (#714). Findings there go to E-CONSENSUS as evidence, not as pull
-      requests.
+      (release-0.34.18 since 29 November 2026): the maintainer kept them out of release-0.34.16
+      (btxchain/btx #464) and reads open pull requests against the rule that payment, qualification,
+      consensus and spend stay as they are (#990). Findings there go to E-CONSENSUS as evidence, not
+      as pull requests.
     de: >-
       Validierung, Fork-Wahl, Attestierung und die MatMul-Frontier bleiben aus dem Release-Branch
-      heraus (seit 15. November 2026 release-0.34.17): Der Maintainer hielt sie aus
-      release-0.34.16 heraus (btxchain/btx #464) und nahm in release-0.34.17 die offenen PRs auf,
-      die weder Konsens noch Coin-Ausgaben ändern (#714). Befunde dort gehen als Belege an
+      heraus (seit 29. November 2026 release-0.34.18): Der Maintainer hielt sie aus release-0.34.16
+      heraus (btxchain/btx #464) und prüft offene PRs an der Regel, dass Zahlung, Qualifikation,
+      Konsens und Ausgaben bleiben, wie sie sind (#990). Befunde dort gehen als Belege an
       E-CONSENSUS, nicht als PRs.
   - en: >-
       A second person who is not the author reviews before anything goes upstream. Lanes send their
@@ -2105,12 +2105,12 @@ never:
       Nie selbst posten, kommentieren, pushen oder einen PR öffnen. Die verantwortliche Person liest
       zuerst den ganzen Text und den Diff.
   - en: >-
-      Never open a PR into the release branch (release-0.34.17 since 15 Nov) that touches
+      Never open a PR into the release branch (release-0.34.18 since 29 Nov) that touches
       validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, fork choice or download
       scheduling in net_processing.cpp, node/matmul_trusted_attestations.* rules, or src/matmul/.
       Those go to E-CONSENSUS.
     de: >-
-      Nie einen PR an den Release-Branch (seit 15. Nov. release-0.34.17) öffnen, der
+      Nie einen PR an den Release-Branch (seit 29. Nov. release-0.34.18) öffnen, der
       validation.cpp, pow.cpp, src/consensus/, script/interpreter.cpp, die Fork-Wahl oder die
       Download-Planung in net_processing.cpp, die Regeln in node/matmul_trusted_attestations.* oder
       src/matmul/ berührt. Das geht an E-CONSENSUS.

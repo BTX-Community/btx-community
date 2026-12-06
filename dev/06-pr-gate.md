@@ -1,6 +1,6 @@
 # Before you open an upstream pull request
 
-> Last verified: 2026-11-23 · against: btxchain/btx release-0.34.17 @ d9a94804 · owner role: hub editor
+> Last verified: 2026-12-05 · against: btxchain/btx release-0.34.18 @ 32fe4143 · owner role: hub editor
 
 **Kurzfassung (DE).** Die Prüfliste vor jedem Pull Request an `btxchain/btx`. Die KI beantwortet acht
 Fragen schriftlich (Fehlerklasse, eingefrorener Bereich, gezählte Stellen, früher abgelehnt,
@@ -70,22 +70,31 @@ Source: the class-check rules of the lanes ([`07-lanes.md`](07-lanes.md) §5, §
 
 ## 2. What the release line takes
 
-The release line takes no validation, fork-choice, attestation or MatMul-frontier changes. The
-maintainer (numair) on #464 (11 Nov): the validation, fork-choice and MatMul-frontier entries stay
+The release line takes no validation, fork-choice, attestation or MatMul-frontier changes from
+contributor pull requests (the maintainer's own change of 5 Dec is below). The maintainer (numair)
+on #464 (11 Nov): the validation, fork-choice and MatMul-frontier entries stay
 out of `release-0.34.16`. The closing notes on #461, #462, #463, #479, #484 and #515 (11 Nov) give
 the same reason in one line each: the change alters validation, what a signer is told to attest, or
 MatMul frontier state.
 
-Since 15 Nov the release branch is `release-0.34.17`; `release-0.34.16` equals `main` and the
-v0.34.16 tag (`074dac16`) and has not moved since. The maintainer cherry-picks PRs onto
-`release-0.34.17` in rounds and leaves each PR open with a note. On 16 Nov he took "the open pull
-requests through #792 that do not change consensus or a spend" (#714). On 15 Nov he said the #464
-list was taken against an older `release-0.34.16` and "the closed set from 2026-11-03 is not being
-replayed into this branch" (#464). This hub keeps the frozen set below out of `release-0.34.17`.
+From 15 to 28 Nov the release branch was `release-0.34.17`. The maintainer cherry-picked PRs onto
+it in rounds and left each PR open with a note. On 16 Nov he took "the open pull requests through
+#792 that do not change consensus or a spend" (#714). On 15 Nov he said the #464 list was taken
+against an older `release-0.34.16` and "the closed set from 2026-11-03 is not being replayed into
+this branch" (#464). From 20 Nov he named the cut in these words: "The items that can land without
+a signature-format change or a block-connection change are on `release-0.34.17`" (#714, 20 Nov).
+On 28 Nov `release-0.34.17` was merged into `main`, which is now the v0.34.17 tag (`d442b682`);
+`release-0.34.16` still equals the v0.34.16 tag (`074dac16`).
 
-From 20 Nov the maintainer names the cut in these words: "The items that can land without a
-signature-format change or a block-connection change are on `release-0.34.17`" (#714, 20 Nov).
-What stayed off, and why, is in [`01-state.md`](01-state.md) §2 [read].
+Since 29 Nov the release branch is `release-0.34.18`, and the rounds are posted on #990, the
+maintainer's pull request for it. Its description says the branch "does not change consensus,
+script, issuance, fork choice, or who qualifies", and open PRs are "read against the rule that
+payment, qualification, consensus, and spend stay as they are" (#990). On 5 Dec a commit of the
+maintainer's own, `32fe4143`, puts the unshield-velocity cap back, enforced only on a block that
+contains a shielded bundle. Since then `doc/release-notes-0.34.18.md:3` leaves "consensus" out of
+that list, and line 5 names "One consensus restoration" (#990, 5 Dec; [`01-state.md`](01-state.md)
+§2). This hub keeps the frozen set below out of `release-0.34.18`. What stayed off, and why, is in
+[`01-state.md`](01-state.md) §2 [read].
 
 In files, this hub reads the frozen set as [inferred, conservative]:
 - `src/validation.cpp`, `src/pow.cpp`, `src/consensus/`, `src/script/interpreter.cpp`
@@ -123,7 +132,7 @@ Paragraph: <why it matters; what change would satisfy it; no release-branch chan
 
 ```markdown
 ## Problem
-<what goes wrong and who sees it>. At `<sha8>` on release-0.34.17: `src/<file>.cpp:<line>` (and N more sites, listed below).
+<what goes wrong and who sees it>. At `<sha8>` on release-0.34.18: `src/<file>.cpp:<line>` (and N more sites, listed below).
 
 ## Class
 <Kxx name>. Status before this PR: <swept / rule only / not counted>. Sites counted on `<sha8>` with:
@@ -147,7 +156,7 @@ Invariant kept: <one sentence; quote AGENTS.md where it applies>.
 <platforms, suites, paths not run; and why>
 
 ## Base
-release-0.34.17 at `<full sha>`
+release-0.34.18 at `<full sha>`
 ```
 
 - One class per PR. No unrelated changes. No tool-advert footer in the body.
@@ -208,7 +217,7 @@ The AI fills this in and stops. The person ticks it.
 
 - [ ] The eight questions are answered in writing (§1).
 - [ ] The live head was re-checked just before posting
-      (`git fetch origin && git log -1 --format=%h origin/release-0.34.17`); the branch is rebased
+      (`git fetch origin && git log -1 --format=%h origin/release-0.34.18`); the branch is rebased
       onto it and the sites were recounted if it moved.
 - [ ] The class is named; the sites were counted with a command that is pasted in the PR.
 - [ ] Fails before and passes after, with both SHAs, the platform and the exact commands; the fork
