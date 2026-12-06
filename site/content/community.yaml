@@ -689,6 +689,27 @@ categories:
           de: >-
             Der Quellcode des Miners ist nicht veröffentlicht: Das Repository enthält Skripte und
             Binär-Releases, ohne Lizenz. 2 % Dev-Gebühr, 0 % bei ninjaraider.
+      - id: btx-miner
+        name: btx-miner
+        url: https://github.com/codyvolckmar/btx-miner
+        tags: [gpu, nvidia, linux, open source, scripts]
+        description:
+          en: >-
+            A single Bash script that installs nekominer with a checked SHA-256, keeps it running
+            and shows a status menu; it also runs headless over SSH or cron. Supports several GPUs
+            per machine.
+          de: >-
+            Ein einzelnes Bash-Skript, das nekominer mit geprüfter SHA-256 installiert, am Laufen
+            hält und ein Statusmenü zeigt; es läuft auch ohne Oberfläche über SSH oder Cron.
+            Unterstützt mehrere GPUs pro Rechner.
+        note:
+          en: >-
+            MIT licence. The script is open, the miner it runs is nekominer (closed source). It
+            starts on ninjaraider, where nekominer charges no dev fee, with BTX Pool as fallback.
+          de: >-
+            MIT-Lizenz. Das Skript ist offen, der Miner dahinter ist nekominer (Closed Source). Es
+            startet auf ninjaraider, wo nekominer keine Dev-Gebühr nimmt, mit BTX Pool als
+            Ausweichpool.
       - id: forgeminer
         name: ForgeMiner
         url: https://github.com/0xHashRaptor/ForgeMiner

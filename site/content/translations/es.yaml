@@ -433,6 +433,19 @@ translations:
     El código fuente del minero no está publicado: el repositorio contiene scripts y versiones
     binarias, sin licencia. Comisión de desarrollador del 2 %, 0 % en ninjaraider.
 - en: >-
+    A single Bash script that installs nekominer with a checked SHA-256, keeps it running and shows a
+    status menu; it also runs headless over SSH or cron. Supports several GPUs per machine.
+  es: >-
+    Un único script de Bash que instala nekominer con SHA-256 verificado, lo mantiene en marcha y
+    muestra un menú de estado; también funciona sin interfaz por SSH o cron. Admite varias GPU por
+    equipo.
+- en: >-
+    MIT licence. The script is open, the miner it runs is nekominer (closed source). It starts on
+    ninjaraider, where nekominer charges no dev fee, with BTX Pool as fallback.
+  es: >-
+    Licencia MIT. El script es abierto; el minero que ejecuta es nekominer (código cerrado). Empieza
+    en ninjaraider, donde nekominer no cobra comisión de desarrollador, con BTX Pool como respaldo.
+- en: >-
     The same WBTX test bridge as btx.supply, on the Robinhood Chain testnet. Test tokens have no
     value.
   es: >-
