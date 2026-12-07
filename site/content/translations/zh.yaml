@@ -2454,3 +2454,7 @@ translations:
     Not audited by us. Only install wallets from the link here, keep your seed offline, never type
     it into a website and never upload a wallet file to one.
   zh: 未经我们审计。只从这里的链接安装钱包，离线保管种子，绝不在网站上输入，也绝不向网站上传钱包文件。
+- en: "Step-by-step guide from the Byron Bay team. It covers why a sync from genesis stops at 126,978 (issue #272), how to start from the built-in assumeutxo-228000 snapshot, and the checks to run once the node is up."
+  zh: "Byron Bay 团队的分步指南：说明从创世区块同步为何停在 126,978（issue #272），如何从内置的 assumeutxo-228000 快照启动，以及节点运行后要做的检查。"
+- en: "Catching up from 228,000 to the tip with full ExactReplay takes weeks and needs a GPU (issue #1150). The guide is updated when the #272 fix ships in a release."
+  zh: "以完整 ExactReplay 从 228,000 追到链顶需要数周，并且需要 GPU（issue #1150）。#272 的修复随正式版本发布后，本指南会更新。"

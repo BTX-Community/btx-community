@@ -818,6 +818,27 @@ categories:
         note:
           en: One signer, the operator. A height is sometimes skipped; then there is no file, not a wrong one.
           de: Ein Signer, der Betreiber. Manchmal fällt eine Höhe aus; dann gibt es keine Datei, keine falsche.
+      - id: byron-sync-guide
+        name: Sync past block 126,978
+        url: https://api-explorer.btxbyronbay.com/snapshots/SYNC-GUIDE.md
+        tags: [guide, snapshot, stuck heights]
+        description:
+          en: >-
+            Step-by-step guide from the Byron Bay team. It covers why a sync from genesis stops at
+            126,978 (issue #272), how to start from the built-in assumeutxo-228000 snapshot, and
+            the checks to run once the node is up.
+          de: >-
+            Schritt-für-Schritt-Anleitung des Byron-Bay-Teams: warum ein Sync ab Genesis bei 126.978
+            stehen bleibt (Issue #272), wie man mit dem eingebauten Snapshot assumeutxo-228000
+            startet, und welche Prüfungen danach laufen sollten.
+        note:
+          en: >-
+            Catching up from 228,000 to the tip with full ExactReplay takes weeks and needs a GPU
+            (issue #1150). The guide is updated when the #272 fix ships in a release.
+          de: >-
+            Das Aufholen von 228.000 bis zur Spitze mit vollem ExactReplay dauert Wochen und braucht
+            eine GPU (Issue #1150). Die Anleitung wird aktualisiert, sobald der #272-Fix in einem
+            Release erscheint.
       - id: node-help
         name: Node help
         url: https://network.btx-monitoring.com/help/
