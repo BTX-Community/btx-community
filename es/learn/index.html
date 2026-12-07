@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es" class="d02-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qué es BTX, cada dato con una fuente que puedes abrir, y qué trae la versión más reciente del nodo.">
+  <meta name="color-scheme" content="dark light">
+  
+  <title>Conocer BTX · Comunidad BTX</title>
+  <link rel="alternate" hreflang="en" href="/learn/">
+  <link rel="alternate" hreflang="de" href="/de/learn/">
+  <link rel="alternate" hreflang="es" href="/es/learn/">
+  <link rel="alternate" hreflang="fr" href="/fr/learn/">
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/learn/">
+  <link rel="preload" href="/static/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/community.css?v=d3b3e89fa8e3">
+  <script src="/static/js/theme.js?v=afc2f9f724ae"></script>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02">
+  <a class="d02-skip" href="#main">Ir al contenido</a>
+  <header class="d02-top">
+    <div class="d02-wrap d02-top__in">
+      <a class="d02-logo" href="/es/">
+        <svg class="d02-logo__mark" viewBox="0 0 25 25" width="25" height="25" aria-hidden="true" focusable="false">
+          <rect class="d02-logo__cell" x="0" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="0" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell d02-logo__cell--on" x="9" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="9" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="0" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="9" y="18" width="7" height="7"/>
+          <rect class="d02-logo__cell" x="18" y="18" width="7" height="7"/>
+        </svg>
+        <span class="d02-logo__name">BTX</span><span class="d02-logo__sub">/community</span><span class="d02-sr">, página de inicio</span>
+      </a>
+      <nav class="d02-nav" aria-label="Páginas">
+        <a class="d02-nav__a" href="/es/" aria-current="page">Empieza aquí</a>
+        <a class="d02-nav__a" href="/es/infra/">Participa</a>
+        <a class="d02-nav__a" href="/es/network/">Red</a>
+        <a class="d02-nav__a" href="/es/links/">Directorio</a>
+        <a class="d02-nav__a" href="/es/dev/">Desarrolla</a>
+      </nav>
+      <div class="d02-tools">
+        <a class="d02-pill" id="status-badge" href="/es/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="es">
+          <span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Estado: </span><span data-live="overall" data-label-normal="Todo normal" data-label-degraded="Degradado" data-label-incident="Incidencia">Sin datos</span><span class="d02-pill__h"><span class="d02-sr">, Altura de bloque </span><span data-live="height"></span></span>
+        </a>
+        <a class="d02-tool d02-tool--search" href="/es/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="d02-tool__t">Buscar</span><span class="d02-sr"> en el directorio</span><kbd class="d02-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-lang">
+          <summary class="d02-tool d02-tool--lang" aria-label="Idioma: Español"><span aria-hidden="true">ES</span></summary>
+          <nav class="d02-lang__list" aria-label="Idioma">
+            <a class="d02-lang__a" href="/learn/" hreflang="en" lang="en"><span class="d02-lang__code">EN</span> English</a>
+            <a class="d02-lang__a" href="/de/learn/" hreflang="de" lang="de"><span class="d02-lang__code">DE</span> Deutsch</a>
+            <a class="d02-lang__a" href="/es/learn/" hreflang="es" lang="es" aria-current="true"><span class="d02-lang__code">ES</span> Español</a>
+            <a class="d02-lang__a" href="/fr/learn/" hreflang="fr" lang="fr"><span class="d02-lang__code">FR</span> Français</a>
+            <a class="d02-lang__a" href="/zh/learn/" hreflang="zh-Hans" lang="zh-Hans"><span class="d02-lang__code">ZH</span> 中文</a>
+          </nav>
+        </details>
+        <button class="d02-tool d02-tool--theme" type="button" data-theme-switch data-to-light="Cambiar al tema claro" data-to-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema claro" hidden>
+          <svg class="d02-theme__sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="d02-theme__moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <details class="d02-menu">
+          <summary class="d02-tool d02-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="d02-sr">Menú</span></summary>
+          <nav class="d02-sheet" aria-label="Páginas">
+            <ul class="d02-sheet__list">
+              <li><a class="d02-sheet__a" href="/es/" aria-current="page"><span class="d02-sheet__n" aria-hidden="true">01</span>Empieza aquí</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/">Resumen</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/learn/" aria-current="page">Aprende BTX</a></li>
+                </ul>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/infra/"><span class="d02-sheet__n" aria-hidden="true">02</span>Participa</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/network/"><span class="d02-sheet__n" aria-hidden="true">03</span>Red</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/links/"><span class="d02-sheet__n" aria-hidden="true">04</span>Directorio</a>
+              </li>
+              <li><a class="d02-sheet__a" href="/es/dev/"><span class="d02-sheet__n" aria-hidden="true">05</span>Desarrolla</a>
+                <ul class="d02-sheet__sub">
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/dev/">Empieza aquí</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/dev/work/">Trabajo en curso</a></li>
+                  <li><a class="d02-sheet__a d02-sheet__a--sub" href="/es/projects/">Proyectos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <nav class="d02-subnav" aria-label="Empieza aquí">
+      <div class="d02-wrap d02-subnav__in">
+        <a class="d02-subnav__a" href="/es/">Resumen</a>
+        <a class="d02-subnav__a" href="/es/learn/" aria-current="page">Aprende BTX</a>
+      </div>
+    </nav>
+  </header>
+  <div class="d02-wrap d02-read">
+    <nav class="d02-rail" aria-label="Pasos de esta página" data-rail>
+      <p class="d02-rail__k">Pasos</p>
+      <ol class="d02-rail__list">
+        <li><a class="d02-rail__a" href="#about"><span class="d02-rail__n" aria-hidden="true">01</span><span class="d02-rail__t">¿Qué es BTX?</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-newcomers"><span class="d02-rail__n" aria-hidden="true">02</span><span class="d02-rail__t">Nuevo en BTX</span><span class="d02-rail__c">7</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-miners"><span class="d02-rail__n" aria-hidden="true">03</span><span class="d02-rail__t">Minería</span><span class="d02-rail__c">4</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-nodes"><span class="d02-rail__n" aria-hidden="true">04</span><span class="d02-rail__t">Operar un nodo</span><span class="d02-rail__c">7</span></a></li>
+        <li><a class="d02-rail__a" href="#lane-developers"><span class="d02-rail__n" aria-hidden="true">05</span><span class="d02-rail__t">Hazte desarrollador de BTX</span><span class="d02-rail__c">3</span></a></li>
+        <li><a class="d02-rail__a" href="#next"><span class="d02-rail__n" aria-hidden="true">06</span><span class="d02-rail__t">Novedades de la v0.34.17</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main">
+      <header class="d02-head">
+        <p class="d02-mark">// empieza aquí / aprende btx</p>
+        <h1 class="d02-h1">Conocer BTX</h1>
+        <p class="d02-lead">Qué es BTX y qué trae la próxima versión.</p>
+        <p class="d02-badges">
+          <span class="d02-badge d02-badge--lime">notas de versión comprobadas 2026-12-03</span>
+          <span class="d02-badge d02-badge--cyan">se aplica a v0.34.17</span>
+        </p>
+        <div class="d02-progress" data-progress>
+          <p class="d02-progress__label">Paso <span data-progress-now>01</span> de 06</p>
+          <ol class="d02-progress__bar" aria-hidden="true">
+            <li class="d02-progress__seg is-done"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+            <li class="d02-progress__seg"></li>
+          </ol>
+        </div>
+      </header>
+      <details class="d02-otp">
+        <summary class="d02-otp__sum">Pasos de esta página <span class="d02-otp__c">6</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="d02-otp__list">
+          <li><a class="d02-otp__a" href="#about"><span class="d02-rail__n" aria-hidden="true">01</span>¿Qué es BTX?</a></li>
+          <li><a class="d02-otp__a" href="#lane-newcomers"><span class="d02-rail__n" aria-hidden="true">02</span>Nuevo en BTX <span class="d02-rail__c">7</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-miners"><span class="d02-rail__n" aria-hidden="true">03</span>Minería <span class="d02-rail__c">4</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-nodes"><span class="d02-rail__n" aria-hidden="true">04</span>Operar un nodo <span class="d02-rail__c">7</span></a></li>
+          <li><a class="d02-otp__a" href="#lane-developers"><span class="d02-rail__n" aria-hidden="true">05</span>Hazte desarrollador de BTX <span class="d02-rail__c">3</span></a></li>
+          <li><a class="d02-otp__a" href="#next"><span class="d02-rail__n" aria-hidden="true">06</span>Novedades de la v0.34.17</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step" id="about" aria-labelledby="about-title">
+        <h2 class="d02-step__h" id="about-title"><span class="d02-step__n" aria-hidden="true">01</span>¿Qué es BTX?</h2>
+        <div class="d02-cards">
+          <article class="d02-card" id="fact-supply" aria-labelledby="fact-supply-title">
+            <h3 class="d02-card__t" id="fact-supply-title">Suministro fijo</h3>
+            <p>Como máximo 21 millones de BTX, como en Bitcoin. Llega un bloque cada 90 segundos aproximadamente; su recompensa de 20 BTX se reduce a la mitad cada 525.000 bloques, más o menos cada 18 meses.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" rel="noopener noreferrer">Fuente: Suministro fijo ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-matmul" aria-labelledby="fact-matmul-title">
+            <h3 class="d02-card__t" id="fact-matmul-title">Minería por multiplicación de matrices</h3>
+            <p>En lugar de calcular hashes, los mineros multiplican matrices grandes, el trabajo para el que están hechos los aceleradores de IA. Desde el bloque 185.000, un nodo que comprueba los bloques por sí mismo vuelve a calcular cada uno exactamente en una GPU homologada de NVIDIA (CUDA) o Apple (Metal); los nodos sin ella siguen comprobaciones firmadas por otros. No se puede minar con la CPU.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-gpu-verified-network-transition.md" rel="noopener noreferrer">Fuente: Minería por multiplicación de matrices ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-post-quantum" aria-labelledby="fact-post-quantum-title">
+            <h3 class="d02-card__t" id="fact-post-quantum-title">Firmas poscuánticas</h3>
+            <p>Las monedas se bloquean con firmas pensadas para resistir a los ordenadores cuánticos: ML-DSA-44 (NIST FIPS 204) para el gasto diario y SLH-DSA (FIPS 205) como respaldo basado en hashes. Estas direcciones P2MR empiezan por btx1z.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/main/doc/btx-pqc-spec.md" rel="noopener noreferrer">Fuente: Firmas poscuánticas ↗</a></p>
+          </article>
+          <article class="d02-card" id="fact-bitcoin-core" aria-labelledby="fact-bitcoin-core-title">
+            <h3 class="d02-card__t" id="fact-bitcoin-core-title">Basado en Bitcoin Knots</h3>
+            <p>El nodo deriva de Bitcoin Knots v29.2, una variante de Bitcoin Core. btxd, btx-cli, la interfaz RPC y los PSBT funcionan como los conocen los usuarios de Bitcoin; lo que cambia es la prueba de trabajo, las firmas y algunas reglas de red.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">Fuente: Basado en Bitcoin Knots ↗</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="d02-step" id="lane-newcomers" aria-labelledby="lane-newcomers-title">
+        <h2 class="d02-step__h" id="lane-newcomers-title"><span class="d02-step__n" aria-hidden="true">02</span>Nuevo en BTX</h2>
+        <p class="d02-prose">BTX es un fork poscuántico de Bitcoin con un suministro máximo fijo y su propia prueba de trabajo (MatMul). Lo sostiene una comunidad abierta, no una empresa.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/learn/"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">Qué es BTX</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Unos pocos datos, cada uno con su fuente.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://btx.dev/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">Introducción oficial</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Escrita para v0.33.2; las versiones más nuevas difieren en algunos puntos.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Cómo está la red</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">La página de estado, en palabras sencillas.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/links/#cat-community"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">Pregunta a la comunidad</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">El grupo de la comunidad en Telegram.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/links/#cat-wallets"><span class="d02-todo__n" aria-hidden="true">05</span><span class="d02-todo__t">Elegir una cartera</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Lee antes «Antes de comprar o recibir BTX», más abajo.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">06</span><span class="d02-todo__t">¿Monedas en el antiguo monedero de navegador de btx.dev?</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Siguen en la cadena, y tu archivo .btxwallet las sigue controlando. La sección 12 de la guía de autocustodia explica cómo moverlas.</p>
+          </li>
+          <li class="d02-todo__i d02-todo__i--warn">
+            <aside class="d02-warn" role="note">
+              <svg class="d02-warn__ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3l9 16H3z M12 10v4 M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p><strong>Nunca compartas tu semilla ni tu clave privada. Nadie de la comunidad te la pedirá; los mensajes directos que ofrecen ayuda o &#34;soporte&#34; son estafas.</strong></p>
+            </aside>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-miners" aria-labelledby="lane-miners-title">
+        <h2 class="d02-step__h" id="lane-miners-title"><span class="d02-step__n" aria-hidden="true">03</span>Minería</h2>
+        <p class="d02-prose">Para minar hace falta una GPU. Puedes minar en solitario contra tu propio nodo y quedarte cada bloque, o unirte a un pool para cobrar de forma más regular.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/links/#cat-miners"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">Elegir un software de minería</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Por ejemplo easyBTX (una app para Mac y Linux; en Windows mediante WSL) o matador (código abierto).</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">Mejor un pool más pequeño</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Si un pool encuentra la mayoría de los bloques, la red depende de él; la página de estado muestra los porcentajes actuales.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/links/#cat-pools"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Usa tu propia dirección btx1z</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">El inicio rápido de matador trae una dirección de cobro de ejemplo que no es tuya y dos pools que ya no funcionan. Pon tu propia dirección y un pool de nuestra lista de enlaces.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-cuda-mining-troubleshooting.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">Problemas con una tarjeta NVIDIA</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">La guía oficial de solución de problemas de CUDA; partes de ella describen el camino CUDA anterior al bloque 185.000.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-nodes" aria-labelledby="lane-nodes-title">
+        <h2 class="d02-step__h" id="lane-nodes-title"><span class="d02-step__n" aria-hidden="true">04</span>Operar un nodo</h2>
+        <p class="d02-prose">Cada nodo retransmite bloques y mantiene la red accesible. Un nodo solo comprueba cada bloque por sí mismo con una GPU que supere la autoprueba de btxd. Sin ella, ejecútalo como un espejo de confianza que sigue las comprobaciones firmadas de al menos dos firmantes; si no, deja de sincronizar. Los firmantes tienen los requisitos más altos.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/MendeMatthias/easynode" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">El inicio más fácil en casa: easynode</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Instala y supervisa btxd por ti.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">En un servidor</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">v0.34.16 tiene dos archivos Linux x86_64 para glibc 2.38 o posterior (Ubuntu 24.04, Debian 13): uno normal y -cuda13 para nodos con GPU (sm_120: tarjetas Blackwell RTX 50 y RTX PRO; sin el controlador). No hay archivo oficial para Windows ni macOS.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/infra/#before-installing"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Antes de instalar: la lista</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Dónde descargar, cómo comprobar el archivo y los ajustes para un nodo con fondos.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/dr-chambre/btx-snapshots/releases/latest" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">04</span><span class="d02-todo__t">Empieza desde un snapshot firmado</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Te pone al día en minutos. Una sincronización desde el génesis se detiene hoy en el bloque 126.978 (issue #272).</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://network.btx-monitoring.com/help/" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">05</span><span class="d02-todo__t">¿El nodo se atasca en una altura?</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">La ayuda para nodos explica cada caso conocido y su solución.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/infra/"><span class="d02-todo__n" aria-hidden="true">06</span><span class="d02-todo__t">¿Tienes una máquina libre?</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Siete formas de dar infraestructura a BTX, desde un nodo hasta una fuzz box.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer"><span class="d02-todo__n" aria-hidden="true">07</span><span class="d02-todo__t">Operar un firmante</span><span aria-hidden="true">↗</span></a><p class="d02-todo__d">Los firmantes (atestadores con GPU) necesitan una GPU que supere la autoprueba de btxd y deben permanecer conectados. El archivo oficial con CUDA cubre las tarjetas Blackwell (sm_120); otras tarjetas NVIDIA necesitan una compilación desde el código fuente y puede que no cumplan los requisitos. Sigue el manual de operación de los desarrolladores.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="lane-developers" aria-labelledby="lane-developers-title">
+        <h2 class="d02-step__h" id="lane-developers-title"><span class="d02-step__n" aria-hidden="true">05</span>Hazte desarrollador de BTX</h2>
+        <p class="d02-prose">El software del nodo es de código abierto y cualquiera puede enviarle un pull request en GitHub. El centro para desarrolladores te explica a ti, y a la herramienta de IA con la que trabajas, cómo compilar, probar y documentar un cambio para que pueda integrarse, y qué trabajo está abierto.</p>
+        <ol class="d02-todo">
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/dev/"><span class="d02-todo__n" aria-hidden="true">01</span><span class="d02-todo__t">Empieza aquí</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Por dónde empezar, el prompt para tu herramienta de IA y los tres niveles.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/dev/work/"><span class="d02-todo__n" aria-hidden="true">02</span><span class="d02-todo__t">Trabajo en curso</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Cobertura de pruebas, la ejecución nocturna CI-0 y las lanes que esperan responsable.</p>
+          </li>
+          <li class="d02-todo__i">
+            <a class="d02-todo__a" href="/es/projects/"><span class="d02-todo__n" aria-hidden="true">03</span><span class="d02-todo__t">Proyectos de la comunidad</span><span aria-hidden="true">→</span></a><p class="d02-todo__d">Cosas para construir y operar fuera del software del nodo.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="d02-step" id="next" aria-labelledby="next-title">
+        <h2 class="d02-step__h" id="next-title"><span class="d02-step__n" aria-hidden="true">06</span>Novedades de la v0.34.17</h2>
+        <p class="d02-prose">Desde el 28 de noviembre de 2026 la etiqueta v0.34.17 apunta a main (d442b682). GitHub la sigue mostrando como versión preliminar: su SHA256SUMS no está firmado y ExactReplay no se ejecutó para este commit. La última versión completa sigue siendo v0.34.16. 0.34.17 no cambia el consenso, la emisión ni qué trabajo MatMul cuenta.</p>
+        <p class="d02-src">Leído en las notas de versión el 2026-12-03. <a href="https://github.com/btxchain/btx/releases/tag/v0.34.17" rel="noopener noreferrer">Notas de versión v0.34.17 ↗</a></p>
+        <div class="d02-cards">
+          <article class="d02-card">
+            <h3 class="d02-card__t">SwapNet arranca con el nodo</h3>
+            <p>SwapNet funciona ahora por defecto como taker: busca ofertas y puede pedir una cotización, pero no gasta. Ofrecer operaciones como maker, confirmar o aceptar una invitación sigue necesitando tu revisión y un mandato. -swapnet=0 lo deja apagado; si SwapNet no logra arrancar, btxd se detiene.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">Fuente: SwapNet arranca con el nodo ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Rutas de swap más difíciles de usurpar</h3>
+            <p>Un par ya no puede apoderarse de una ruta activa de SwapNet repitiendo un paquete válido; el primer salto siguiente activo se mantiene hasta que caduca. getswapwalletinfo, que muestra la identidad del nodo y las cuentas en otras cadenas, ahora exige al propietario.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">Fuente: Rutas de swap más difíciles de usurpar ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Menos pares atascados en una cadena antigua</h3>
+            <p>Un par saliente que puede servir bloques pero se queda detrás de tu punta puede volver a desconectarse, así que el nodo ya no se aferra a él. Qué bloques son válidos no cambia.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">Fuente: Menos pares atascados en una cadena antigua ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Política de reorganización para pools y exchanges</h3>
+            <p>Los nodos de pools, exchanges y makers de swaps deben fijar -reorgpolicy=bounded. Sin la opción, un nodo mantiene la política antigua (legacy).</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">Fuente: Política de reorganización para pools y exchanges ↗</a></p>
+          </article>
+          <article class="d02-card">
+            <h3 class="d02-card__t">Los archivos traen sus bibliotecas</h3>
+            <p>Los archivos de Linux incluyen libevent, SQLite, ZeroMQ y libgomp, así que un sistema limpio no necesita paquetes extra. libc, libstdc++ y el controlador de NVIDIA siguen viniendo de tu sistema.</p>
+            <p class="d02-src"><a href="https://github.com/btxchain/btx/blob/v0.34.17/doc/release-notes-0.34.17.md" rel="noopener noreferrer">Fuente: Los archivos traen sus bibliotecas ↗</a></p>
+          </article>
+        </div>
+        <h3 class="d02-h3">Antes de cambiar</h3>
+        <ul class="d02-checks">
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-1"><label class="d02-checks__l" for="caveat-1">Solo Linux x86_64 con glibc 2.38 o posterior: Ubuntu 22.04, Debian 12 y EL9 no pueden ejecutarlo. No hay archivo para macOS ni Windows, ni aplicación de escritorio (btx-qt). Los scripts de arranque necesitan awk.</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-2"><label class="d02-checks__l" for="caveat-2">El archivo CUDA no se recompiló desde d442b682: es una compilación anterior de 0.34.17 que no indica ningún commit. Necesita una tarjeta con compute capability 8.0 o superior y no incluye el controlador de NVIDIA.</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-3"><label class="d02-checks__l" for="caveat-3">Con fondos, minería o un firmante, fija swapnet=0, modelnet=0 y natpmp=0. Las notas de versión no registran ningún swap con fondos reales, ni BTX/BTC ni BTX/ETH.</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-4"><label class="d02-checks__l" for="caveat-4">Descomprime el archivo completo y ejecuta bin/btxd desde él. Un bin/btxd copiado por separado se cierra.</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-5"><label class="d02-checks__l" for="caveat-5">Una sincronización desde el génesis sigue deteniéndose en el bloque 126.978 (#272). Empieza con una instantánea.</label></li>
+          <li class="d02-checks__i"><input class="d02-checks__box" type="checkbox" id="caveat-6"><label class="d02-checks__l" for="caveat-6">v0.34.18 es una versión preliminar desde el 29 de noviembre de 2026, compilada desde su propia rama, no desde main. Aquí no se describe.</label></li>
+        </ul>
+      </section>
+
+      <nav class="d02-next" aria-label="¿Y ahora?">
+        <a class="d02-next__card" href="/es/#before-buying">
+          <span class="d02-next__k">siguiente · Antes de comprar o recibir BTX</span>
+          <span class="d02-next__arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="d02-next__more">
+          <li><a href="/es/links/#cat-wallets">Elegir una cartera <span aria-hidden="true">→</span></a></li>
+          <li><a href="/es/network/">Cómo está la red <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="d02-edit">¿Desactualizado o incorrecto? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Propón un cambio en GitHub ↗</a></p>
+    </main>
+  </div>
+  <footer class="d02-foot">
+    <div class="d02-wrap d02-foot__in">
+      <nav class="d02-foot__nav" aria-label="Todas las páginas">
+        <a href="/es/">Empieza aquí</a>
+        <a href="/es/infra/">Participa</a>
+        <a href="/es/network/">Red</a>
+        <a href="/es/links/">Directorio</a>
+        <a href="/es/dev/">Desarrolla</a>
+        <a href="/es/learn/">Aprende BTX</a>
+        <a href="/es/projects/">Proyectos</a>
+      </nav>
+      <p class="d02-foot__t">Proyecto independiente de la comunidad. Los enlaces llevan a terceros; no somos responsables de su contenido. Nada aquí es asesoramiento financiero.</p>
+      <p class="d02-foot__t d02-foot__arrows">→ lleva a una página de este sitio · ↗ abre otro sitio</p>
+      <p class="d02-foot__t">Esta página se tradujo del inglés con ayuda de IA. <a href="https://github.com/BTX-Community/btx-community/blob/main/site/content/translations/es.yaml" rel="noopener noreferrer">Corregir la traducción ↗</a></p>
+      <p class="d02-foot__t"><a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Código fuente ↗</a> · <span class="d02-mono">1dc931a78605</span></p>
+    </div>
+  </footer>
+</body>
+</html>
