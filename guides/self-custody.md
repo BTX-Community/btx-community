@@ -1,7 +1,7 @@
 # BTX self-custody: a practical guide
 
 *Written by [Jpp-matata](https://github.com/Jpp-matata), published here with his permission under
-[CC BY 4.0](../LICENSE-CONTENT). The commands were dry-run against the v0.34.16 release; see
+[CC BY 4.0](../LICENSE-CONTENT). The commands were dry-run against the v0.34.18 release; see
 [How this guide was checked](#how-this-guide-was-checked) at the end.*
 
 **In five lines**
@@ -13,7 +13,7 @@
 
 Coins in the old btx.dev browser wallet: see §12.
 
-Every command named here exists in v0.34.16, still the current release on the official GitHub page (checked 4 Dec 2026; 0.34.17 and 0.34.18 are prereleases).
+Every command named here exists in v0.34.18, the current release on the official GitHub page (checked 15 Dec 2026).
 
 ---
 
@@ -58,7 +58,7 @@ Every command named here exists in v0.34.16, still the current release on the of
    The blocked radios and the unplugged cable isolate the laptop. The node talks to its own tools over `lo`, so go on only if `lo` is the only interface with an address, and it shows `127.0.0.1/8` (and normally `::1/128`); other interfaces may be listed as DOWN with none. The last three commands must print nothing. If `lo` lacks `127.0.0.1/8`, run `sudo ip addr add 127.0.0.1/8 dev lo`. If `swapon --show` prints a line, run `sudo swapoff -a` and check again. If either of the last two prints, the stick keeps files after power-off: write it again with no persistence. A plain live session keeps your files in RAM; power-off erases them.
 3. Check the archive against your paper, unpack it, and start the node with networking off. Set `V` to the version you checked:
    ```
-   V=0.34.16; cd ~ && cp /media/ubuntu/TOOLS/btx-$V-x86_64-linux-gnu.tar.gz . && sha256sum btx-$V-*.tar.gz
+   V=0.34.18; cd ~ && cp /media/ubuntu/TOOLS/btx-$V-x86_64-linux-gnu.tar.gz . && sha256sum btx-$V-*.tar.gz
    tar xzf btx-$V-x86_64-linux-gnu.tar.gz && mkdir -m 700 ~/cold ~/out
    ~/btx-$V/bin/btxd -datadir=$HOME/cold -daemon -server=1 -listen=0 -connect=0 -dnsseed=0 -fixedseeds=0 -networkactive=0 -modelnet=0 -swapnet=0 -autoupdate=0 -softwareexpiry=0
    C="$HOME/btx-$V/bin/btx-cli -datadir=$HOME/cold"; $C -rpcwait -rpcwaittimeout=120 getblockcount; $C getconnectioncount
@@ -331,9 +331,10 @@ The btx.dev browser wallet is discontinued. Its balance now shows "—" because 
 
 ## How this guide was checked
 
-On 5 December 2026 the commands were run as written against the v0.34.16 Linux archive from the
-official release page, SHA-256 `9bbfff065299b3d6e863ecdeb0e54917788c1c0395cfa1d2b61bc40bf364932b`
-(the same in the GitHub digest and in `SHA256SUMS`), in an Ubuntu 24.04 container with no network.
+On 15 December 2026 the commands were run as written against the v0.34.18 Linux archive from the
+official release page, SHA-256 `b5e5703e877b0dd162d390eea60ec5c7b58d70059a6943835926b0b1b593e07d`
+(the same in the GitHub digest and in the unsigned `SHA256SUMS`), in an Ubuntu 24.04 container with
+no network. The first run, on 5 December 2026 against v0.34.16 (`9bbfff06…`), gave the same results.
 Passphrases and cards were fed from files instead of typed.
 
 | Section | Result |
