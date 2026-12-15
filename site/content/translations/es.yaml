@@ -660,11 +660,6 @@ translations:
     Qué puedes editar libremente, qué necesita un segundo par de ojos y cómo informar de una cifra
     errónea si git no es lo tuyo.
 - en: >-
-    A sync from genesis still stops at block 126,978 (#272). Start from a snapshot.
-  es: >-
-    Una sincronización desde el génesis sigue deteniéndose en el bloque 126.978 (#272). Empieza con una
-    instantánea.
-- en: >-
     Before an upgrade, stop with btx-cli stop and wait until btxd has exited; never kill it. Then back
     up the data directory and wallets.
   es: >-
@@ -2976,14 +2971,6 @@ translations:
   es: "Instala y supervisa btxd por ti."
 - en: "Easiest start at home: easynode"
   es: "El inicio más fácil en casa: easynode"
-- en: >-
-    v0.34.16 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian 13): a plain
-    one, and -cuda13 for GPU nodes (sm_120: RTX 50 and RTX PRO Blackwell cards; driver not included).
-    No official Windows or macOS archive.
-  es: >-
-    v0.34.16 tiene dos archivos Linux x86_64 para glibc 2.38 o posterior (Ubuntu 24.04, Debian 13):
-    uno normal y -cuda13 para nodos con GPU (sm_120: tarjetas Blackwell RTX 50 y RTX PRO; sin el
-    controlador). No hay archivo oficial para Windows ni macOS.
 - en: "On a server"
   es: "En un servidor"
 - en: "Catches up in minutes. A sync from genesis currently stops at block 126,978 (issue #272)."
@@ -3020,123 +3007,6 @@ translations:
   es: "Antes de instalar: la lista"
 - en: "Where to download, how to check the file, and the settings for a node with coins."
   es: "Dónde descargar, cómo comprobar el archivo y los ajustes para un nodo con fondos."
-- en: >-
-    Since 28 November 2026 the tag v0.34.17 points at main (d442b682). GitHub still lists it as a
-    pre-release: its SHA256SUMS is unsigned, and ExactReplay was not run for this commit. The newest
-    full release stays v0.34.16. 0.34.17 does not change consensus, issuance or which MatMul work
-    counts.
-  es: >-
-    Desde el 28 de noviembre de 2026 la etiqueta v0.34.17 apunta a main (d442b682). GitHub la sigue
-    mostrando como versión preliminar: su SHA256SUMS no está firmado y ExactReplay no se ejecutó
-    para este commit. La última versión completa sigue siendo v0.34.16. 0.34.17 no cambia el
-    consenso, la emisión ni qué trabajo MatMul cuenta.
-- en: >-
-    SwapNet starts with the node
-  es: >-
-    SwapNet arranca con el nodo
-- en: >-
-    SwapNet now runs by default as a taker: it looks for offers and can ask for a quote, but it does
-    not spend. Offering trades as a maker, confirming or accepting an invitation still needs your
-    review and a mandate. -swapnet=0 keeps it off; if SwapNet fails to start, btxd stops.
-  es: >-
-    SwapNet funciona ahora por defecto como taker: busca ofertas y puede pedir una cotización, pero
-    no gasta. Ofrecer operaciones como maker, confirmar o aceptar una invitación sigue necesitando
-    tu revisión y un mandato. -swapnet=0 lo deja apagado; si SwapNet no logra arrancar, btxd se
-    detiene.
-- en: >-
-    Swap routes harder to take over
-  es: >-
-    Rutas de swap más difíciles de usurpar
-- en: >-
-    A peer can no longer take over a live SwapNet route by replaying a valid packet; the first live
-    next hop stays until it expires. getswapwalletinfo, which shows the node identity and the
-    accounts on other chains, now requires the owner.
-  es: >-
-    Un par ya no puede apoderarse de una ruta activa de SwapNet repitiendo un paquete válido; el
-    primer salto siguiente activo se mantiene hasta que caduca. getswapwalletinfo, que muestra la
-    identidad del nodo y las cuentas en otras cadenas, ahora exige al propietario.
-- en: >-
-    Fewer peers stuck on an old chain
-  es: >-
-    Menos pares atascados en una cadena antigua
-- en: >-
-    An outbound peer that can serve blocks but stays behind your tip can be dropped again, so a node
-    no longer holds on to it. Which blocks are valid does not change.
-  es: >-
-    Un par saliente que puede servir bloques pero se queda detrás de tu punta puede volver a
-    desconectarse, así que el nodo ya no se aferra a él. Qué bloques son válidos no cambia.
-- en: >-
-    Reorg policy for pools and exchanges
-  es: >-
-    Política de reorganización para pools y exchanges
-- en: >-
-    Pool, exchange and swap-maker nodes should set -reorgpolicy=bounded. Without the option a node
-    keeps the old (legacy) policy.
-  es: >-
-    Los nodos de pools, exchanges y makers de swaps deben fijar -reorgpolicy=bounded. Sin la opción,
-    un nodo mantiene la política antigua (legacy).
-- en: >-
-    Archives bring their libraries
-  es: >-
-    Los archivos traen sus bibliotecas
-- en: >-
-    The Linux archives carry libevent, SQLite, ZeroMQ and libgomp, so a bare system needs no extra
-    packages. libc, libstdc++ and the NVIDIA driver still come from your system.
-  es: >-
-    Los archivos de Linux incluyen libevent, SQLite, ZeroMQ y libgomp, así que un sistema limpio no
-    necesita paquetes extra. libc, libstdc++ y el controlador de NVIDIA siguen viniendo de tu
-    sistema.
-- en: >-
-    Only Linux x86_64 with glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. No
-    macOS or Windows archive and no desktop app (btx-qt). The start scripts need awk.
-  es: >-
-    Solo Linux x86_64 con glibc 2.38 o posterior: Ubuntu 22.04, Debian 12 y EL9 no pueden
-    ejecutarlo. No hay archivo para macOS ni Windows, ni aplicación de escritorio (btx-qt). Los
-    scripts de arranque necesitan awk.
-- en: >-
-    The CUDA archive was not rebuilt from d442b682: it is an earlier build of 0.34.17 that names no
-    commit. It needs a card with compute capability 8.0 or newer and does not include the NVIDIA
-    driver.
-  es: >-
-    El archivo CUDA no se recompiló desde d442b682: es una compilación anterior de 0.34.17 que no
-    indica ningún commit. Necesita una tarjeta con compute capability 8.0 o superior y no incluye el
-    controlador de NVIDIA.
-- en: >-
-    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
-    no swap with real funds, neither BTX/BTC nor BTX/ETH.
-  es: >-
-    Con fondos, minería o un firmante, fija swapnet=0, modelnet=0 y natpmp=0. Las notas de versión
-    no registran ningún swap con fondos reales, ni BTX/BTC ni BTX/ETH.
-- en: >-
-    v0.34.18 has been a pre-release since 29 November 2026, built from its own branch, not from
-    main. It is not described here.
-  es: >-
-    v0.34.18 es una versión preliminar desde el 29 de noviembre de 2026, compilada desde su propia
-    rama, no desde main. Aquí no se describe.
-- en: >-
-    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
-    v0.34.16 and v0.34.17 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for
-    each file with "shasum -a 256 <file>" ("sha256sum" on Linux).
-  es: >-
-    Las versiones recientes no traen un archivo de sumas de control firmado: el último
-    SHA256SUMS.asc fue para v0.34.6, y v0.34.16 y v0.34.17 traen un SHA256SUMS sin firmar. Compara
-    el SHA-256 que GitHub muestra para cada archivo con "shasum -a 256 <archivo>" ("sha256sum" en
-    Linux).
-- en: >-
-    A new node cannot sync from genesis: v0.34.15 to v0.34.17 stop at block 126,978. Start from a
-    signed snapshot, and do not run -reindex until a release fixes it.
-  es: >-
-    Un nodo nuevo no puede sincronizar desde el génesis: de la v0.34.15 a la v0.34.17 se detienen en
-    el bloque 126.978. Empieza con una instantánea firmada y no ejecutes -reindex hasta que una
-    versión lo corrija.
-- en: >-
-    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 and v0.34.17 have
-    archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is
-    no official Windows build.
-  es: >-
-    Los binarios de Linux necesitan glibc 2.38 o posterior (Ubuntu 24.04, Debian 13). v0.34.16 y
-    v0.34.17 tienen archivos para Linux y Linux con CUDA; para Mac con Apple Silicon la más reciente
-    es v0.34.15. No hay compilación oficial para Windows.
 - en: >-
     Release candidates (rc) and releases that GitHub marks as pre-release are for testing. A node
     that holds coins, mines or signs belongs on the newest full release.
@@ -3193,3 +3063,129 @@ translations:
   es: "Guía paso a paso del equipo de Byron Bay: por qué una sincronización desde génesis se detiene en 126.978 (issue #272), cómo empezar desde el snapshot integrado assumeutxo-228000 y qué comprobaciones hacer cuando el nodo esté en marcha."
 - en: "Catching up from 228,000 to the tip with full ExactReplay takes weeks and needs a GPU (issue #1150). The guide is updated when the #272 fix ships in a release."
   es: "Ponerse al día desde 228.000 hasta la punta con ExactReplay completo lleva semanas y necesita una GPU (issue #1150). La guía se actualizará cuando el arreglo de #272 llegue en una versión."
+- en: >-
+    A signer no longer counts a request it cannot answer yet, because its own check is still
+    running, as abuse. A per-peer rate limit bounds such requests instead. Upgrade signers first. A
+    ban that already exists stays until its operator removes it.
+  es: >-
+    Un firmante ya no cuenta como abuso una petición que aún no puede responder porque su propia
+    comprobación sigue en marcha. En su lugar, un límite por par acota esas peticiones. Actualiza
+    primero los firmantes. Un bloqueo que ya existe se mantiene hasta que su operador lo retire.
+- en: >-
+    A sync from genesis takes much longer than a snapshot. From block 185,000 a node without a
+    qualified GPU must run as a trusted mirror, or it stops there.
+  es: >-
+    Una sincronización desde el génesis tarda mucho más que una instantánea. A partir del bloque
+    185.000, un nodo sin una GPU cualificada debe funcionar como espejo de confianza; si no, se
+    detiene ahí.
+- en: An archive for Apple Silicon again
+  es: De nuevo un archivo para Apple Silicon
+- en: >-
+    An unknown getdata entry no longer stalls a peer's queue, the orphan set has a memory ceiling,
+    and the node checks at most one relayed shielded proof per second. What a block or a spend
+    accepts does not change.
+  es: >-
+    Una entrada getdata desconocida ya no bloquea la cola de un par, el conjunto de huérfanos tiene
+    un límite de memoria y el nodo comprueba como máximo una prueba shielded retransmitida por
+    segundo. Lo que acepta un bloque o un gasto no cambia.
+- en: >-
+    For the first time since v0.34.15 there is a macOS archive. It fixes a start-up abort of
+    SwapNet's embedded Python on macOS; 400 test starts of the archive had no failure.
+  es: >-
+    Por primera vez desde v0.34.15 hay un archivo para macOS. Corrige una interrupción al arrancar
+    el Python integrado de SwapNet en macOS; 400 arranques de prueba del archivo no tuvieron ningún
+    fallo.
+- en: >-
+    From height 125,000 to 134,999 the unshield-velocity cap again applies only to blocks with a
+    shielded bundle, the rule those blocks were mined under. Earlier releases rejected block 126,979
+    and a new node stopped there. A node already past it does not reorg.
+  es: >-
+    Desde la altura 125.000 hasta la 134.999, el límite de velocidad de unshield vuelve a aplicarse
+    solo a bloques con un paquete shielded, la regla con la que se minaron esos bloques. Versiones
+    anteriores rechazaban el bloque 126.979 y un nodo nuevo se detenía ahí. Un nodo que ya lo ha
+    superado no hace reorg.
+- en: >-
+    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.18 has archives for
+    Linux, Linux with CUDA and Apple Silicon Macs (macOS 27 or newer). There is no official Windows
+    build.
+  es: >-
+    Los binarios de Linux necesitan glibc 2.38 o posterior (Ubuntu 24.04, Debian 13). v0.34.18 tiene
+    archivos para Linux, Linux con CUDA y Macs con Apple Silicon (macOS 27 o posterior). No hay
+    compilación oficial para Windows.
+- en: >-
+    Linux x86_64 needs glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. The Mac
+    archive needs macOS 27 or newer and is not notarized. No Windows archive and no desktop app
+    (btx-qt). The start scripts need awk.
+  es: >-
+    Linux x86_64 necesita glibc 2.38 o posterior: Ubuntu 22.04, Debian 12 y EL9 no pueden
+    ejecutarlo. El archivo para Mac necesita macOS 27 o posterior y no está notarizado. No hay
+    archivo para Windows ni aplicación de escritorio (btx-qt). Los scripts de inicio necesitan awk.
+- en: >-
+    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
+    v0.34.16 to v0.34.18 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for each
+    file with "shasum -a 256 <file>" ("sha256sum" on Linux).
+  es: >-
+    Las versiones recientes no tienen un archivo de sumas firmado: el último SHA256SUMS.asc fue para
+    v0.34.6, y de v0.34.16 a v0.34.18 tienen un SHA256SUMS sin firmar. Compara el SHA-256 que GitHub
+    muestra para cada archivo con "shasum -a 256 <archivo>" ("sha256sum" en Linux).
+- en: Signers ban fewer mirrors
+  es: Los firmantes bloquean menos espejos
+- en: >-
+    Since 15 December 2026 v0.34.18 is the full release ("Latest") on GitHub. That day the tag moved
+    from 12d49e6a to 6a971bc6 and every archive was replaced, so a file downloaded before then is
+    the older build. SHA256SUMS is unsigned, and ExactReplay was not run for this commit. Script,
+    issuance and fork choice do not change.
+  es: >-
+    Desde el 15 de diciembre de 2026, v0.34.18 es la versión completa ("Latest") en GitHub. Ese día
+    la etiqueta pasó de 12d49e6a a 6a971bc6 y se sustituyeron todos los archivos; un archivo
+    descargado antes es la compilación anterior. SHA256SUMS no está firmado y ExactReplay no se
+    ejecutó para este commit. Script, emisión y elección de cadena no cambian.
+- en: >-
+    SwapNet now trades a signed directory of node contacts with peers it is already connected to
+    (-swapnetdirectory=0 turns it off) and shows pair references, which are not quotes. Litecoin and
+    BNB Smart Chain are new routes; one side of a pair is always BTX.
+  es: >-
+    SwapNet intercambia ahora con los pares ya conectados un directorio firmado de contactos de
+    nodos (-swapnetdirectory=0 lo desactiva) y muestra referencias de pares, que no son
+    cotizaciones. Litecoin y BNB Smart Chain son rutas nuevas; un lado de cada par es siempre BTX.
+- en: SwapNet shares a contact directory
+  es: SwapNet comparte un directorio de contactos
+- en: >-
+    Sync from genesis passes block 126,978
+  es: La sincronización desde el génesis supera el bloque 126.978
+- en: >-
+    The CUDA archive has not run on a GPU, says the release page, and does not name its commit. It
+    brings libcublasLt; the NVIDIA driver comes from your system.
+  es: >-
+    Según la página de la versión, el archivo CUDA no se ha ejecutado nunca en una GPU y no indica
+    su commit. Incluye libcublasLt; el controlador de NVIDIA viene de tu sistema.
+- en: >-
+    The release-notes file in the tag still says the tag points at 12d49e6a and calls v0.34.16 the
+    last final release. The release page, the manifest and the binaries say 6a971bc6.
+  es: >-
+    El archivo de notas de la versión dentro de la etiqueta aún dice que la etiqueta apunta a
+    12d49e6a y llama a v0.34.16 la última versión final. La página de la versión, el manifiesto y
+    los binarios indican 6a971bc6.
+- en: Tighter limits on peers
+  es: Límites más estrictos para los pares
+- en: >-
+    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
+    no swap with real funds.
+  es: >-
+    Con fondos, minería o firmante, pon swapnet=0, modelnet=0 y natpmp=0. Las notas de la versión no
+    registran ningún intercambio con fondos reales.
+- en: >-
+    v0.34.15 to v0.34.17 stop at block 126,978 when they sync from genesis; v0.34.18 passes it. Do
+    not run -reindex on an older release. A signed snapshot is much faster than a sync from genesis.
+  es: >-
+    v0.34.15 a v0.34.17 se detienen en el bloque 126.978 al sincronizar desde el génesis; v0.34.18
+    lo supera. No ejecutes -reindex con una versión anterior. Una instantánea firmada es mucho más
+    rápida que una sincronización desde el génesis.
+- en: >-
+    v0.34.18 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian 13): a
+    plain one, and -cuda13 for GPU nodes (driver not included). A third is for Apple Silicon Macs
+    (macOS 27 or newer). No official Windows archive.
+  es: >-
+    v0.34.18 tiene dos archivos Linux x86_64 para glibc 2.38 o posterior (Ubuntu 24.04, Debian 13):
+    uno normal y -cuda13 para nodos con GPU (sin controlador). Un tercero es para Macs con Apple
+    Silicon (macOS 27 o posterior). No hay archivo oficial para Windows.

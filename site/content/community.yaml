@@ -161,13 +161,13 @@ audiences:
           de: "Auf einem Server"
         detail:
           en: >-
-            v0.34.16 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian
-            13): a plain one, and -cuda13 for GPU nodes (sm_120: RTX 50 and RTX PRO Blackwell cards;
-            driver not included). No official Windows or macOS archive.
+            v0.34.18 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian
+            13): a plain one, and -cuda13 for GPU nodes (driver not included). A third is for Apple
+            Silicon Macs (macOS 27 or newer). No official Windows archive.
           de: >-
-            v0.34.16 hat zwei Linux-x86_64-Archive für glibc 2.38 oder neuer (Ubuntu 24.04, Debian
-            13): ein normales und -cuda13 für GPU-Nodes (sm_120: Blackwell-Karten RTX 50 und RTX
-            PRO; ohne Treiber). Kein offizielles Windows- oder macOS-Archiv.
+            v0.34.18 hat zwei Linux-x86_64-Archive für glibc 2.38 oder neuer (Ubuntu 24.04, Debian
+            13): ein normales und -cuda13 für GPU-Nodes (ohne Treiber). Ein drittes ist für Macs mit
+            Apple Silicon (macOS 27 oder neuer). Kein offizielles Windows-Archiv.
         url: https://github.com/btxchain/btx/releases
       - text:
           en: "Before you install: the checklist"

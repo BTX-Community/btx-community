@@ -504,10 +504,6 @@ translations:
     git is not your thing.
   zh: 哪些可以自由编辑，哪些需要第二个人审阅，以及如果你不熟悉 git，如何报告错误的数字。
 - en: >-
-    A sync from genesis still stops at block 126,978 (#272). Start from a snapshot.
-  zh: >-
-    从创世区块开始同步仍会停在区块 126,978（#272）。请从快照开始。
-- en: >-
     Before an upgrade, stop with btx-cli stop and wait until btxd has exited; never kill it. Then back
     up the data directory and wallets.
   zh: 升级前先用 btx-cli stop 停止节点，并等待 btxd 完全退出；不要强行结束进程。然后备份数据目录和钱包。
@@ -2279,13 +2275,6 @@ translations:
   zh: "为你安装并监控 btxd。"
 - en: "Easiest start at home: easynode"
   zh: "在家最简单的开始：easynode"
-- en: >-
-    v0.34.16 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian 13): a plain
-    one, and -cuda13 for GPU nodes (sm_120: RTX 50 and RTX PRO Blackwell cards; driver not included).
-    No official Windows or macOS archive.
-  zh: >-
-    v0.34.16 有两个 Linux x86_64 压缩包，需要 glibc 2.38 或更新（Ubuntu 24.04、Debian 13）：一个普通版，一个用于 GPU 节点的
-    -cuda13（sm_120：Blackwell RTX 50 和 RTX PRO 显卡；不含驱动）。没有官方 Windows 或 macOS 压缩包。
 - en: "On a server"
   zh: "在服务器上"
 - en: "Catches up in minutes. A sync from genesis currently stops at block 126,978 (issue #272)."
@@ -2320,105 +2309,6 @@ translations:
   zh: "安装之前：检查清单"
 - en: "Where to download, how to check the file, and the settings for a node with coins."
   zh: "从哪里下载、如何校验文件，以及持有资金的节点应如何设置。"
-- en: >-
-    Since 28 November 2026 the tag v0.34.17 points at main (d442b682). GitHub still lists it as a
-    pre-release: its SHA256SUMS is unsigned, and ExactReplay was not run for this commit. The newest
-    full release stays v0.34.16. 0.34.17 does not change consensus, issuance or which MatMul work
-    counts.
-  zh: >-
-    自 2026 年 11 月 28 日起，标签 v0.34.17 指向 main（d442b682）。GitHub 仍将其列为预发布版：其 SHA256SUMS 未签名，且未对该提交运行
-    ExactReplay。最新的正式版仍是 v0.34.16。0.34.17 不改变共识、发行量，也不改变哪些 MatMul 工作有效。
-- en: >-
-    SwapNet starts with the node
-  zh: >-
-    SwapNet 随节点启动
-- en: >-
-    SwapNet now runs by default as a taker: it looks for offers and can ask for a quote, but it does
-    not spend. Offering trades as a maker, confirming or accepting an invitation still needs your
-    review and a mandate. -swapnet=0 keeps it off; if SwapNet fails to start, btxd stops.
-  zh: >-
-    SwapNet 现在默认以 taker 身份运行：它会查找报价并可以请求报价，但不会花费资金。以 maker
-    身份提供交易、确认或接受邀请，仍需要你的审核和授权（mandate）。-swapnet=0 可将其关闭；如果 SwapNet 启动失败，btxd 会停止。
-- en: >-
-    Swap routes harder to take over
-  zh: >-
-    兑换路由更难被劫持
-- en: >-
-    A peer can no longer take over a live SwapNet route by replaying a valid packet; the first live
-    next hop stays until it expires. getswapwalletinfo, which shows the node identity and the
-    accounts on other chains, now requires the owner.
-  zh: >-
-    对等节点不能再通过重放一个有效数据包来接管正在使用的 SwapNet 路由；第一个有效的下一跳会一直保留到过期。getswapwalletinfo
-    会显示节点身份和其他链上的账户，现在需要所有者权限。
-- en: >-
-    Fewer peers stuck on an old chain
-  zh: >-
-    更少卡在旧链上的对等节点
-- en: >-
-    An outbound peer that can serve blocks but stays behind your tip can be dropped again, so a node
-    no longer holds on to it. Which blocks are valid does not change.
-  zh: >-
-    能提供区块但一直落后于你的链顶的出站对等节点可以重新被断开，节点因此不会再一直保留它。哪些区块有效不会改变。
-- en: >-
-    Reorg policy for pools and exchanges
-  zh: >-
-    矿池和交易所的重组策略
-- en: >-
-    Pool, exchange and swap-maker nodes should set -reorgpolicy=bounded. Without the option a node
-    keeps the old (legacy) policy.
-  zh: >-
-    矿池、交易所和兑换 maker 的节点应设置 -reorgpolicy=bounded。没有该选项时，节点保持旧策略（legacy）。
-- en: >-
-    Archives bring their libraries
-  zh: >-
-    归档自带所需的库
-- en: >-
-    The Linux archives carry libevent, SQLite, ZeroMQ and libgomp, so a bare system needs no extra
-    packages. libc, libstdc++ and the NVIDIA driver still come from your system.
-  zh: >-
-    Linux 归档自带 libevent、SQLite、ZeroMQ 和 libgomp，因此干净的系统无需安装额外软件包。libc、libstdc++ 和 NVIDIA 驱动仍来自你的系统。
-- en: >-
-    Only Linux x86_64 with glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. No
-    macOS or Windows archive and no desktop app (btx-qt). The start scripts need awk.
-  zh: >-
-    仅支持 glibc 2.38 或更新版本的 Linux x86_64：Ubuntu 22.04、Debian 12 和 EL9 无法运行。没有 macOS 或 Windows
-    归档，也没有桌面应用（btx-qt）。启动脚本需要 awk。
-- en: >-
-    The CUDA archive was not rebuilt from d442b682: it is an earlier build of 0.34.17 that names no
-    commit. It needs a card with compute capability 8.0 or newer and does not include the NVIDIA
-    driver.
-  zh: >-
-    CUDA 归档没有从 d442b682 重新构建：它是 0.34.17 的较早构建，未标明任何提交。它需要计算能力（compute capability）8.0 或更高的显卡，且不包含
-    NVIDIA 驱动。
-- en: >-
-    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
-    no swap with real funds, neither BTX/BTC nor BTX/ETH.
-  zh: >-
-    持有币、挖矿或作为签名者时，请设置 swapnet=0、modelnet=0 和 natpmp=0。发布说明没有记录任何使用真实资金的兑换，BTX/BTC 和 BTX/ETH 都没有。
-- en: >-
-    v0.34.18 has been a pre-release since 29 November 2026, built from its own branch, not from
-    main. It is not described here.
-  zh: >-
-    v0.34.18 自 2026 年 11 月 29 日起为预发布版，构建自其自身分支，而不是 main。此处不作介绍。
-- en: >-
-    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
-    v0.34.16 and v0.34.17 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for
-    each file with "shasum -a 256 <file>" ("sha256sum" on Linux).
-  zh: >-
-    近期版本没有签名的校验和文件：最后一个 SHA256SUMS.asc 属于 v0.34.6，v0.34.16 和 v0.34.17 附带未签名的 SHA256SUMS。请用 "shasum
-    -a 256 <文件>"（Linux 上用 "sha256sum"）与 GitHub 为每个文件显示的 SHA-256 进行比较。
-- en: >-
-    A new node cannot sync from genesis: v0.34.15 to v0.34.17 stop at block 126,978. Start from a
-    signed snapshot, and do not run -reindex until a release fixes it.
-  zh: >-
-    新节点无法从创世区块开始同步：v0.34.15 至 v0.34.17 都会停在区块 126,978。请从签名快照开始，在有版本修复之前不要运行 -reindex。
-- en: >-
-    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.16 and v0.34.17 have
-    archives for Linux and Linux with CUDA; for Apple Silicon Macs the newest is v0.34.15. There is
-    no official Windows build.
-  zh: >-
-    Linux 程序需要 glibc 2.38 或更新版本（Ubuntu 24.04、Debian 13）。v0.34.16 和 v0.34.17 提供 Linux 和带 CUDA 的 Linux
-    归档；Apple Silicon Mac 的最新版本是 v0.34.15。没有官方 Windows 版本。
 - en: >-
     Release candidates (rc) and releases that GitHub marks as pre-release are for testing. A node
     that holds coins, mines or signs belongs on the newest full release.
@@ -2458,3 +2348,104 @@ translations:
   zh: "Byron Bay 团队的分步指南：说明从创世区块同步为何停在 126,978（issue #272），如何从内置的 assumeutxo-228000 快照启动，以及节点运行后要做的检查。"
 - en: "Catching up from 228,000 to the tip with full ExactReplay takes weeks and needs a GPU (issue #1150). The guide is updated when the #272 fix ships in a release."
   zh: "以完整 ExactReplay 从 228,000 追到链顶需要数周，并且需要 GPU（issue #1150）。#272 的修复随正式版本发布后，本指南会更新。"
+- en: >-
+    A signer no longer counts a request it cannot answer yet, because its own check is still
+    running, as abuse. A per-peer rate limit bounds such requests instead. Upgrade signers first. A
+    ban that already exists stays until its operator removes it.
+  zh: >-
+    签名者不再把它因自身验证仍在进行而暂时无法回答的请求算作滥用，改为按对等节点限速。请先升级签名者。已存在的封禁会一直保留，直到其运营者解除。
+- en: >-
+    A sync from genesis takes much longer than a snapshot. From block 185,000 a node without a
+    qualified GPU must run as a trusted mirror, or it stops there.
+  zh: >-
+    从创世区块同步比使用快照慢得多。从区块 185,000 起，没有合格 GPU 的节点必须作为受信任镜像运行，否则会停在那里。
+- en: An archive for Apple Silicon again
+  zh: >-
+    重新提供 Apple Silicon 归档
+- en: >-
+    An unknown getdata entry no longer stalls a peer's queue, the orphan set has a memory ceiling,
+    and the node checks at most one relayed shielded proof per second. What a block or a spend
+    accepts does not change.
+  zh: >-
+    未知的 getdata 条目不再阻塞对等节点的队列，孤块集合有了内存上限，节点每秒最多验证一个转发的屏蔽证明。区块或支出接受什么不变。
+- en: >-
+    For the first time since v0.34.15 there is a macOS archive. It fixes a start-up abort of
+    SwapNet's embedded Python on macOS; 400 test starts of the archive had no failure.
+  zh: >-
+    自 v0.34.15 以来首次再次提供 macOS 归档。它修复了 macOS 上 SwapNet 内嵌 Python 启动时中止的问题；该归档的 400 次测试启动无一失败。
+- en: >-
+    From height 125,000 to 134,999 the unshield-velocity cap again applies only to blocks with a
+    shielded bundle, the rule those blocks were mined under. Earlier releases rejected block 126,979
+    and a new node stopped there. A node already past it does not reorg.
+  zh: >-
+    在高度 125,000 至 134,999 之间，取消屏蔽速度上限重新只适用于含屏蔽数据包的区块，这正是这些区块被挖出时的规则。早期版本会拒绝区块 126,979，新节点就停在那里。已越过该区块的节点不会发生重组。
+- en: >-
+    Linux binaries need glibc 2.38 or newer (Ubuntu 24.04, Debian 13). v0.34.18 has archives for
+    Linux, Linux with CUDA and Apple Silicon Macs (macOS 27 or newer). There is no official Windows
+    build.
+  zh: >-
+    Linux 程序需要 glibc 2.38 或更新版本（Ubuntu 24.04、Debian 13）。v0.34.18 提供 Linux、带 CUDA 的 Linux 以及 Apple Silicon Mac（macOS 27 或更新）的归档。没有官方 Windows 构建。
+- en: >-
+    Linux x86_64 needs glibc 2.38 or newer: Ubuntu 22.04, Debian 12 and EL9 cannot run it. The Mac
+    archive needs macOS 27 or newer and is not notarized. No Windows archive and no desktop app
+    (btx-qt). The start scripts need awk.
+  zh: >-
+    Linux x86_64 需要 glibc 2.38 或更新版本：Ubuntu 22.04、Debian 12 和 EL9 无法运行。Mac 归档需要 macOS 27 或更新版本，且未经公证。没有 Windows 归档，也没有桌面应用（btx-qt）。启动脚本需要 awk。
+- en: >-
+    Recent releases have no signed checksum file: the last SHA256SUMS.asc was for v0.34.6, and
+    v0.34.16 to v0.34.18 have an unsigned SHA256SUMS. Compare the SHA-256 that GitHub shows for each
+    file with "shasum -a 256 <file>" ("sha256sum" on Linux).
+  zh: >-
+    近期版本没有签名的校验和文件：最后一个 SHA256SUMS.asc 属于 v0.34.6，v0.34.16 至 v0.34.18 的 SHA256SUMS 未签名。请用 "shasum -a 256 <文件>"（Linux 上用 "sha256sum"）与 GitHub 为每个文件显示的 SHA-256 进行比较。
+- en: Signers ban fewer mirrors
+  zh: >-
+    签名者封禁的镜像更少
+- en: >-
+    Since 15 December 2026 v0.34.18 is the full release ("Latest") on GitHub. That day the tag moved
+    from 12d49e6a to 6a971bc6 and every archive was replaced, so a file downloaded before then is
+    the older build. SHA256SUMS is unsigned, and ExactReplay was not run for this commit. Script,
+    issuance and fork choice do not change.
+  zh: >-
+    自 2026 年 12 月 15 日起，v0.34.18 是 GitHub 上的正式版本（"Latest"）。当天标签从 12d49e6a 移到 6a971bc6，所有归档都被替换；在此之前下载的文件是旧构建。SHA256SUMS 未签名，此提交未运行 ExactReplay。脚本、发行量和分叉选择不变。
+- en: >-
+    SwapNet now trades a signed directory of node contacts with peers it is already connected to
+    (-swapnetdirectory=0 turns it off) and shows pair references, which are not quotes. Litecoin and
+    BNB Smart Chain are new routes; one side of a pair is always BTX.
+  zh: >-
+    SwapNet 现在会与已连接的对等节点交换一份签名的节点联系人目录（-swapnetdirectory=0 可关闭），并显示交易对参考价，但它们不是报价。Litecoin 和 BNB Smart Chain 是新路线；交易对的一方始终是 BTX。
+- en: SwapNet shares a contact directory
+  zh: >-
+    SwapNet 共享联系人目录
+- en: >-
+    Sync from genesis passes block 126,978
+  zh: >-
+    从创世区块同步可越过区块 126,978
+- en: >-
+    The CUDA archive has not run on a GPU, says the release page, and does not name its commit. It
+    brings libcublasLt; the NVIDIA driver comes from your system.
+  zh: >-
+    据发布页面称，CUDA 归档从未在 GPU 上运行过，也未注明其提交。它自带 libcublasLt；NVIDIA 驱动来自你的系统。
+- en: >-
+    The release-notes file in the tag still says the tag points at 12d49e6a and calls v0.34.16 the
+    last final release. The release page, the manifest and the binaries say 6a971bc6.
+  zh: >-
+    标签中的发行说明文件仍写着标签指向 12d49e6a，并称 v0.34.16 为最后一个正式版本。发布页面、清单和二进制文件给出的都是 6a971bc6。
+- en: Tighter limits on peers
+  zh: >-
+    对等节点的限制更严格
+- en: >-
+    With coins, mining or a signer, set swapnet=0, modelnet=0 and natpmp=0. The release notes record
+    no swap with real funds.
+  zh: >-
+    持有资金、挖矿或运行签名者时，请设置 swapnet=0、modelnet=0 和 natpmp=0。发行说明未记录任何使用真实资金的兑换。
+- en: >-
+    v0.34.15 to v0.34.17 stop at block 126,978 when they sync from genesis; v0.34.18 passes it. Do
+    not run -reindex on an older release. A signed snapshot is much faster than a sync from genesis.
+  zh: >-
+    v0.34.15 至 v0.34.17 从创世区块同步时会停在区块 126,978；v0.34.18 可以越过它。不要用旧版本运行 -reindex。签名快照比从创世区块同步快得多。
+- en: >-
+    v0.34.18 has two Linux x86_64 archives for glibc 2.38 or newer (Ubuntu 24.04, Debian 13): a
+    plain one, and -cuda13 for GPU nodes (driver not included). A third is for Apple Silicon Macs
+    (macOS 27 or newer). No official Windows archive.
+  zh: >-
+    v0.34.18 提供两个适用于 glibc 2.38 或更新版本（Ubuntu 24.04、Debian 13）的 Linux x86_64 归档：一个普通版，一个用于 GPU 节点的 -cuda13（不含驱动）。第三个用于 Apple Silicon Mac（macOS 27 或更新）。没有官方 Windows 归档。

@@ -1,9 +1,9 @@
 #!/bin/bash
-# Dry run of guides/self-custody.md against the v0.34.16 release archive.
+# Dry run of guides/self-custody.md against the v0.34.18 release archive.
 # Runs in an Ubuntu 24.04 container with --network none. Commands are copied from the guide;
 # only interactive input (passphrases, cards) is fed from files.
 #
-# Put this script and btx-0.34.16-x86_64-linux-gnu.tar.gz into one directory and run it in an
+# Put this script and btx-0.34.18-x86_64-linux-gnu.tar.gz into one directory and run it in an
 # Ubuntu 24.04 container that has python3 and no network, with that directory mounted at /t:
 #   podman run --rm --network none -v "$PWD":/t:Z <ubuntu-24.04-image-with-python3> \
 #     bash /t/self-custody-check.sh
@@ -20,7 +20,7 @@ step "§5.2 session checks"
 ip -br addr; swapon --show; grep -w persistent /proc/cmdline; echo "(end checks)"
 
 step "§5.3 unpack and start offline"
-V=0.34.16; cd ~ && cp $R/btx-$V-x86_64-linux-gnu.tar.gz . && sha256sum btx-$V-*.tar.gz
+V=0.34.18; cd ~ && cp $R/btx-$V-x86_64-linux-gnu.tar.gz . && sha256sum btx-$V-*.tar.gz
 tar xzf btx-$V-x86_64-linux-gnu.tar.gz && mkdir -m 700 ~/cold ~/out
 ls ~
 ~/btx-$V/bin/btxd -datadir=$HOME/cold -daemon -server=1 -listen=0 -connect=0 -dnsseed=0 -fixedseeds=0 -networkactive=0 -modelnet=0 -swapnet=0 -autoupdate=0 -softwareexpiry=0
