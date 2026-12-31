@@ -1,0 +1,198 @@
+{#- Draft 03 "Sunset": the frame every page of the draft shares. The look follows WRITTEN SUNSET's
+    draft (night-blue to plum gradient, ivory text, Overpass, four coloured lines); the structure is
+    new: one menu with five places, the live state on every page, a page head on the gradient, the
+    contents rail at the side and a site map at the foot. A page sets heading, crumb, lead, badges,
+    steps = [(id, label, count)], guide and onward, as on the live site. The start page fills block
+    "home"; every other page fills block "content". -#}
+{% import "_draft.html.j2" as draft_parts with context %}
+{%- set menu = [
+  ("learn", "Learn", (nav_href.learn | d), "What BTX is, step by step"),
+  ("network", "Network", (nav_href.network | d), "Live state and development"),
+  ("run", "Run a node", (nav_href.infra | d), "Nodes, archives, signers"),
+  ("directory", "Directory", (nav_href.links | d), "Wallets, pools, tools"),
+  ("build", "Build", (nav_href.dev | d), "Developers and projects"),
+] -%}
+{%- set section_of = {"home": "home", "learn": "learn", "infra": "run", "network": "network",
+                      "links": "directory", "dev": "build", "dev-work": "build", "docs": "build"} -%}
+{%- set build_pages = [("dev", "Start here", (nav_href.dev | d)), ("dev-work", "Ongoing work", (nav_href["dev-work"] | d)), ("docs", "Projects", (nav_href.docs | d))] -%}
+{%- set line_of = {"learn": "s", "network": "m", "run": "n", "directory": "m", "build": "b", "home": "s"} -%}
+{%- set current = section_of.get(subpage, "home") -%}
+{%- set _steps = steps if steps is defined else [] -%}
+{%- set _guide = guide if guide is defined else false -%}
+{%- set _lead = lead if lead is defined else none -%}
+{%- set _badges = badges if badges is defined else [] -%}
+{%- set _onward = onward if onward is defined else [] -%}
+{%- set _home = subpage == "home" -%}
+<!doctype html>
+<html lang="en" class="d02-root s3-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {{ draft_parts.head(draft, page_title or ui["title"], page_description) }}
+  <link rel="preload" href="/static/fonts/new/Overpass-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="{{ js_url }}" defer></script>
+  <script src="{{ design_js_url }}" defer></script>
+{%- block scripts %}{% endblock %}
+</head>
+<body class="d02 s3 s3--{{ current }}">
+  <a class="d02-skip" href="#main">{{ ui["skip"] }}</a>
+  {{ draft_parts.banner(draft) }}
+  <header class="s3-top">
+    <div class="s3-wrap s3-top__in">
+      <a class="s3-logo" href="{{ nav_href.home | d }}">
+        <span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span>
+        <span class="s3-logo__name">BTX Community</span><span class="d02-sr">, start page</span>
+      </a>
+      <nav class="s3-nav" aria-label="{{ ui['nav.label'] }}">
+        {%- for id, label, href, hint in menu %}
+        <a class="s3-nav__a s3-line--{{ line_of[id] }}" href="{{ href }}"{% if id == current %} aria-current="page"{% endif %}>{{ label }}</a>
+        {%- endfor %}
+      </nav>
+      <div class="s3-tools">
+        {%- if not _home %}
+        {#- The live state on every page: always a word, never only a colour. #}
+        <a class="s3-pill" id="status-badge" href="{{ nav_href.network | d }}" data-api="{{ status_api }}" data-lang="en">
+          <span class="s3-pill__dot" aria-hidden="true"></span><span class="d02-sr">{{ ui["live.status"] }}: </span><span data-live="overall" data-label-normal="Normal" data-label-degraded="{{ ui['overall.degraded'] }}" data-label-incident="{{ ui['overall.incident'] }}">{{ ui["live.nodata"] }}</span><span class="s3-pill__h"><span class="d02-sr">, {{ ui["live.height"] }} </span><span aria-hidden="true">#</span><span data-live="height"></span></span>
+        </a>
+        {%- endif %}
+        <a class="s3-tool s3-tool--search" href="{{ nav_href.links | d }}#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="s3-tool__t">{{ ui["search"] }}</span><span class="d02-sr"> {{ ui["search.where"] }}</span><kbd class="s3-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-menu s3-menu">
+          <summary class="s3-tool s3-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s3-tool__t">{{ ui["menu.open"] }}</span></summary>
+          <nav class="s3-msheet" aria-label="{{ ui['nav.label'] }}">
+            <a class="s3-msheet__search" href="{{ nav_href.links | d }}#filter">Search the directory <span aria-hidden="true">→</span></a>
+            <ul class="s3-msheet__list">
+              <li><a class="s3-msheet__a s3-line--s" href="{{ nav_href.home | d }}"{% if current == "home" %} aria-current="page"{% endif %}><span class="s3-msheet__t">Start</span><span class="s3-msheet__h">Overview and the live network</span></a></li>
+              {%- for id, label, href, hint in menu %}
+              <li><a class="s3-msheet__a s3-line--{{ line_of[id] }}" href="{{ href }}"{% if id == current %} aria-current="page"{% endif %}><span class="s3-msheet__t">{{ label }}</span><span class="s3-msheet__h">{{ hint }}</span></a>
+                {%- if id == "build" %}
+                <ul class="s3-msheet__sub">
+                  {%- for sid, slabel, shref in build_pages %}
+                  <li><a href="{{ shref }}"{% if sid == subpage %} aria-current="page"{% endif %}>{{ slabel }}</a></li>
+                  {%- endfor %}
+                </ul>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    {%- if current == "build" %}
+    <nav class="s3-subnav" aria-label="{{ ui['subnav.label'] }}">
+      <div class="s3-wrap s3-subnav__in">
+        {%- for sid, slabel, shref in build_pages %}
+        <a class="s3-subnav__a" href="{{ shref }}"{% if sid == subpage %} aria-current="page"{% endif %}>{{ slabel }}</a>
+        {%- endfor %}
+      </div>
+    </nav>
+    {%- endif %}
+  </header>
+{%- if _home %}
+  <main id="main" class="s3-home">
+{% block home %}{% endblock %}
+  </main>
+{%- else %}
+  <header class="s3-pagehead s3-line--{{ line_of[current] }}">
+    <div class="s3-wrap">
+      <p class="s3-crumb"><a href="{{ nav_href.home | d }}">Start</a> <span aria-hidden="true">/</span> {{ crumb }}</p>
+      <h1 class="s3-h1">{{ heading }}</h1>
+      {%- if _lead %}
+      <p class="s3-lede">{{ _lead }}</p>
+      {%- endif %}
+      {%- if _badges %}
+      <p class="s3-badges">
+        {%- for kind, text in _badges %}
+        <span class="s3-badge">{{ text }}</span>
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </div>
+  </header>
+  <div class="s3-wrap s3-read{% if not _steps %} s3-read--wide{% endif %}">
+    {%- if _steps %}
+    <nav class="d02-rail s3-rail" aria-label="{{ ui['steps.guide'] if _guide else ui['steps.page'] }}" data-rail>
+      <p class="s3-label">{{ ui["steps.short"] if _guide else ui["steps.page"] }}</p>
+      <ol class="s3-rail__list">
+        {%- for id, label, count in _steps %}
+        <li><a class="s3-rail__a" href="#{{ id }}"><span class="s3-rail__t">{{ label }}</span>{% if count %}<span class="s3-rail__c">{{ count }}</span>{% endif %}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
+    <main id="main" class="d02-main s3-main">
+      {%- if _guide and _steps %}
+      <div class="d02-progress s3-progress" data-progress>
+        {%- set now = '<span data-progress-now>01</span>' | safe %}
+        <p class="s3-label">{{ (ui["progress"] | e).replace("{now}", now).replace("{total}", "%02d" | format(_steps | length)) }}</p>
+        <ol class="d02-progress__bar" aria-hidden="true">
+          {%- for id, label, count in _steps %}
+          <li class="d02-progress__seg{% if loop.first %} is-done{% endif %}"></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endif %}
+      {%- if _steps %}
+      <details class="d02-otp s3-otp">
+        <summary class="s3-otp__sum">{{ ui["steps.guide"] if _guide else ui["steps.page"] }} <span class="s3-otp__c">{{ _steps | length }}</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="s3-otp__list">
+          {%- for id, label, count in _steps %}
+          <li><a class="s3-otp__a" href="#{{ id }}">{{ label }}{% if count %} <span class="s3-rail__c">{{ count }}</span>{% endif %}</a></li>
+          {%- endfor %}
+        </ol>
+      </details>
+      {%- endif %}
+{% block content %}{% endblock %}
+      {%- if _onward %}
+      <nav class="s3-next" aria-label="{{ ui['next.title'] }}">
+        <p class="s3-label">{{ ui["next.title"] }}</p>
+        <ul class="s3-next__list">
+          {%- for label, href in _onward %}
+          <li><a class="s3-next__a" href="{{ href | d }}"><span>{{ label }}</span><span aria-hidden="true">→</span></a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      {%- endif %}
+      <p class="s3-edit">{{ ui["edit.ask"] }} <a href="{{ repo_url }}/tree/main/site/content" rel="noopener noreferrer">{{ ui["edit.link"] }} ↗</a></p>
+    </main>
+  </div>
+{%- endif %}
+  <footer class="s3-foot">
+    <div class="s3-wrap">
+      <div class="s3-foot__grid">
+        <div class="s3-foot__brand">
+          <p class="s3-logo s3-logo--foot"><span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span><span class="s3-logo__name">BTX Community</span></p>
+          <p class="s3-foot__t">Run by members of the community, not by a company. Every number on this site names its source.</p>
+        </div>
+        <nav class="s3-foot__col" aria-label="Get started">
+          <p class="s3-label">Get started</p>
+          <a href="{{ nav_href.learn | d }}">Learn BTX</a>
+          <a href="{{ nav_href.home | d }}#before-buying">Before you buy BTX</a>
+          <a href="{{ nav_href.links | d }}#cat-wallets">Wallets</a>
+          <a href="{{ nav_href.links | d }}#cat-community">Community chats</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Take part">
+          <p class="s3-label">Take part</p>
+          <a href="{{ nav_href.network | d }}">Live network</a>
+          <a href="{{ nav_href.infra | d }}">Run a node</a>
+          <a href="{{ nav_href.links | d }}#cat-pools">Mining pools</a>
+          <a href="{{ nav_href.links | d }}">Link directory</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Build">
+          <p class="s3-label">Build</p>
+          <a href="{{ nav_href.dev | d }}">Developer hub</a>
+          <a href="{{ nav_href['dev-work'] | d }}">Ongoing work</a>
+          <a href="{{ nav_href.docs | d }}">Projects and papers</a>
+          <a href="{{ repo_url }}" rel="noopener noreferrer">{{ ui["repo"] }} ↗</a>
+        </nav>
+      </div>
+      <p class="s3-foot__t s3-foot__small">{{ ui["disclaimer"] }}</p>
+      <p class="s3-foot__t s3-foot__small">{{ ui["foot.arrows"] }} · Design after WRITTEN SUNSET · <span class="s3-mono">{{ version }}</span></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{% extends "design03/base.html.j2" %}
+{% import "design03/_parts.html.j2" as parts %}
+{#- The start page of draft 03: everything a first visit needs on one screen and a half. The live
+    network beside the headline, the four ways in, the facts, the whole directory as an index, and
+    the safety checklist. Every block reads the same content files as the live site. -#}
+{% set routes = {"newcomers": ("s", "S", "Start here"), "miners": ("m", "M", "Mine BTX"), "nodes": ("n", "N", "Run a node"), "developers": ("b", "B", "Build")} %}
+{% set fact_marks = {"supply": "21M", "matmul": "A×B", "post-quantum": "PQ", "bitcoin-core": "Knots"} %}
+{% block home %}
+    <section class="s3-hero" aria-labelledby="hero-title">
+      <div class="s3-wrap s3-hero__in">
+        <div class="s3-hero__text">
+          <p class="s3-kicker">Community hub · run by members, not a company</p>
+          <h1 class="s3-display" id="hero-title">Bitcoin's rules.<br><span class="s3-display__2">Post-quantum signatures.</span></h1>
+          <p class="s3-hero__lead">BTX is an open-source fork of Bitcoin Knots with 21 million coins, proof-of-work by matrix multiplication, and coins locked with signatures meant to withstand quantum computers. This site shows how to start, mine, run a node and build, with a source for every fact.</p>
+          <p class="s3-actions">
+            <a class="s3-btn s3-btn--primary" href="{{ nav_href.learn | d }}">New to BTX? Start here <span aria-hidden="true">→</span></a>
+            <a class="s3-btn" href="#before-buying">Before you buy</a>
+          </p>
+          <ul class="s3-routechips" aria-label="Ways in">
+            {%- for audience in audiences %}{% set r = routes.get(audience.id, ("s", "·", audience.title)) %}
+            <li><a class="s3-routechip s3-line--{{ r[0] }}" href="#{{ audience.id }}"><span class="s3-letter" aria-hidden="true">{{ r[1] }}</span>{{ r[2] }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+
+        {#- The live state, as a board: a word next to every colour, and the time of the data. #}
+        <section class="s3-board" id="status-badge" aria-labelledby="board-title" data-api="{{ status_api }}" data-lang="en">
+          <div class="s3-board__head">
+            <h2 class="s3-board__title" id="board-title">Network now</h2>
+            <p class="s3-state"><span class="s3-state__dot" aria-hidden="true"></span><span class="d02-sr">{{ ui["live.status"] }}: </span><span data-live="overall" data-label-normal="Normal" data-label-degraded="{{ ui['overall.degraded'] }}" data-label-incident="{{ ui['overall.incident'] }}">{{ ui["live.nodata"] }}</span></p>
+          </div>
+          <dl class="s3-board__rows">
+            <div class="s3-board__row s3-board__row--big"><dt>{{ ui["live.height"] }}</dt><dd data-live="height">–</dd></div>
+            <div class="s3-board__row"><dt>{{ ui["live.interval"] }}</dt><dd data-live="interval">–</dd></div>
+            <div class="s3-board__row"><dt>{{ ui["live.release"] }}</dt><dd data-live="release">–</dd></div>
+            <div class="s3-board__row"><dt>{{ ui["live.on_release"] }}</dt><dd data-live="on-release" data-template="{{ ui['on_release'] }}">–</dd></div>
+            <div class="s3-board__row"><dt>{{ ui["live.signers"] }}</dt><dd data-live="signers">–</dd></div>
+            <div class="s3-board__row"><dt>Mined so far</dt><dd><span data-live="supply">–</span> <span class="s3-board__sub" data-live="supply-share" data-template="{{ ui['numbers.supply_of'] }}"></span></dd></div>
+          </dl>
+          <div class="s3-board__fork" data-live="fork" data-template="{{ ui['fork.row'] }}" hidden>
+            <p class="s3-label s3-label--rose">{{ ui["fork.title"] }}</p>
+            <ul data-live="fork-rows"></ul>
+            <a href="{{ releases_url }}" rel="noopener noreferrer">{{ ui["fork.releases"] }} ↗</a>
+          </div>
+          <div class="s3-board__foot">
+            <p class="s3-board__time" data-live="updated" data-template="{{ ui['live.updated'] }}">{{ ui["live.loading"] }}</p>
+            <p class="s3-board__links"><a href="{{ nav_href.network | d }}">What these mean →</a> <a href="{{ status_page }}" rel="noopener noreferrer">Status page ↗</a></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    {#- The four ways in, side by side: the first steps of each lane, the rest one click away. #}
+    <section class="s3-wrap s3-sec" id="start" aria-labelledby="routes-title">
+      <div class="s3-sec__head">
+        <p class="s3-label">Your way in</p>
+        <h2 class="s3-h2" id="routes-title">{{ ui["start.title"] }}</h2>
+      </div>
+      <ol class="s3-routes">
+        {%- for audience in audiences %}{% set r = routes.get(audience.id, ("s", "·", audience.title)) %}
+        <li class="s3-route s3-line--{{ r[0] }}" id="{{ audience.id }}">
+          <h3 class="s3-route__t"><span class="s3-letter" aria-hidden="true">{{ r[1] }}</span>{{ audience.title }}</h3>
+          <p class="s3-route__p">{{ parts.first(audience.text) }}</p>
+          <ol class="s3-route__steps">
+            {%- for step in audience.steps | selectattr("href") | list %}{% if loop.index <= 4 %}
+            <li><a href="{{ step.href | d }}"{{ parts.rel(step.external) }}>{{ step.text }} {{ parts.arrow(step.external) }}</a></li>
+            {%- endif %}{% endfor %}
+          </ol>
+          <a class="s3-route__all" href="{{ nav_href.learn | d }}#lane-{{ audience.id }}">All {{ audience.steps | length }} steps <span aria-hidden="true">→</span></a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    {#- What BTX is, in four lines with their sources. #}
+    <section class="s3-wrap s3-sec" aria-labelledby="facts-title">
+      <div class="s3-sheet s3-facts">
+        <div class="s3-sec__head s3-sec__head--row">
+          <div>
+            <p class="s3-label">The idea</p>
+            <h2 class="s3-h2" id="facts-title">{{ ui["home.idea_title"] }}</h2>
+          </div>
+          <a class="s3-btn s3-btn--small" href="{{ nav_href.learn | d }}">Learn BTX <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="s3-facts__list">
+          {%- for fact in facts %}
+          <li class="s3-fact">
+            <p class="s3-fact__mark" aria-hidden="true">{{ fact_marks.get(fact.id, "%02d" | format(loop.index)) }}</p>
+            <div>
+              <h3 class="s3-fact__t">{{ fact.title }}</h3>
+              <p class="s3-fact__p">{{ parts.first(fact.text) }}</p>
+            </div>
+            <p class="s3-fact__src"><a href="{{ nav_href.learn | d }}#fact-{{ fact.id }}">More <span aria-hidden="true">→</span></a> <a href="{{ fact.source }}" rel="noopener noreferrer">Source ↗</a></p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {#- The directory as an index: every category, its size and its first entries. #}
+    <section class="s3-wrap s3-sec" id="find" aria-labelledby="find-title">
+      <div class="s3-sec__head s3-sec__head--row">
+        <div>
+          <p class="s3-label">Find it fast</p>
+          <h2 class="s3-h2" id="find-title">Everything around BTX</h2>
+          <p class="s3-sec__lead">{{ ui["directory.lead"].format(count=entry_count, date=checked) }}</p>
+        </div>
+        <a class="s3-btn s3-btn--small" href="{{ nav_href.links | d }}#filter">Search the directory <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="s3-index">
+        {%- for category in categories %}
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="{{ nav_href.links | d }}#cat-{{ category.id }}">{{ category.title }}</a> <span class="s3-index__n">{{ category.entries | length }}</span></h3>
+          <ul class="s3-index__list">
+            {%- for item in category.entries[:3] %}
+            <li><a href="{{ item.url }}" rel="noopener noreferrer"><span class="s3-index__name">{{ item.name }} <span aria-hidden="true">↗</span></span><span class="s3-index__host">{{ item.url.split("/")[2] }}</span></a></li>
+            {%- endfor %}
+          </ul>
+          {%- if category.risk %}
+          <p class="s3-index__risk"><span class="s3-label s3-label--rose">Risk</span> {{ parts.first(category.risk) }}</p>
+          {%- endif %}
+          {%- if category.entries | length > 3 %}
+          <a class="s3-index__more" href="{{ nav_href.links | d }}#cat-{{ category.id }}">All {{ category.entries | length }} <span aria-hidden="true">→</span></a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    {#- Safety, visible and numbered, beside the warnings of the newcomer lane. #}
+    {%- for checklist in checklists %}
+    <section class="s3-wrap s3-sec" id="{{ checklist.id }}" aria-labelledby="{{ checklist.id }}-title">
+      <div class="s3-sheet s3-safe">
+        <div class="s3-safe__head">
+          <p class="s3-label s3-label--rose">Read this once</p>
+          <h2 class="s3-h2" id="{{ checklist.id }}-title">{{ checklist.title }}</h2>
+          <p class="s3-sec__lead">{{ ui["checklists.count"].format(count=checklist.items | length) }}. Scams target new coins; these steps protect you.</p>
+          {%- for audience in audiences %}{% for step in audience.steps | rejectattr("href") %}
+          <aside class="s3-warn" role="note"><p class="s3-label s3-label--rose">Scam warning</p><p><strong>{{ step.text }}</strong>{% if step.detail %} {{ step.detail }}{% endif %}</p></aside>
+          {%- endfor %}{% endfor %}
+          <p><a href="{{ nav_href.links | d }}#cat-buying">{{ ui["home.buy_link"] }} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <ol class="s3-safe__list">
+          {%- for item in checklist.items %}
+          <li><p><strong>{{ parts.first(item) }}</strong>{% set more = parts.rest(item) %}{% if more %} {{ more }}{% endif %}</p></li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </section>
+    {%- endfor %}
+
+    {#- Where the work happens. #}
+    <section class="s3-wrap s3-sec s3-sec--last" aria-labelledby="join-title">
+      <div class="s3-sec__head">
+        <p class="s3-label">Take part</p>
+        <h2 class="s3-h2" id="join-title">An open community</h2>
+      </div>
+      <ul class="s3-join">
+        <li><a class="s3-join__a s3-line--n" href="{{ nav_href.infra | d }}"><span class="s3-join__t">Run infrastructure</span><span class="s3-join__p">Nodes, archives, signers, CI runners: what each needs and who to ask.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--b" href="{{ nav_href.dev | d }}"><span class="s3-join__t">Become a BTX dev</span><span class="s3-join__p">Send pull requests the maintainer can merge, alone or with your AI tool.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--m" href="{{ nav_href.docs | d }}"><span class="s3-join__t">Community projects</span><span class="s3-join__p">What the community can build as its own, the roadmap and research papers.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--s" href="{{ nav_href.links | d }}#cat-community"><span class="s3-join__t">Talk to people</span><span class="s3-join__p">The community chats on Telegram and X, listed in the directory.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+{% endblock %}
