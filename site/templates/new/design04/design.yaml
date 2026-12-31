@@ -1,0 +1,17 @@
+title: "Design 04 · Sunset Metro"
+summary: "Draft 03 with WRITTEN SUNSET's metro lines carried through: the four ways in drawn as a metro map with one interchange and a station per step, the history of BTX as one line with its stations, and the guides on the inner pages as lines with stops in their colour. Same content and structure as draft 03, on phone and desktop."
+source: "Built by the btx-community maintainers on the style of WRITTEN SUNSET's design01 (sent 22 Nov 2026), for review with the community. Timeline milestones up to October 2026 from that draft."
+theme: dark
+css:
+  - css/new/design03-base.css
+  - css/new/design03.css
+  - css/new/design04.css
+pages:
+  home: { template: home.html.j2, path: "", live: home }
+  learn: { template: learn.html.j2, path: "learn/", live: learn }
+  network: { template: network.html.j2, path: "network/", live: network }
+  infra: { template: infra.html.j2, path: "infra/", live: infra }
+  links: { template: links.html.j2, path: "links/", live: links }
+  dev: { template: dev.html.j2, path: "dev/", live: dev }
+  dev-work: { template: dev-work.html.j2, path: "dev/work/", live: dev-work }
+  docs: { template: docs.html.j2, path: "projects/", live: docs }
