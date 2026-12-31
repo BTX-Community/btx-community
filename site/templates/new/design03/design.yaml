@@ -1,0 +1,16 @@
+title: "Design 03 · Sunset, rebuilt for overview"
+summary: "WRITTEN SUNSET's look (design01: night-blue to plum gradient, Overpass, four coloured lines) on a new structure built for overview: one menu with five places, the live network beside the headline, the four ways in side by side, the whole directory as an index on the start page, and a site map at the foot. Reads the same content as the live site; every page of it, on phone and desktop."
+source: "Built by the btx-community maintainers on the style of WRITTEN SUNSET's design01 (sent 22 Nov 2026), for review with the community."
+theme: dark
+css:
+  - css/new/design03-base.css
+  - css/new/design03.css
+pages:
+  home: { template: home.html.j2, path: "", live: home }
+  learn: { template: learn.html.j2, path: "learn/", live: learn }
+  network: { template: network.html.j2, path: "network/", live: network }
+  infra: { template: infra.html.j2, path: "infra/", live: infra }
+  links: { template: links.html.j2, path: "links/", live: links }
+  dev: { template: dev.html.j2, path: "dev/", live: dev }
+  dev-work: { template: dev-work.html.j2, path: "dev/work/", live: dev-work }
+  docs: { template: docs.html.j2, path: "projects/", live: docs }
