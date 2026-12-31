@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" class="d02-root s3-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://btx-community.com/">
+  <title>[Draft] BTX Community · Design 04 · Sunset Metro</title>
+  <meta name="description" content="Start page of the BTX community: information and help for newcomers, miners and node operators, with the network&#39;s live state and a checked link directory.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Draft] BTX Community – Design draft, not the official layout">
+  <meta property="og:description" content="Draft 03 with WRITTEN SUNSET&#39;s metro lines carried through: the four ways in drawn as a metro map with one interchange and a station per step, the history of BTX as one line with its stations, and the guides on the inner pages as lines with stops in their colour. Same content and structure as draft 03, on phone and desktop.">
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/new/design03-base.css?v=5c32a496a560">
+  <link rel="stylesheet" href="/static/css/new/design03.css?v=28112d860678">
+  <link rel="stylesheet" href="/static/css/new/design04.css?v=2ace6730024d">
+  <link rel="preload" href="/static/fonts/new/Overpass-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02 s3 m4 s3--home">
+  <a class="d02-skip" href="#main">Skip to content</a>
+  <div class="draft-banner" role="note">
+    <p class="draft-banner__text"><strong>Design draft</strong> – not the official layout. Content may lag behind.
+      <a class="draft-banner__link" href="https://github.com/BTX-Community/btx-community/issues/75" rel="noopener noreferrer">Feedback ↗</a>
+      <a class="draft-banner__link" href="/new/">All drafts →</a>
+      <a class="draft-banner__link" href="https://btx-community.com/">This page on the live site ↗</a>
+    </p>
+  </div>
+  <header class="s3-top">
+    <div class="s3-wrap s3-top__in">
+      <a class="s3-logo" href="/new/design04/">
+        <span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span>
+        <span class="s3-logo__name">BTX Community</span><span class="d02-sr">, start page</span>
+      </a>
+      <nav class="s3-nav" aria-label="Pages">
+        <a class="s3-nav__a s3-line--s" href="/new/design04/learn/">Learn</a>
+        <a class="s3-nav__a s3-line--m" href="/new/design04/network/">Network</a>
+        <a class="s3-nav__a s3-line--n" href="/new/design04/infra/">Run a node</a>
+        <a class="s3-nav__a s3-line--m" href="/new/design04/links/">Directory</a>
+        <a class="s3-nav__a s3-line--b" href="/new/design04/dev/">Build</a>
+      </nav>
+      <div class="s3-tools">
+        <a class="s3-tool s3-tool--search" href="/new/design04/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="s3-tool__t">Search</span><span class="d02-sr"> the directory</span><kbd class="s3-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-menu s3-menu">
+          <summary class="s3-tool s3-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s3-tool__t">Menu</span></summary>
+          <nav class="s3-msheet" aria-label="Pages">
+            <a class="s3-msheet__search" href="/new/design04/links/#filter">Search the directory <span aria-hidden="true">→</span></a>
+            <ul class="s3-msheet__list">
+              <li><a class="s3-msheet__a s3-line--s" href="/new/design04/" aria-current="page"><span class="s3-msheet__t">Start</span><span class="s3-msheet__h">Overview and the live network</span></a></li>
+              <li><a class="s3-msheet__a s3-line--s" href="/new/design04/learn/"><span class="s3-msheet__t">Learn</span><span class="s3-msheet__h">What BTX is, step by step</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--m" href="/new/design04/network/"><span class="s3-msheet__t">Network</span><span class="s3-msheet__h">Live state and development</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--n" href="/new/design04/infra/"><span class="s3-msheet__t">Run a node</span><span class="s3-msheet__h">Nodes, archives, signers</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--m" href="/new/design04/links/"><span class="s3-msheet__t">Directory</span><span class="s3-msheet__h">Wallets, pools, tools</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--b" href="/new/design04/dev/"><span class="s3-msheet__t">Build</span><span class="s3-msheet__h">Developers and projects</span></a>
+                <ul class="s3-msheet__sub">
+                  <li><a href="/new/design04/dev/">Start here</a></li>
+                  <li><a href="/new/design04/dev/work/">Ongoing work</a></li>
+                  <li><a href="/new/design04/projects/">Projects</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="s3-home">
+
+    <section class="s3-hero" aria-labelledby="hero-title">
+      <div class="s3-wrap s3-hero__in">
+        <div class="s3-hero__text">
+          <p class="s3-kicker">Community hub · run by members, not a company</p>
+          <h1 class="s3-display" id="hero-title">Bitcoin's rules.<br><span class="s3-display__2">Post-quantum signatures.</span></h1>
+          <p class="s3-hero__lead">BTX is an open-source fork of Bitcoin Knots with 21 million coins, proof-of-work by matrix multiplication, and coins locked with signatures meant to withstand quantum computers. This site shows how to start, mine, run a node and build, with a source for every fact.</p>
+          <p class="s3-actions">
+            <a class="s3-btn s3-btn--primary" href="/new/design04/learn/">New to BTX? Start here <span aria-hidden="true">→</span></a>
+            <a class="s3-btn" href="#before-buying">Before you buy</a>
+          </p>
+          <ul class="s3-routechips" aria-label="Ways in">
+            <li><a class="s3-routechip s3-line--s" href="#newcomers"><span class="s3-letter" aria-hidden="true">S</span>Start here</a></li>
+            <li><a class="s3-routechip s3-line--m" href="#miners"><span class="s3-letter" aria-hidden="true">M</span>Mine BTX</a></li>
+            <li><a class="s3-routechip s3-line--n" href="#nodes"><span class="s3-letter" aria-hidden="true">N</span>Run a node</a></li>
+            <li><a class="s3-routechip s3-line--b" href="#developers"><span class="s3-letter" aria-hidden="true">B</span>Build</a></li>
+          </ul>
+        </div>
+        <section class="s3-board" id="status-badge" aria-labelledby="board-title" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="en">
+          <div class="s3-board__head">
+            <h2 class="s3-board__title" id="board-title">Network now</h2>
+            <p class="s3-state"><span class="s3-state__dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="Normal" data-label-degraded="Degraded" data-label-incident="Incident">No data</span></p>
+          </div>
+          <dl class="s3-board__rows">
+            <div class="s3-board__row s3-board__row--big"><dt>Block height</dt><dd data-live="height">–</dd></div>
+            <div class="s3-board__row"><dt>Average block time (24 h)</dt><dd data-live="interval">–</dd></div>
+            <div class="s3-board__row"><dt>Latest node release</dt><dd data-live="release">–</dd></div>
+            <div class="s3-board__row"><dt>Nodes on it</dt><dd data-live="on-release" data-template="{count} of {total} nodes">–</dd></div>
+            <div class="s3-board__row"><dt>Active signers</dt><dd data-live="signers">–</dd></div>
+            <div class="s3-board__row"><dt>Mined so far</dt><dd><span data-live="supply">–</span> <span class="s3-board__sub" data-live="supply-share" data-template="{pct} % of 21 million"></span></dd></div>
+          </dl>
+          <div class="s3-board__fork" data-live="fork" data-template="{name}: block {height}, {remaining} blocks to go (about {time})" hidden>
+            <p class="s3-label s3-label--rose">Network upgrade ahead</p>
+            <ul data-live="fork-rows"></ul>
+            <a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">Releases and release notes ↗</a>
+          </div>
+          <div class="s3-board__foot">
+            <p class="s3-board__time" data-live="updated" data-template="Data from {time}">Loading live data …</p>
+            <p class="s3-board__links"><a href="/new/design04/network/">What these mean →</a> <a href="https://network.btx-monitoring.com/" rel="noopener noreferrer">Status page ↗</a></p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="s3-wrap s3-sec" id="start" aria-labelledby="routes-title">
+      <div class="s3-sec__head">
+        <p class="s3-label">Your way in</p>
+        <h2 class="s3-h2" id="routes-title">Four lines, one interchange</h2>
+        <p class="s3-sec__lead">Pick the line for what you want to do and ride it stop by stop. Every station is one step with its link.</p>
+      </div>
+      <div class="m4-map">
+        <p class="m4-hub"><span class="m4-hub__ring" aria-hidden="true"></span><span class="m4-hub__t">You are here</span></p>
+        <ol class="m4-lines">
+          <li class="m4-line s3-line--s" id="newcomers">
+            <h3 class="m4-line__name"><span class="s3-letter" aria-hidden="true">S</span><span>New to BTX<span class="m4-line__sub">7 stops</span></span></h3>
+            <ol class="m4-stops">
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/learn/"><span class="m4-stop__n">1</span><span class="m4-stop__t">What BTX is <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://btx.dev/" rel="noopener noreferrer"><span class="m4-stop__n">2</span><span class="m4-stop__t">Official introduction <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="m4-stop__n">3</span><span class="m4-stop__t">How the network is doing <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/links/#cat-community"><span class="m4-stop__n">4</span><span class="m4-stop__t">Ask the community <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/links/#cat-wallets"><span class="m4-stop__n">5</span><span class="m4-stop__t">Choose a wallet <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md" rel="noopener noreferrer"><span class="m4-stop__n">6</span><span class="m4-stop__t">Coins in the old btx.dev browser wallet? <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop m4-stop--warn">
+                <p class="m4-stop__a"><span class="m4-stop__n">7</span><span class="m4-stop__t"><strong>Never share your seed or private key.</strong></span></p>
+              </li>
+            </ol>
+            <a class="m4-line__end" href="/new/design04/learn/#lane-newcomers">Line guide <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="m4-line s3-line--m" id="miners">
+            <h3 class="m4-line__name"><span class="s3-letter" aria-hidden="true">M</span><span>Mining<span class="m4-line__sub">4 stops</span></span></h3>
+            <ol class="m4-stops">
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/links/#cat-miners"><span class="m4-stop__n">1</span><span class="m4-stop__t">Pick a miner <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="m4-stop__n">2</span><span class="m4-stop__t">Prefer a smaller pool <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/links/#cat-pools"><span class="m4-stop__n">3</span><span class="m4-stop__t">Use your own btx1z address <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-cuda-mining-troubleshooting.md" rel="noopener noreferrer"><span class="m4-stop__n">4</span><span class="m4-stop__t">Problems with an NVIDIA card <span aria-hidden="true">↗</span></span></a>
+              </li>
+            </ol>
+            <a class="m4-line__end" href="/new/design04/learn/#lane-miners">Line guide <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="m4-line s3-line--n" id="nodes">
+            <h3 class="m4-line__name"><span class="s3-letter" aria-hidden="true">N</span><span>Running a node<span class="m4-line__sub">7 stops</span></span></h3>
+            <ol class="m4-stops">
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/MendeMatthias/easynode" rel="noopener noreferrer"><span class="m4-stop__n">1</span><span class="m4-stop__t">Easiest start at home: easynode <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer"><span class="m4-stop__n">2</span><span class="m4-stop__t">On a server <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/infra/#before-installing"><span class="m4-stop__n">3</span><span class="m4-stop__t">Before you install: the checklist <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/dr-chambre/btx-snapshots/releases/latest" rel="noopener noreferrer"><span class="m4-stop__n">4</span><span class="m4-stop__t">Start from a signed snapshot <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://network.btx-monitoring.com/help/" rel="noopener noreferrer"><span class="m4-stop__n">5</span><span class="m4-stop__t">Node stuck at a height? <span aria-hidden="true">↗</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/infra/"><span class="m4-stop__n">6</span><span class="m4-stop__t">Have a spare machine? <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="https://github.com/btxchain/btx/blob/main/doc/btx-matmul-v4.7-gpu-operator-runbook.md" rel="noopener noreferrer"><span class="m4-stop__n">7</span><span class="m4-stop__t">Run a signer <span aria-hidden="true">↗</span></span></a>
+              </li>
+            </ol>
+            <a class="m4-line__end" href="/new/design04/learn/#lane-nodes">Line guide <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="m4-line s3-line--b" id="developers">
+            <h3 class="m4-line__name"><span class="s3-letter" aria-hidden="true">B</span><span>Become a BTX dev<span class="m4-line__sub">3 stops</span></span></h3>
+            <ol class="m4-stops">
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/dev/"><span class="m4-stop__n">1</span><span class="m4-stop__t">Start here <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/dev/work/"><span class="m4-stop__n">2</span><span class="m4-stop__t">Ongoing work <span aria-hidden="true">→</span></span></a>
+              </li>
+              <li class="m4-stop">
+                <a class="m4-stop__a" href="/new/design04/projects/"><span class="m4-stop__n">3</span><span class="m4-stop__t">Community projects <span aria-hidden="true">→</span></span></a>
+              </li>
+            </ol>
+            <a class="m4-line__end" href="/new/design04/learn/#lane-developers">Line guide <span aria-hidden="true">→</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="s3-sec m4-history" id="history" aria-labelledby="history-title">
+      <div class="s3-wrap">
+        <div class="s3-sec__head s3-sec__head--row">
+          <div>
+            <p class="s3-label">Since March 2026</p>
+            <h2 class="s3-h2" id="history-title">The BTX line</h2>
+            <p class="s3-sec__lead">Where BTX has been, station by station, from release pages and block timestamps. On a wide screen, scroll sideways along the line.</p>
+          </div>
+        </div>
+      </div>
+      <div class="m4-track" tabindex="0" role="region" aria-label="BTX timeline, scrolls sideways">
+        <ol class="m4-track__list">
+          <li class="m4-st m4-st--done s3-line--s">
+            <p class="m4-st__when"><span class="m4-st__date">19 Mar 2026</span><span class="m4-st__where">Block 0</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Chain</p>
+              <h3 class="m4-st__t">Genesis block</h3>
+              <p class="m4-st__p">The current chain starts here. From the first block, coins are locked with post-quantum signatures and mined with MatMul.</p>
+              <a class="m4-st__src" href="https://btxscan.io/" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--m">
+            <p class="m4-st__when"><span class="m4-st__date">23 Mar 2026</span><span class="m4-st__where">Blocks 1–50,000</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Mining</p>
+              <h3 class="m4-st__t">Mining begins</h3>
+              <p class="m4-st__p">The first 50,000 blocks came in about six hours and paid the 1,000,000 BTX deployment reward. Since then a block comes about every 90 seconds.</p>
+              <a class="m4-st__src" href="https://btxscan.io/" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--n">
+            <p class="m4-st__when"><span class="m4-st__date">Jun 2026</span><span class="m4-st__where">Block 125,000</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Network</p>
+              <h3 class="m4-st__t">Post-quantum links between nodes</h3>
+              <p class="m4-st__p">v0.31.0 made nodes talk over a post-quantum encrypted connection when both support it. From block 125,000 the private pool took no new deposits.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.32.1" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--m">
+            <p class="m4-st__when"><span class="m4-st__date">10 Aug 2026</span><span class="m4-st__where">Block 185,000</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>MatMul</p>
+              <h3 class="m4-st__t">GPU-checked blocks</h3>
+              <p class="m4-st__p">MatMul v4.7: checking a block means repeating its maths exactly on a supported NVIDIA or Apple GPU. Nodes without one follow signed checks.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.33.2" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--s">
+            <p class="m4-st__when"><span class="m4-st__date">27 Aug 2026</span><span class="m4-st__where">Block 199,300</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Supply</p>
+              <h3 class="m4-st__t">Private pool closed</h3>
+              <p class="m4-st__p">BTX 0.34 closed the private pool for good; the roughly 9,689 BTX left inside is treated as burned. v0.34.4 and v0.34.5 brought stalled nodes back.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--b">
+            <p class="m4-st__when"><span class="m4-st__date">Sep 2026</span><span class="m4-st__where">v0.34.9</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Models</p>
+              <h3 class="m4-st__t">Native Model Network</h3>
+              <p class="m4-st__p">Nodes gained a helper for finding, checking and sharing open AI models. It does not change the coin&#39;s rules or spend coins by itself.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34.9" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--b">
+            <p class="m4-st__when"><span class="m4-st__date">Oct 2026</span><span class="m4-st__where">Block 244,000</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Swaps</p>
+              <h3 class="m4-st__t">Groundwork for swaps</h3>
+              <p class="m4-st__p">v0.34.13 and v0.34.14 tightened the hash-lock contracts that cross-chain swaps rely on, enforced from block 244,000.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34.14" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--n">
+            <p class="m4-st__when"><span class="m4-st__date">15 Nov 2026</span><span class="m4-st__where">v0.34.16</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Nodes</p>
+              <h3 class="m4-st__t">v0.34.16 becomes the release</h3>
+              <p class="m4-st__p">v0.34.16 became the full release, for Linux with and without CUDA. The wallet calls for presigned swap claims arrived with it.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34.16" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--done s3-line--n">
+            <p class="m4-st__when"><span class="m4-st__date">15 Dec 2026</span><span class="m4-st__where">v0.34.18</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Done: </span>Nodes</p>
+              <h3 class="m4-st__t">Sync from the first block again</h3>
+              <p class="m4-st__p">With v0.34.18 a node syncing from the first block gets past block 126,978. Archives for Linux, Linux with CUDA and Apple Silicon.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34.18" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--now s3-line--m">
+            <p class="m4-st__when"><span class="m4-st__date">31 Dec 2026</span><span class="m4-st__where">v0.34.20</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag"><span class="d02-sr">Now: </span>Now · Nodes</p>
+              <h3 class="m4-st__t">Today: v0.34.20</h3>
+              <p class="m4-st__p">The latest full release, for Linux, Linux with CUDA and Apple Silicon. Catching up spreads block requests over several peers again.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases/tag/v0.34.20" rel="noopener noreferrer">Source ↗</a>
+            </div>
+          </li>
+          <li class="m4-st m4-st--next s3-line--s">
+            <p class="m4-st__when"><span class="m4-st__date">2027</span><span class="m4-st__where">next</span></p>
+            <span class="m4-st__dot" aria-hidden="true"></span>
+            <div class="m4-st__card">
+              <p class="m4-st__tag">Next</p>
+              <h3 class="m4-st__t">Not announced</h3>
+              <p class="m4-st__p">No date for the next major version has been announced. New stations appear here when a release page names them.</p>
+              <a class="m4-st__src" href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">All releases ↗</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="s3-wrap m4-history__note">Milestones up to October 2026 from WRITTEN SUNSET's draft, checked 2026-11-21; later ones from the release pages, checked 2026-12-31.</p>
+    </section>
+    <section class="s3-wrap s3-sec" aria-labelledby="facts-title">
+      <div class="s3-sheet s3-facts">
+        <div class="s3-sec__head s3-sec__head--row">
+          <div>
+            <p class="s3-label">The idea</p>
+            <h2 class="s3-h2" id="facts-title">What makes BTX different</h2>
+          </div>
+          <a class="s3-btn s3-btn--small" href="/new/design04/learn/">Learn BTX <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="s3-facts__list">
+          <li class="s3-fact">
+            <p class="s3-fact__mark" aria-hidden="true">21M</p>
+            <div>
+              <h3 class="s3-fact__t">Fixed supply</h3>
+              <p class="s3-fact__p">At most 21 million BTX, as with Bitcoin.</p>
+            </div>
+            <p class="s3-fact__src"><a href="/new/design04/learn/#fact-supply">More <span aria-hidden="true">→</span></a> <a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" rel="noopener noreferrer">Source ↗</a></p>
+          </li>
+          <li class="s3-fact">
+            <p class="s3-fact__mark" aria-hidden="true">A×B</p>
+            <div>
+              <h3 class="s3-fact__t">Mining by matrix multiplication</h3>
+              <p class="s3-fact__p">Instead of hashing, miners multiply large matrices, the work AI accelerators are built for.</p>
+            </div>
+            <p class="s3-fact__src"><a href="/new/design04/learn/#fact-matmul">More <span aria-hidden="true">→</span></a> <a href="https://github.com/btxchain/btx/blob/main/doc/btx-gpu-verified-network-transition.md" rel="noopener noreferrer">Source ↗</a></p>
+          </li>
+          <li class="s3-fact">
+            <p class="s3-fact__mark" aria-hidden="true">PQ</p>
+            <div>
+              <h3 class="s3-fact__t">Post-quantum signatures</h3>
+              <p class="s3-fact__p">Coins are locked with signatures meant to withstand quantum computers: ML-DSA-44 (NIST FIPS 204) for everyday spending, SLH-DSA (FIPS 205) as a hash-based fallback.</p>
+            </div>
+            <p class="s3-fact__src"><a href="/new/design04/learn/#fact-post-quantum">More <span aria-hidden="true">→</span></a> <a href="https://github.com/btxchain/btx/blob/main/doc/btx-pqc-spec.md" rel="noopener noreferrer">Source ↗</a></p>
+          </li>
+          <li class="s3-fact">
+            <p class="s3-fact__mark" aria-hidden="true">Knots</p>
+            <div>
+              <h3 class="s3-fact__t">Built on Bitcoin Knots</h3>
+              <p class="s3-fact__p">The node derives from Bitcoin Knots v29.2, a variant of Bitcoin Core.</p>
+            </div>
+            <p class="s3-fact__src"><a href="/new/design04/learn/#fact-bitcoin-core">More <span aria-hidden="true">→</span></a> <a href="https://github.com/btxchain/btx" rel="noopener noreferrer">Source ↗</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="s3-wrap s3-sec" id="find" aria-labelledby="find-title">
+      <div class="s3-sec__head s3-sec__head--row">
+        <div>
+          <p class="s3-label">Find it fast</p>
+          <h2 class="s3-h2" id="find-title">Everything around BTX</h2>
+          <p class="s3-sec__lead">56 links, every one opened and checked on 2026-11-15.</p>
+        </div>
+        <a class="s3-btn s3-btn--small" href="/new/design04/links/#filter">Search the directory <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="s3-index">
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-community">Community</a> <span class="s3-index__n">6</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://t.me/BTX_COMMUNITY_ENTRY" rel="noopener noreferrer"><span class="s3-index__name">BTX Community (Telegram) <span aria-hidden="true">↗</span></span><span class="s3-index__host">t.me</span></a></li>
+            <li><a href="https://t.me/+9dWCGQgHD785YmJh" rel="noopener noreferrer"><span class="s3-index__name">BTX main chat (Telegram) <span aria-hidden="true">↗</span></span><span class="s3-index__host">t.me</span></a></li>
+            <li><a href="https://x.com/btxcommunity" rel="noopener noreferrer"><span class="s3-index__name">BTX on X <span aria-hidden="true">↗</span></span><span class="s3-index__host">x.com</span></a></li>
+          </ul>
+          <a class="s3-index__more" href="/new/design04/links/#cat-community">All 6 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-official">Official</a> <span class="s3-index__n">15</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://btx.dev/" rel="noopener noreferrer"><span class="s3-index__name">btx.dev <span aria-hidden="true">↗</span></span><span class="s3-index__host">btx.dev</span></a></li>
+            <li><a href="https://github.com/btxchain/btx" rel="noopener noreferrer"><span class="s3-index__name">BTX Node <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://btx.dev/BTX-Context.pdf" rel="noopener noreferrer"><span class="s3-index__name">The Protocol of Record <span aria-hidden="true">↗</span></span><span class="s3-index__host">btx.dev</span></a></li>
+          </ul>
+          <a class="s3-index__more" href="/new/design04/links/#cat-official">All 15 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-network">Network and explorers</a> <span class="s3-index__n">9</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://network.btx-monitoring.com/" rel="noopener noreferrer"><span class="s3-index__name">BTX Network Status <span aria-hidden="true">↗</span></span><span class="s3-index__host">network.btx-monitoring.com</span></a></li>
+            <li><a href="https://btxscan.io/" rel="noopener noreferrer"><span class="s3-index__name">BTXScan <span aria-hidden="true">↗</span></span><span class="s3-index__host">btxscan.io</span></a></li>
+            <li><a href="https://explorer.btxbyronbay.com/" rel="noopener noreferrer"><span class="s3-index__name">first light <span aria-hidden="true">↗</span></span><span class="s3-index__host">explorer.btxbyronbay.com</span></a></li>
+          </ul>
+          <a class="s3-index__more" href="/new/design04/links/#cat-network">All 9 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-pools">Pools</a> <span class="s3-index__n">2</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://ninjaraider.com" rel="noopener noreferrer"><span class="s3-index__name">ninjaraider <span aria-hidden="true">↗</span></span><span class="s3-index__host">ninjaraider.com</span></a></li>
+            <li><a href="https://btx-pool.com" rel="noopener noreferrer"><span class="s3-index__name">BTX Pool <span aria-hidden="true">↗</span></span><span class="s3-index__host">btx-pool.com</span></a></li>
+          </ul>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-miners">Miners</a> <span class="s3-index__n">6</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://easybtx.com/" rel="noopener noreferrer"><span class="s3-index__name">easyBTX <span aria-hidden="true">↗</span></span><span class="s3-index__host">easybtx.com</span></a></li>
+            <li><a href="https://github.com/vanities/matador-miner" rel="noopener noreferrer"><span class="s3-index__name">matador <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://github.com/nr800/nekominer" rel="noopener noreferrer"><span class="s3-index__name">nekominer <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+          </ul>
+          <a class="s3-index__more" href="/new/design04/links/#cat-miners">All 6 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-node-tools">Node tools</a> <span class="s3-index__n">8</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://github.com/MendeMatthias/easynode" rel="noopener noreferrer"><span class="s3-index__name">easynode <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://easybtx.com/guardian" rel="noopener noreferrer"><span class="s3-index__name">BTX Node Guardian <span aria-hidden="true">↗</span></span><span class="s3-index__host">easybtx.com</span></a></li>
+            <li><a href="https://github.com/dr-chambre/btx-snapshots/releases/latest" rel="noopener noreferrer"><span class="s3-index__name">BTX snapshots <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+          </ul>
+          <a class="s3-index__more" href="/new/design04/links/#cat-node-tools">All 8 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-wallets">Wallets</a> <span class="s3-index__n">5</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://github.com/BTX-Community/btx-community/blob/main/guides/self-custody.md" rel="noopener noreferrer"><span class="s3-index__name">Self-custody guide <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://btx.dev/wallet/" rel="noopener noreferrer"><span class="s3-index__name">BTX Wallet <span aria-hidden="true">↗</span></span><span class="s3-index__host">btx.dev</span></a></li>
+            <li><a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer"><span class="s3-index__name">Node wallet (btx-qt, btx-cli) <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+          </ul>
+          <p class="s3-index__risk"><span class="s3-label s3-label--rose">Risk</span> Not audited by us.</p>
+          <a class="s3-index__more" href="/new/design04/links/#cat-wallets">All 5 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-buying">Buying BTX</a> <span class="s3-index__n">1</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://easybtx.com/buy" rel="noopener noreferrer"><span class="s3-index__name">easyBTX seller board <span aria-hidden="true">↗</span></span><span class="s3-index__host">easybtx.com</span></a></li>
+          </ul>
+          <p class="s3-index__risk"><span class="s3-label s3-label--rose">Risk</span> There is no exchange for BTX.</p>
+        </li>
+        <li class="s3-index__cat">
+          <h3 class="s3-index__t"><a href="/new/design04/links/#cat-bridges">Bridges and testnets</a> <span class="s3-index__n">4</span></h3>
+          <ul class="s3-index__list">
+            <li><a href="https://github.com/btxchain/btx/blob/main/docs/wBTX.md" rel="noopener noreferrer"><span class="s3-index__name">wBTX specification (official) <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://github.com/evxdev/wbtx-eth" rel="noopener noreferrer"><span class="s3-index__name">WBTX (wbtx-eth) <span aria-hidden="true">↗</span></span><span class="s3-index__host">github.com</span></a></li>
+            <li><a href="https://btx.supply/" rel="noopener noreferrer"><span class="s3-index__name">btx.supply <span aria-hidden="true">↗</span></span><span class="s3-index__host">btx.supply</span></a></li>
+          </ul>
+          <p class="s3-index__risk"><span class="s3-label s3-label--rose">Risk</span> Experimental and not audited by us.</p>
+          <a class="s3-index__more" href="/new/design04/links/#cat-bridges">All 4 <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </section>
+    <section class="s3-wrap s3-sec" id="before-buying" aria-labelledby="before-buying-title">
+      <div class="s3-sheet s3-safe">
+        <div class="s3-safe__head">
+          <p class="s3-label s3-label--rose">Read this once</p>
+          <h2 class="s3-h2" id="before-buying-title">Before you buy or receive BTX</h2>
+          <p class="s3-sec__lead">7 checks. Scams target new coins; these steps protect you.</p>
+          <aside class="s3-warn" role="note"><p class="s3-label s3-label--rose">Scam warning</p><p><strong>Never share your seed or private key. Nobody from the community will ever ask for it; direct messages offering help or &#34;support&#34; are scams.</strong></p></aside>
+          <p><a href="/new/design04/links/#cat-buying">Where people buy, with its warning <span aria-hidden="true">→</span></a></p>
+        </div>
+        <ol class="s3-safe__list">
+          <li><p><strong>Make a backup before money arrives.</strong> In btxd, backupwalletbundlearchive writes one encrypted file; keep it and its passphrase offline and apart. Any backup can spend your coins: plain exports at once, the archive once opened. Restore it once to test it.</p></li>
+          <li><p><strong>Check the receiving address in full, not just its start and end.</strong> BTX addresses start with btx1z.</p></li>
+          <li><p><strong>Send a small test amount first.</strong> Wait for at least 10 confirmations before you treat a payment as final; short reorganisations of the chain happen several times a day.</p></li>
+          <li><p><strong>Before you use an exchange or an OTC seller, check that withdrawals really work.</strong> A price on a website is not a market you can sell into.</p></li>
+          <li><p><strong>Other coins also trade as BTX.</strong> A market is only for this chain if its deposit addresses start with btx1z.</p></li>
+          <li><p><strong>A &#34;model&#34; or &#34;reference&#34; price is an estimate, not an offer that anyone has to honour.</strong></p></li>
+          <li><p><strong>Nobody legitimate asks for your seed.</strong> Messages offering help, &#34;recovery&#34; or guaranteed returns are scams.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="s3-wrap s3-sec s3-sec--last" aria-labelledby="join-title">
+      <div class="s3-sec__head">
+        <p class="s3-label">Take part</p>
+        <h2 class="s3-h2" id="join-title">An open community</h2>
+      </div>
+      <ul class="s3-join">
+        <li><a class="s3-join__a s3-line--n" href="/new/design04/infra/"><span class="s3-join__t">Run infrastructure</span><span class="s3-join__p">Nodes, archives, signers, CI runners: what each needs and who to ask.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--b" href="/new/design04/dev/"><span class="s3-join__t">Become a BTX dev</span><span class="s3-join__p">Send pull requests the maintainer can merge, alone or with your AI tool.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--m" href="/new/design04/projects/"><span class="s3-join__t">Community projects</span><span class="s3-join__p">What the community can build as its own, the roadmap and research papers.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+        <li><a class="s3-join__a s3-line--s" href="/new/design04/links/#cat-community"><span class="s3-join__t">Talk to people</span><span class="s3-join__p">The community chats on Telegram and X, listed in the directory.</span><span class="s3-join__go" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="s3-foot">
+    <div class="s3-wrap">
+      <div class="s3-foot__grid">
+        <div class="s3-foot__brand">
+          <p class="s3-logo s3-logo--foot"><span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span><span class="s3-logo__name">BTX Community</span></p>
+          <p class="s3-foot__t">Run by members of the community, not by a company. Every number on this site names its source.</p>
+        </div>
+        <nav class="s3-foot__col" aria-label="Get started">
+          <p class="s3-label">Get started</p>
+          <a href="/new/design04/learn/">Learn BTX</a>
+          <a href="/new/design04/#before-buying">Before you buy BTX</a>
+          <a href="/new/design04/links/#cat-wallets">Wallets</a>
+          <a href="/new/design04/links/#cat-community">Community chats</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Take part">
+          <p class="s3-label">Take part</p>
+          <a href="/new/design04/network/">Live network</a>
+          <a href="/new/design04/infra/">Run a node</a>
+          <a href="/new/design04/links/#cat-pools">Mining pools</a>
+          <a href="/new/design04/links/">Link directory</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Build">
+          <p class="s3-label">Build</p>
+          <a href="/new/design04/dev/">Developer hub</a>
+          <a href="/new/design04/dev/work/">Ongoing work</a>
+          <a href="/new/design04/projects/">Projects and papers</a>
+          <a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Source code ↗</a>
+        </nav>
+      </div>
+      <p class="s3-foot__t s3-foot__small">Independent community project. Links lead to third parties; we are not responsible for their content. Nothing here is financial advice.</p>
+      <p class="s3-foot__t s3-foot__small">→ goes to a page of this site · ↗ opens another site · Design after WRITTEN SUNSET · <span class="s3-mono">3b976cab9218</span></p>
+    </div>
+  </footer>
+</body>
+</html>

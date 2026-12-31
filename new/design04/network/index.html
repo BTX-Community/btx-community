@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" class="d02-root s3-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://btx-community.com/network/">
+  <title>[Draft] Network and development · Design 04 · Sunset Metro</title>
+  <meta name="description" content="The BTX network&#39;s live state, such as block height and the next halving, and the development of the node software on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Draft] Network and development – Design draft, not the official layout">
+  <meta property="og:description" content="Draft 03 with WRITTEN SUNSET&#39;s metro lines carried through: the four ways in drawn as a metro map with one interchange and a station per step, the history of BTX as one line with its stations, and the guides on the inner pages as lines with stops in their colour. Same content and structure as draft 03, on phone and desktop.">
+  <link rel="icon" href="/static/icons/favicon.svg?v=7832bbe30cf7" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=3e64acf24246">
+  <link rel="stylesheet" href="/static/css/new/design03-base.css?v=5c32a496a560">
+  <link rel="stylesheet" href="/static/css/new/design03.css?v=28112d860678">
+  <link rel="stylesheet" href="/static/css/new/design04.css?v=2ace6730024d">
+  <link rel="preload" href="/static/fonts/new/Overpass-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/static/js/community.js?v=4812a4e0dbef" defer></script>
+  <script src="/static/js/design.js?v=f6632f807d5c" defer></script>
+</head>
+<body class="d02 s3 m4 s3--network">
+  <a class="d02-skip" href="#main">Skip to content</a>
+  <div class="draft-banner" role="note">
+    <p class="draft-banner__text"><strong>Design draft</strong> – not the official layout. Content may lag behind.
+      <a class="draft-banner__link" href="https://github.com/BTX-Community/btx-community/issues/75" rel="noopener noreferrer">Feedback ↗</a>
+      <a class="draft-banner__link" href="/new/">All drafts →</a>
+      <a class="draft-banner__link" href="https://btx-community.com/network/">This page on the live site ↗</a>
+    </p>
+  </div>
+  <header class="s3-top">
+    <div class="s3-wrap s3-top__in">
+      <a class="s3-logo" href="/new/design04/">
+        <span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span>
+        <span class="s3-logo__name">BTX Community</span><span class="d02-sr">, start page</span>
+      </a>
+      <nav class="s3-nav" aria-label="Pages">
+        <a class="s3-nav__a s3-line--s" href="/new/design04/learn/">Learn</a>
+        <a class="s3-nav__a s3-line--m" href="/new/design04/network/" aria-current="page">Network</a>
+        <a class="s3-nav__a s3-line--n" href="/new/design04/infra/">Run a node</a>
+        <a class="s3-nav__a s3-line--m" href="/new/design04/links/">Directory</a>
+        <a class="s3-nav__a s3-line--b" href="/new/design04/dev/">Build</a>
+      </nav>
+      <div class="s3-tools">
+        <a class="s3-pill" id="status-badge" href="/new/design04/network/" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="en">
+          <span class="s3-pill__dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="Normal" data-label-degraded="Degraded" data-label-incident="Incident">No data</span><span class="s3-pill__h"><span class="d02-sr">, Block height </span><span aria-hidden="true">#</span><span data-live="height"></span></span>
+        </a>
+        <a class="s3-tool s3-tool--search" href="/new/design04/links/#filter" data-search-link>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="s3-tool__t">Search</span><span class="d02-sr"> the directory</span><kbd class="s3-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <details class="d02-menu s3-menu">
+          <summary class="s3-tool s3-menu__btn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s3-tool__t">Menu</span></summary>
+          <nav class="s3-msheet" aria-label="Pages">
+            <a class="s3-msheet__search" href="/new/design04/links/#filter">Search the directory <span aria-hidden="true">→</span></a>
+            <ul class="s3-msheet__list">
+              <li><a class="s3-msheet__a s3-line--s" href="/new/design04/"><span class="s3-msheet__t">Start</span><span class="s3-msheet__h">Overview and the live network</span></a></li>
+              <li><a class="s3-msheet__a s3-line--s" href="/new/design04/learn/"><span class="s3-msheet__t">Learn</span><span class="s3-msheet__h">What BTX is, step by step</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--m" href="/new/design04/network/" aria-current="page"><span class="s3-msheet__t">Network</span><span class="s3-msheet__h">Live state and development</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--n" href="/new/design04/infra/"><span class="s3-msheet__t">Run a node</span><span class="s3-msheet__h">Nodes, archives, signers</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--m" href="/new/design04/links/"><span class="s3-msheet__t">Directory</span><span class="s3-msheet__h">Wallets, pools, tools</span></a>
+              </li>
+              <li><a class="s3-msheet__a s3-line--b" href="/new/design04/dev/"><span class="s3-msheet__t">Build</span><span class="s3-msheet__h">Developers and projects</span></a>
+                <ul class="s3-msheet__sub">
+                  <li><a href="/new/design04/dev/">Start here</a></li>
+                  <li><a href="/new/design04/dev/work/">Ongoing work</a></li>
+                  <li><a href="/new/design04/projects/">Projects</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <header class="s3-pagehead s3-line--m">
+    <div class="s3-wrap">
+      <p class="s3-crumb"><a href="/new/design04/">Start</a> <span aria-hidden="true">/</span> Network / Network right now</p>
+      <h1 class="s3-h1">Network and development</h1>
+      <p class="s3-lede">The network&#39;s live state from the public status API, and the development of the node software as measured on GitHub.</p>
+    </div>
+  </header>
+  <div class="s3-wrap s3-read">
+    <nav class="d02-rail s3-rail" aria-label="On this page" data-rail>
+      <p class="s3-label">On this page</p>
+      <ol class="s3-rail__list">
+        <li><a class="s3-rail__a" href="#live"><span class="s3-rail__t">Network right now</span></a></li>
+        <li><a class="s3-rail__a" href="#numbers"><span class="s3-rail__t">BTX in numbers</span></a></li>
+        <li><a class="s3-rail__a" href="#dev-activity"><span class="s3-rail__t">Development of the node software</span></a></li>
+      </ol>
+    </nav>
+    <main id="main" class="d02-main s3-main">
+      <details class="d02-otp s3-otp">
+        <summary class="s3-otp__sum">On this page <span class="s3-otp__c">3</span><span class="d02-chev" aria-hidden="true"></span></summary>
+        <ol class="s3-otp__list">
+          <li><a class="s3-otp__a" href="#live">Network right now</a></li>
+          <li><a class="s3-otp__a" href="#numbers">BTX in numbers</a></li>
+          <li><a class="s3-otp__a" href="#dev-activity">Development of the node software</a></li>
+        </ol>
+      </details>
+
+      <section class="d02-step d02-panel d02-net" id="live" aria-labelledby="live-title" data-api="https://network.btx-monitoring.com/api/v1/status.json" data-lang="en"
+               data-level-green="OK" data-level-yellow="Warning"
+               data-level-red="Critical" data-level-unknown="Unknown">
+        <div class="d02-panel__head">
+          <h2 class="d02-step__h" id="live-title"><span class="d02-step__n" aria-hidden="true">01</span>Network right now</h2>
+          <a class="d02-panel__link" href="https://network.btx-monitoring.com/" rel="noopener noreferrer">Full status page ↗</a>
+        </div>
+        <p class="d02-note d02-note--warn" role="alert" data-live="stale" hidden><span class="d02-note__k">Note</span><span class="d02-note__b">The data is out of date; the values may be wrong.</span></p>
+        <div class="d02-net__fork" data-live="fork" data-template="{name}: block {height}, {remaining} blocks to go (about {time})" hidden>
+          <h3 class="d02-h3">Network upgrade ahead</h3>
+          <p>The rules change at the block below. Every node and miner needs a release that knows this change before then, or it stops following the network.</p>
+          <ul class="d02-list" data-live="fork-rows"></ul>
+          <a href="https://github.com/btxchain/btx/releases" rel="noopener noreferrer">Releases and release notes ↗</a>
+        </div>
+        <p class="d02-net__state"><span class="d02-dot" aria-hidden="true"></span><span class="d02-sr">Status: </span><span data-live="overall" data-label-normal="All systems normal" data-label-degraded="Degraded" data-label-incident="Incident">No data</span></p>
+        <ul class="d02-verdicts">
+          <li class="d02-verdict c-verdict--unknown" data-verdict="stable"><span class="d02-dot" aria-hidden="true"></span>Stable: <span data-verdict-label>Unknown</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="performant"><span class="d02-dot" aria-hidden="true"></span>Performant: <span data-verdict-label>Unknown</span></li>
+          <li class="d02-verdict c-verdict--unknown" data-verdict="secure"><span class="d02-dot" aria-hidden="true"></span>Secure: <span data-verdict-label>Unknown</span></li>
+        </ul>
+        <dl class="d02-figs">
+          <div class="d02-fig"><dt>Block height</dt><dd class="d02-fig__v" data-live="height">No data</dd></div>
+          <div class="d02-fig"><dt>Latest node release</dt><dd class="d02-fig__v" data-live="release">No data</dd></div>
+          <div class="d02-fig"><dt>Nodes on it</dt><dd class="d02-fig__v" data-live="on-release" data-template="{count} of {total} nodes">No data</dd></div>
+          <div class="d02-fig"><dt>Average block time (24 h)</dt><dd class="d02-fig__v" data-live="interval">No data</dd></div>
+          <div class="d02-fig"><dt>Active signers</dt><dd class="d02-fig__v" data-live="signers">No data</dd></div>
+        </dl>
+
+        <div class="d02-net__numbers" id="numbers">
+          <h3 class="d02-step__h d02-step__h--sub" id="numbers-title"><span class="d02-step__n" aria-hidden="true">02</span>BTX in numbers</h3>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>Mined so far</dt><dd class="d02-fig__v" data-live="supply">No data</dd><dd class="d02-fig__sub" data-live="supply-share" data-template="{pct} % of 21 million"></dd></div>
+            <div class="d02-fig"><dt>Block reward</dt><dd class="d02-fig__v" data-live="reward">No data</dd></div>
+            <div class="d02-fig"><dt>Next halving</dt><dd class="d02-fig__v" data-live="halving" data-template="{count} blocks">No data</dd><dd class="d02-fig__sub" data-live="halving-time" data-template="about {time}"></dd></div>
+            <div class="d02-fig"><dt>Transactions (24 h)</dt><dd class="d02-fig__v" data-live="tx">No data</dd></div>
+            <div class="d02-fig"><dt>Size of the chain</dt><dd class="d02-fig__v" data-live="size">No data</dd></div>
+          </dl>
+        </div>
+        <p class="d02-meta" data-live="updated" data-template="Data from {time}">Loading live data …</p>
+        <p class="d02-src"><a href="https://explorer.btxbyronbay.com/observatory" rel="noopener noreferrer">Live view and node map from the Byron Bay archive node ↗</a></p>
+      </section>
+      <div class="d02-step" id="dev-activity">
+        <h2 class="d02-step__h" id="dev-activity-title"><span class="d02-step__n" aria-hidden="true">03</span>Development of the node software</h2>
+        <p class="d02-prose">Commits and pull requests in btxchain/btx, the reference implementation of the BTX node. GitHub opens the repository on main, the default branch; the other rows are the branches with the most recent commits. main holds the last full release; current work happens on the release and review branches.</p>
+        <section class="d02-panel" aria-label="Development of the node software" id="development" hidden
+          data-api="https://network.btx-monitoring.com/api/v1/development.json" data-repo="btxchain/btx" data-lang="en"
+          data-default="default branch" data-today="today"
+          data-day="1 day ago" data-days="{count} days ago">
+          <p class="d02-note d02-note--warn" role="alert" data-dev="stale" hidden><span class="d02-note__k">Note</span><span class="d02-note__b">This measurement is more than three hours old; the figures may be out of date.</span></p>
+          <div class="d02-branches" role="table" aria-label="Development of the node software">
+            <div class="c-branch c-branch--head" role="row">
+              <span role="columnheader">Branch</span>
+              <span role="columnheader">Last commit</span>
+              <span role="columnheader">Commits, 30 days</span>
+            </div>
+            <div role="rowgroup" data-dev="branches"></div>
+          </div>
+          <p class="d02-meta">Commits are counted per branch by commit date, at most 100 per branch (shown as 100+). A commit that is on several branches counts on each of them.</p>
+          <dl class="d02-figs">
+            <div class="d02-fig"><dt>Pull requests updated, 7 days</dt><dd class="d02-fig__v" data-dev="pulls">No data</dd></div>
+            <div class="d02-fig"><dt>Latest release</dt><dd class="d02-fig__v" data-dev="release">No data</dd><dd class="d02-fig__sub" data-dev="release-date"></dd></div>
+            <div class="d02-fig" data-dev="prerelease-tile" hidden><dt>Newer pre-release</dt><dd class="d02-fig__v" data-dev="prerelease">No data</dd><dd class="d02-fig__sub" data-dev="prerelease-date"></dd></div>
+          </dl>
+          <p class="d02-meta" data-dev="measured" data-template="Measured on GitHub at {time}, every hour."></p>
+        </section>
+        <p class="d02-src"><a href="https://github.com/btxchain/btx" rel="noopener noreferrer">btxchain/btx on GitHub ↗</a></p>
+      </div>
+
+      <nav class="s3-next" aria-label="Where next">
+        <p class="s3-label">Where next</p>
+        <ul class="s3-next__list">
+          <li><a class="s3-next__a" href="/new/design04/infra/"><span>Run a node or other infrastructure</span><span aria-hidden="true">→</span></a></li>
+          <li><a class="s3-next__a" href="/new/design04/dev/work/"><span>Ongoing work of the developers</span><span aria-hidden="true">→</span></a></li>
+          <li><a class="s3-next__a" href="/new/design04/learn/"><span>What BTX is</span><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <p class="s3-edit">Outdated or wrong? <a href="https://github.com/BTX-Community/btx-community/tree/main/site/content" rel="noopener noreferrer">Suggest an edit on GitHub ↗</a></p>
+    </main>
+  </div>
+  <footer class="s3-foot">
+    <div class="s3-wrap">
+      <div class="s3-foot__grid">
+        <div class="s3-foot__brand">
+          <p class="s3-logo s3-logo--foot"><span class="s3-logo__mark" aria-hidden="true"><i class="s3-dot s3-dot--s"></i><i class="s3-dot s3-dot--m"></i><i class="s3-dot s3-dot--n"></i><i class="s3-dot s3-dot--b"></i></span><span class="s3-logo__name">BTX Community</span></p>
+          <p class="s3-foot__t">Run by members of the community, not by a company. Every number on this site names its source.</p>
+        </div>
+        <nav class="s3-foot__col" aria-label="Get started">
+          <p class="s3-label">Get started</p>
+          <a href="/new/design04/learn/">Learn BTX</a>
+          <a href="/new/design04/#before-buying">Before you buy BTX</a>
+          <a href="/new/design04/links/#cat-wallets">Wallets</a>
+          <a href="/new/design04/links/#cat-community">Community chats</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Take part">
+          <p class="s3-label">Take part</p>
+          <a href="/new/design04/network/">Live network</a>
+          <a href="/new/design04/infra/">Run a node</a>
+          <a href="/new/design04/links/#cat-pools">Mining pools</a>
+          <a href="/new/design04/links/">Link directory</a>
+        </nav>
+        <nav class="s3-foot__col" aria-label="Build">
+          <p class="s3-label">Build</p>
+          <a href="/new/design04/dev/">Developer hub</a>
+          <a href="/new/design04/dev/work/">Ongoing work</a>
+          <a href="/new/design04/projects/">Projects and papers</a>
+          <a href="https://github.com/BTX-Community/btx-community" rel="noopener noreferrer">Source code ↗</a>
+        </nav>
+      </div>
+      <p class="s3-foot__t s3-foot__small">Independent community project. Links lead to third parties; we are not responsible for their content. Nothing here is financial advice.</p>
+      <p class="s3-foot__t s3-foot__small">→ goes to a page of this site · ↗ opens another site · Design after WRITTEN SUNSET · <span class="s3-mono">3b976cab9218</span></p>
+    </div>
+  </footer>
+</body>
+</html>
